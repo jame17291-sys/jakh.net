@@ -811,15 +811,23 @@ function sitemapUrl(url, priority, alternates, lastModified = LAST_MODIFIED) {
 
 function renderSitemap() {
   const pairs = [
-    { en: "/", ar: "/ar/", lastModified: "2026-09-30", priority: "1.0" },
-    { en: "/mind-lab", ar: "/ar/mind-lab/", lastModified: "2026-09-29", priority: "0.85" },
-    { en: "/collections", ar: "/ar/collections/", lastModified: "2026-09-29", priority: "0.90" },
+    // These hub dates are set by hand: bump them whenever the hub's text, links,
+    // listed collections or counts change. Corrected on 2026-12-03: they had stayed
+    // at September while the hubs gained 14 collections in November.
+    // Home: description and account copy changed on 2026-11-18 (#211).
+    { en: "/", ar: "/ar/", lastModified: "2026-11-18", priority: "1.0" },
+    // Riddles & Quizzes hub: topic counts changed on 2026-11-27 (#224).
+    { en: "/mind-lab", ar: "/ar/mind-lab/", lastModified: "2026-11-27", priority: "0.85" },
+    // Collections hub: collections added 2026-11-08 to 2026-11-19, counts on 2026-11-27 (#224).
+    { en: "/collections", ar: "/ar/collections/", lastModified: "2026-11-27", priority: "0.90" },
     // Game names changed on 2026-10-25 (see site-worker/src/seo-route-migrations.js).
     { en: "/play", ar: "/ar/play/", lastModified: "2026-10-25", priority: "0.75" },
-    // Shuffle Challenge replaced the one-question Daily Challenge on 2026-10-20 (#141).
-    { en: "/daily", ar: "/ar/daily/", lastModified: "2026-10-20", priority: "0.75" },
+    // Shuffle Challenge replaced the one-question Daily Challenge on 2026-10-20 (#141);
+    // page structured data added on 2026-11-19 (#214).
+    { en: "/daily", ar: "/ar/daily/", lastModified: "2026-11-19", priority: "0.75" },
     { en: "/about", ar: "/ar/about/", priority: "0.50" },
-    { en: "/privacy", ar: "/ar/privacy/", lastModified: "2026-10-06", priority: "0.35" },
+    // Privacy text updated for accounts on 2026-11-18 (#211).
+    { en: "/privacy", ar: "/ar/privacy/", lastModified: "2026-11-18", priority: "0.35" },
     ...RIDDLE_ARABIA_SEO_PAGES.map((page) => ({ en: page.paths.en, ar: page.paths.ar, lastModified: page.lastModified, priority: page.kind === "games" ? "0.85" : "0.80" })),
     ...RIDDLE_ARABIA_GAME_CATALOG.map((game) => ({ en: `/${game.slug}`, ar: `/ar/games/${game.slug}/`, lastModified: game.lastModified || { en: LAST_MODIFIED, ar: "2026-09-30" }, priority: "0.65" })),
     ...RIDDLE_ARABIA_PUZZLE_CATALOG.map((game) => ({ ...game.paths, lastModified: GAME_RENAME_DATE, priority: "0.75" })),

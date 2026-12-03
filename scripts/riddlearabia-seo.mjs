@@ -130,7 +130,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic card wording returned to Modern Standard Arabic on 2026-10-25.
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; source-link counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/arabic-riddles", ar: "/ar/alghaz-arabiya/" },
     titles: {
       en: "30 Arabic Riddles With Answers (English Too) | Riddle Arabia",
@@ -190,7 +191,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic card wording returned to Modern Standard Arabic on 2026-10-25.
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/logic-challenges", ar: "/ar/alghaz-mantiq/" },
     titles: {
       en: "30 Logic Puzzles & Brain Teasers With Answers | Riddle Arabia",
@@ -250,7 +252,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic card wording returned to Modern Standard Arabic on 2026-10-25, and the same day
     // kids-riddles-019 and -021 got new puzzles in both languages.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/family-riddles", ar: "/ar/alghaz-atfal/" },
     titles: {
       en: "24 Easy Riddles for Kids With Answers | Riddle Arabia",
@@ -305,7 +308,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // to Modern Standard Arabic on 2026-10-25.
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/general-knowledge", ar: "/ar/malumat-amma/" },
     titles: {
       en: "30 Arabic Trivia Questions & Answers | Riddle Arabia",
@@ -367,7 +371,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Expanded from 8 to 30 questions on 2026-11-08, ordered easy to very advanced, keeping the
     // existing focus on ancient civilizations, Islamic and Ottoman history, cities and scholarship.
     // Search titles and descriptions rewritten for click-through the same day.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/arabia-quiz", ar: "/ar/tarikh-al-arab/" },
     titles: {
       en: "30 Arab & Middle East History Quiz Questions | Riddle Arabia",
@@ -431,7 +436,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // to Modern Standard Arabic on 2026-10-25.
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
-    lastModified: "2026-11-08",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/spacetoon-nostalgia", ar: "/ar/hanin-spacetoon/" },
     titles: {
       en: "Spacetoon Nostalgia Quiz: 8 Questions | Riddle Arabia",
@@ -650,7 +656,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "science-trivia",
     // New collection on 2026-11-09: 30 science questions from the Science topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/science-trivia", ar: "/ar/asila-ilmiya/" },
     titles: {
       en: "30 Science Trivia Questions & Answers | Riddle Arabia",
@@ -712,7 +719,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "geography-quiz",
     // New collection on 2026-11-09: 30 geography questions from the Geography topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/geography-quiz", ar: "/ar/asila-jughrafiya/" },
     titles: {
       en: "30 Geography Quiz Questions & Answers | Riddle Arabia",
@@ -774,7 +782,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "football-quiz",
     // New collection on 2026-11-09: 30 football questions from the Football topic, easy to expert. Cards tied to 2025-26 results are left out so the page stays true without upkeep.
     sitemapGeneration: "collections-2026-11b",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/football-quiz", ar: "/ar/asila-kurat-alqadam/" },
     titles: {
       en: "30 Football Quiz Questions & Answers | Riddle Arabia",
@@ -836,7 +845,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "flags-quiz",
     // New collection on 2026-11-09: 30 flag questions from the Flags topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/flags-quiz", ar: "/ar/alam-alduwal/" },
     titles: {
       en: "30 Flag Quiz Questions & Answers (World Flags) | Riddle Arabia",
@@ -898,7 +908,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "history-quiz",
     // New collection on 2026-11-09 (round three): 30 world-history questions from the History topic, easy to expert. The two cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
+    lastModified: "2026-11-18",
     paths: { en: "/history-quiz", ar: "/ar/asila-tarikhiya/" },
     titles: {
       en: "30 History Quiz Questions & Answers | Riddle Arabia",
@@ -960,7 +971,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "animal-quiz",
     // New collection on 2026-11-09 (round three): 30 animal questions from the Animal Kingdom topic, easy to expert, with the Arabian wildlife cards included. The three cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19.
+    lastModified: "2026-11-19",
     paths: { en: "/animal-quiz", ar: "/ar/asila-an-alhayawanat/" },
     titles: {
       en: "30 Animal Quiz Questions & Answers | Riddle Arabia",
@@ -1022,7 +1034,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "space-quiz",
     // New collection on 2026-11-09 (round three): 30 space questions from the Space & Astronomy topic, easy to expert, with the Arab astronomy cards included. The three cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19.
+    lastModified: "2026-11-19",
     paths: { en: "/space-quiz", ar: "/ar/asila-an-alfadaa/" },
     titles: {
       en: "30 Space Quiz Questions & Answers | Riddle Arabia",
@@ -1084,7 +1097,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "anime-quiz",
     // New collection on 2026-11-09 (round three): 30 anime questions, three from each of the ten series in the Anime topic, easy to expert.
     sitemapGeneration: "collections-2026-11c",
-    lastModified: "2026-11-09",
+    // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/anime-quiz", ar: "/ar/asila-anime/" },
     titles: {
       en: "30 Anime Quiz Questions & Answers | Riddle Arabia",
@@ -1146,7 +1160,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "tv-quiz",
     // New collection on 2026-11-18 (round four): 30 TV questions across the nine series in the TV Shows topic, easy to expert.
     sitemapGeneration: "collections-2026-11d",
-    lastModified: "2026-11-18",
+    // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/tv-quiz", ar: "/ar/asila-musalsalat/" },
     titles: {
       en: "30 TV Show Quiz Questions & Answers | Riddle Arabia",
@@ -1208,7 +1223,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     key: "psychology-quiz",
     // New collection on 2026-11-18 (round four): 30 psychology questions from the Psychology topic, easy to expert.
     sitemapGeneration: "collections-2026-11d",
-    lastModified: "2026-11-18",
+    // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
+    lastModified: "2026-11-27",
     paths: { en: "/psychology-quiz", ar: "/ar/asila-ilm-alnafs/" },
     titles: {
       en: "30 Psychology Quiz Questions & Answers | Riddle Arabia",
@@ -1304,7 +1320,8 @@ export const RIDDLE_ARABIA_GAME_CATALOG = Object.freeze([
       en: "Vote for the friend most likely to pull off each outrageous scenario. Original questions, dramatic reveals and group play on one phone, free in Arabic and English.",
       ar: "صوّتوا للصديق الذي تتوقّعون منه كل موقف طريف ومفاجئ. أسئلة أصلية وكشف للتصويت ولعب جماعي على هاتف واحد، مجاناً بالعربية والإنجليزية.",
     },
-    lastModified: "2026-10-07",
+    // Sitemap date corrected on 2026-12-03: structured data changed on 2026-11-19.
+    lastModified: "2026-11-19",
   },
   {
     slug: "how-well-do-you-know-me",
@@ -1314,7 +1331,8 @@ export const RIDDLE_ARABIA_GAME_CATALOG = Object.freeze([
       en: "Make a ten-question friendship quiz, choose your answers and challenge friends with a link. Reveal scores and see who knows you best, free in Arabic and English.",
       ar: "اصنع اختبار صداقة من عشرة أسئلة واختر إجاباتك وتحدَّ أصدقاءك برابط. اكشفوا النتائج واعرفوا من يعرفك أكثر، مجاناً بالعربية والإنجليزية.",
     },
-    lastModified: "2026-10-07",
+    // Sitemap date corrected on 2026-12-03: structured data changed on 2026-11-19.
+    lastModified: "2026-11-19",
   },
   {
     slug: "secret-word-impostor",
@@ -1324,7 +1342,8 @@ export const RIDDLE_ARABIA_GAME_CATALOG = Object.freeze([
       en: "One player does not know the secret word. Give clever clues, spot the bluff, and vote before the impostor figures it out.",
       ar: "لا يعرف لاعب واحد الكلمة السرية. قدّموا تلميحات دون ذكرها، ثم صوّتوا لاكتشاف المندسّ.",
     },
-    lastModified: "2026-10-07",
+    // Sitemap date corrected on 2026-12-03: structured data changed on 2026-11-19.
+    lastModified: "2026-11-19",
   },
   {
     slug: "panic-mode",
@@ -1334,7 +1353,8 @@ export const RIDDLE_ARABIA_GAME_CATALOG = Object.freeze([
       en: "A fast friendship game: name three things before five seconds disappear, then let your friends decide if you made it.",
       ar: "لعبة أصدقاء سريعة: اذكر ثلاثة أشياء قبل انتهاء خمس ثوانٍ، ثم يقرر أصدقاؤك إن نجحت.",
     },
-    lastModified: "2026-10-07",
+    // Sitemap date corrected on 2026-12-03: structured data changed on 2026-11-19.
+    lastModified: "2026-11-19",
   },
   {
     slug: "friendship-court",
@@ -1344,7 +1364,8 @@ export const RIDDLE_ARABIA_GAME_CATALOG = Object.freeze([
       en: "Put playful fictional crimes on trial, hear the defence, and reveal the jury’s secret verdict on one phone.",
       ar: "اقرأوا التهمة الطريفة واستمعوا إلى دفاع المتهم، ثم مرّروا الهاتف ليصوّت بقية اللاعبين سرًا.",
     },
-    lastModified: "2026-10-07",
+    // Sitemap date corrected on 2026-12-03: structured data changed on 2026-11-19.
+    lastModified: "2026-11-19",
   },
   {
     slug: "akshifha",

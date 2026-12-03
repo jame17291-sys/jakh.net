@@ -26,7 +26,8 @@
   },
   "overrides": {
     "undici": "7.30.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "ws": "$ws"
   },
   "dependencies": {
     "@noble/hashes": "2.4.0"

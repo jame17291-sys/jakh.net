@@ -70,7 +70,15 @@ can read that instruction. The service worker does not cache those responses
 under a clean-page key. Language switching preserves date and edition.
 
 Sitemap modification dates record meaningful page changes, using the site's
-Dubai calendar date. Regeneration alone must not refresh those dates. Google
+Dubai calendar date. Regeneration alone must not refresh those dates. The dates
+are set by hand: hub pages (home, Riddles & Quizzes, Collections, Play, Daily,
+About, Privacy) in `renderSitemap()` in `scripts/generate-riddlearabia-seo.mjs`,
+collections and party games as `lastModified` in `scripts/riddlearabia-seo.mjs`.
+Bump them in the same change that alters a page's text, links, counts or
+structured data. A change that only adds a script tag or social meta tag does
+not count. On 2026-12-03, 52 sitemap dates were corrected. Search Console showed
+the November collections as found but never crawled, while the sitemap still
+dated the Collections hub to 2026-09-29, before any of them existed. Google
 ownership verification files are protocol assets; only an exact Google filename
 and matching one-line payload are exempt from editorial HTML checks. They are
 served at the exact `.html` URL, carry noindex, and stay out of the sitemap.

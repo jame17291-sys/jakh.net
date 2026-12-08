@@ -50,15 +50,17 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Expanded from 30 to 50 riddles on 2026-11-27 with twenty new Classic Riddles cards
     // (classic-riddles-104 to -123), after Search Console showed the page at positions 10 to 13
     // for its main Arabic searches. The topic had no unfeatured riddles left.
-    lastModified: "2026-11-27",
+    // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
+    // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
+    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
     paths: { en: "/riddles", ar: "/ar/alghaz/" },
     titles: {
       en: "50 Riddles With Answers, Easy to Hard | Riddle Arabia",
-      ar: "50 لغزاً مع الحل من السهل إلى الصعب | ريدل أرابيا",
+      ar: "ألغاز مع الحل: 50 لغزاً من السهل إلى الصعب | ريدل أرابيا",
     },
     descriptions: {
       en: "Can you solve all 50? Free riddles with answers in English and Arabic, from easy everyday clues to hard number and logic riddles. Guess first, then reveal.",
-      ar: "هل تستطيع حل الألغاز الخمسين كلها؟ ألغاز مجانية مع الحل بالعربية والإنجليزية، من ألغاز سهلة عن الأشياء اليومية إلى ألغاز صعبة في الأرقام والمنطق. خمّن أولاً، ثم اكشف الحل.",
+      ar: "ألغاز مع الحل مجاناً: 50 لغزاً مرتّبة من السهل إلى الصعب، من أشياء البيت والطبيعة إلى ألغاز الأرقام والمنطق. خمّن أولاً، ثم اكشف الحل. كم لغزاً تستطيع أن تحلّ؟",
     },
     eyebrow: { en: "From easy to hard", ar: "من السهل إلى الصعب" },
     headings: { en: "Riddles with answers", ar: "ألغاز مع الحل" },
@@ -131,15 +133,17 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; source-link counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
+    // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
+    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
     paths: { en: "/arabic-riddles", ar: "/ar/alghaz-arabiya/" },
     titles: {
       en: "30 Arabic Riddles With Answers (English Too) | Riddle Arabia",
-      ar: "30 لغزاً عربياً مع الحل | ريدل أرابيا",
+      ar: "ألغاز عربية مع الحل: 30 لغزاً للتخمين | ريدل أرابيا",
     },
     descriptions: {
       en: "30 free Arabic riddles with answers, each with an English version. Guess the familiar object, word or idea, then reveal the answer and share it on WhatsApp.",
-      ar: "30 لغزاً عربياً مجاناً مع الحل، ولكل لغز نسخة إنجليزية. خمّن الشيء المألوف أو الكلمة أو الفكرة، ثم اكشف الحل وشارك اللغز على واتساب.",
+      ar: "ألغاز عربية مع الحل عن أشياء وكلمات مألوفة: اقرأ اللغز، وخمّن الجواب، ثم اكشف الحل وشارك اللغز مع العائلة والأصدقاء على واتساب. 30 لغزاً مجاناً.",
     },
     eyebrow: { en: "Think across languages", ar: "فكّر بلغتين" },
     headings: { en: "Arabic riddles with answers", ar: "ألغاز عربية مع الحل" },
@@ -253,15 +257,17 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // kids-riddles-019 and -021 got new puzzles in both languages.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
+    // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
+    lastModified: { en: "2026-11-18", ar: "2026-12-08" },
     paths: { en: "/family-riddles", ar: "/ar/alghaz-atfal/" },
     titles: {
       en: "24 Easy Riddles for Kids With Answers | Riddle Arabia",
-      ar: "24 لغزاً سهلاً للأطفال مع الحل | ريدل أرابيا",
+      ar: "ألغاز للأطفال مع الحل: 24 لغزاً سهلاً | ريدل أرابيا",
     },
     descriptions: {
       en: "24 easy riddles for kids with answers in Arabic and English: a crayon, a lamp, a pair of socks, then simple counting puzzles. Free for families and classrooms.",
-      ar: "24 لغزاً سهلاً للأطفال مع الحل بالعربية والإنجليزية: قلم شمع ومصباح وزوج من الجوارب، ثم ألغاز عدّ بسيطة. مجاناً للعائلة والصف.",
+      ar: "ألغاز للأطفال مع الحل، سهلة وممتعة: قلم شمع ومصباح وزوج من الجوارب، ثم ألغاز عدّ بسيطة. 24 لغزاً يقرؤها الكبار ويتسابق الصغار إلى حلّها في البيت أو الصف.",
     },
     eyebrow: { en: "Share the guess", ar: "شارك التخمين" },
     headings: { en: "Riddles for kids", ar: "ألغاز للأطفال مع الحل" },
@@ -480,15 +486,17 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Expanded to 60 on 2026-11-27 with thirty more puzzle-style cards from the same topic
     // (textbook items such as calculus definitions were left out).
     sitemapGeneration: "collections-2026-11",
-    lastModified: "2026-11-27",
+    // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
+    // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
+    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
     paths: { en: "/math-riddles", ar: "/ar/alghaz-riyadiyat/" },
     titles: {
       en: "60 Math Riddles With Answers, Easy to Hard | Riddle Arabia",
-      ar: "60 لغزاً رياضياً مع الحل من السهل إلى الصعب | ريدل أرابيا",
+      ar: "ألغاز رياضية مع الحل: 60 لغز أرقام وذكاء | ريدل أرابيا",
     },
     descriptions: {
       en: "60 math riddles and number puzzles with answers in English and Arabic: the bat and ball, the missing dollar, the clock hands and more. Work it out, then reveal.",
-      ar: "60 لغزاً رياضياً ولغز أرقام مع الحل بالعربية والإنجليزية: المضرب والكرة، والدولار المفقود، وعقارب الساعة وغيرها. احسبها بنفسك، ثم اكشف الحل.",
+      ar: "ألغاز رياضية مع الحل والشرح: المضرب والكرة، والدولار المفقود، وعقارب الساعة، و57 لغزاً آخر. أول إجابة تخطر ببالك غالباً خاطئة، فاحسبها بنفسك ثم اكشف الحل.",
     },
     eyebrow: { en: "Numbers that trick you", ar: "أرقام تخدعك" },
     headings: { en: "Math riddles with answers", ar: "ألغاز رياضية مع الحل" },
@@ -575,15 +583,17 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Expanded to 50 on 2026-11-27: eighteen new Classic Riddles cards (classic-riddles-124 to
     // -141) and the last two unfeatured hard cards of the two topics.
     sitemapGeneration: "collections-2026-11",
-    lastModified: "2026-11-27",
+    // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
+    // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
+    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
     paths: { en: "/hard-riddles", ar: "/ar/alghaz-saaba/" },
     titles: {
       en: "50 Hard Riddles With Answers (Brain Teasers) | Riddle Arabia",
-      ar: "50 لغزاً صعباً مع الحل: ألغاز ذكاء للكبار | ريدل أرابيا",
+      ar: "ألغاز صعبة مع الحل: 50 لغز ذكاء للكبار | ريدل أرابيا",
     },
     descriptions: {
       en: "50 hard riddles with answers in English and Arabic for adults who find easy riddles boring: three boxes, twelve balls, the bridge at night and more.",
-      ar: "50 لغزاً صعباً مع الحل بالعربية والإنجليزية، لمن يملّ من الألغاز السهلة: الصناديق الثلاثة، والكرات الاثنتا عشرة، والجسر ليلاً وغيرها من ألغاز الذكاء الكلاسيكية.",
+      ar: "ألغاز صعبة مع الحل وشرح طريقة التفكير: الصناديق الثلاثة، والكرات الاثنتا عشرة، وعبور الجسر ليلاً، و47 لغزاً آخر. هل تحلّ آخر خمسة ألغاز من دون مساعدة؟",
     },
     eyebrow: { en: "For stubborn solvers", ar: "لمن لا يستسلم" },
     headings: { en: "Hard riddles with answers", ar: "ألغاز صعبة مع الحل" },

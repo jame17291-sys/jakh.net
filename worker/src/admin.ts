@@ -135,7 +135,7 @@ function auditStatement(
   );
 }
 
-async function requireAdmin(request: Request, env: Env): Promise<SessionUser> {
+export async function requireAdmin(request: Request, env: Env): Promise<SessionUser> {
   const user = await requireUser(request, env);
   if (user.role !== "ADMIN" && user.role !== "OWNER") {
     throw new ApiError(403, "Administrator access is required", undefined, "ADMIN_REQUIRED");
@@ -427,12 +427,23 @@ function optionalSuggestionStatus(request: Request): SuggestionStatus | null {
   return status as SuggestionStatus;
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+interface WeeklyCountRow {
+  current: number;
+  previous: number;
+}
+
 export async function adminOverview(request: Request, env: Env): Promise<Response> {
   const admin = await requireAdmin(request, env);
   const schema = await env.DB.prepare("SELECT value FROM schema_meta WHERE key = 'schema_version'")
     .first<{ value: string }>();
   const editorialAvailable = Number(schema?.value || 0) >= 9;
-  const [users, admins, solves, pendingSuggestions, activeSessions, suspendedUsers, recentUsers, suggestions, editorial, recentEdits] = await Promise.all([
+  // Week-over-week trend windows: the last seven days and the seven days before them.
+  const now = Date.now();
+  const weekStart = new Date(now - 7 * DAY_MS).toISOString();
+  const previousWeekStart = new Date(now - 14 * DAY_MS).toISOString();
+  const [users, admins, solves, pendingSuggestions, activeSessions, suspendedUsers, recentUsers, suggestions, editorial, recentEdits, weeklyUsers, weeklySolves] = await Promise.all([
     env.DB.prepare("SELECT COUNT(*) AS count FROM users").first<{ count: number }>(),
     env.DB.prepare("SELECT COUNT(*) AS count FROM users WHERE role IN ('ADMIN', 'OWNER')").first<{ count: number }>(),
     env.DB.prepare("SELECT COUNT(*) AS count FROM progress WHERE status NOT LIKE 'wrong-%'").first<{ count: number }>(),
@@ -455,6 +466,16 @@ export async function adminOverview(request: Request, env: Env): Promise<Respons
          LEFT JOIN users editor ON editor.id = e.editor_user_id
         ORDER BY e.updated_at DESC, e.question_id ASC LIMIT 8`,
     ).all<RecentContentEditRow>() : { results: [] },
+    env.DB.prepare(
+      `SELECT COUNT(CASE WHEN created_at >= ? THEN 1 END) AS current,
+              COUNT(CASE WHEN created_at >= ? AND created_at < ? THEN 1 END) AS previous
+         FROM users WHERE created_at >= ?`,
+    ).bind(weekStart, previousWeekStart, weekStart, previousWeekStart).first<WeeklyCountRow>(),
+    env.DB.prepare(
+      `SELECT COUNT(CASE WHEN first_correct_at >= ? THEN 1 END) AS current,
+              COUNT(CASE WHEN first_correct_at >= ? AND first_correct_at < ? THEN 1 END) AS previous
+         FROM progress WHERE first_correct_at >= ?`,
+    ).bind(weekStart, previousWeekStart, weekStart, previousWeekStart).first<WeeklyCountRow>(),
   ]);
   const canViewEmail = admin.role === "OWNER";
   return json({
@@ -465,6 +486,10 @@ export async function adminOverview(request: Request, env: Env): Promise<Respons
       pendingSuggestions: pendingSuggestions?.count || 0,
       activeSessions: activeSessions?.count || 0,
       suspendedUsers: suspendedUsers?.count || 0,
+    },
+    trends: {
+      newMembers: { current: weeklyUsers?.current || 0, previous: weeklyUsers?.previous || 0 },
+      correctSolves: { current: weeklySolves?.current || 0, previous: weeklySolves?.previous || 0 },
     },
     editorialAvailable,
     editorial: editorialAvailable ? editorial || { drafts: 0, inReview: 0, publishedOverrides: 0 } : null,

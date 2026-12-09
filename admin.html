@@ -120,7 +120,9 @@
                 <span id="healthPill" class="status-pill is-pending" data-i18n="checking">Checking</span>
               </div>
               <p id="healthMessage" class="muted" data-i18n="healthChecking">Checking the Riddle Arabia API and database schema.</p>
+              <div id="releaseBanner" class="release-banner" role="status" hidden></div>
               <dl id="releaseFacts" class="fact-list" aria-label="Release"></dl>
+              <dl id="releaseHealthFacts" class="fact-list" aria-label="Release health"></dl>
               <p class="muted"><a id="releaseActionsLink" href="https://github.com/jame17291-sys/jakh.net/actions" target="_blank" rel="noopener" data-i18n="releaseHistory">Release history on GitHub</a></p>
               <div class="guardrail-list">
                 <span><i class="check-dot" aria-hidden="true"></i><span data-i18n="guardrailRoles">Server-enforced Riddle Arabia roles</span></span>
@@ -133,6 +135,12 @@
               <div id="recentSuggestions" class="activity-list"></div>
             </article>
           </div>
+
+          <article class="panel search-panel">
+            <div class="panel-heading compact-heading"><div><h2 data-i18n="searchPerformance">Search performance</h2><p id="searchSummary" class="muted" data-i18n="searchLoading">Loading Google Search data.</p></div><a class="text-button" href="https://search.google.com/search-console" target="_blank" rel="noopener" data-i18n="openSearchConsole">Open Search Console</a></div>
+            <section id="searchMetricGrid" class="metric-grid search-metrics compact-metrics" aria-label="Search performance"></section>
+            <div id="searchWatchlist" class="search-watchlist"></div>
+          </article>
 
           <div class="dashboard-grid">
             <article class="panel inventory-panel">
@@ -161,7 +169,7 @@
             <div class="filter-grid content-filter-grid">
               <label class="input-label content-search-label"><span data-i18n="searchQuestions">Search questions</span><input id="contentSearch" type="search" maxlength="96" data-i18n-placeholder="contentSearchPlaceholder" placeholder="Search all questions by text or ID"></label>
               <div class="category-picker"><label class="input-label"><span data-i18n="categorySearch">Find a category</span><input id="contentCategorySearch" type="search" maxlength="96" data-i18n-placeholder="categorySearchPlaceholder" placeholder="Filter category names" aria-controls="contentCategory"></label><label class="input-label"><span class="sr-only" data-i18n="contentCategory">Category</span><select id="contentCategory"><option value="" data-i18n="allCategories">All categories</option></select></label></div>
-              <label class="input-label"><span data-i18n="reviewState">Review state</span><select id="contentStatus"><option value="" data-i18n="allContentStates">All states</option><option value="UNEDITED" data-i18n="unedited">Unedited</option><option value="DRAFT" data-i18n="draft">Draft</option><option value="IN_REVIEW" data-i18n="inReview">In review</option><option value="PUBLISHED" data-i18n="published">Published</option><option value="LIVE" data-i18n="liveOverrides">Live overrides</option></select></label>
+              <label class="input-label"><span data-i18n="reviewState">Review state</span><select id="contentStatus"><option value="" data-i18n="allContentStates">All states</option><option value="UNEDITED" data-i18n="unedited">Unedited</option><option value="DRAFT" data-i18n="draft">Draft</option><option value="IN_REVIEW" data-i18n="inReview">In review</option><option value="PUBLISHED" data-i18n="published">Published</option><option value="LIVE" data-i18n="liveOverrides">Live overrides</option><option value="REPORTED" data-i18n="hasOpenReports">Has open reports</option></select></label>
               <button id="contentLoadButton" class="secondary-button filter-submit" type="button" data-i18n="loadQuestions">Refresh results</button>
             </div>
             <div class="filter-summary"><div id="contentActiveFilters" class="filter-chips" aria-live="polite"></div><button id="contentClearFilters" class="text-button" type="button" data-i18n="clearFilters">Clear filters</button></div>

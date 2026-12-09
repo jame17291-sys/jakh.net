@@ -12,6 +12,12 @@ export interface Env {
   VAPID_PUBLIC_KEY?: string;
   VAPID_PRIVATE_KEY?: string;
   VAPID_SUBJECT?: string;
+  /** Optional read-only GitHub token (public repository metadata and Actions only) for release health. */
+  RELEASE_STATUS_TOKEN?: string;
+  /** Optional Google service-account key (JSON) with read access to the Search Console property. */
+  SEARCH_CONSOLE_KEY?: string;
+  /** Search Console property, e.g. "sc-domain:riddlearabia.com". */
+  SEARCH_CONSOLE_PROPERTY?: string;
 }
 
 interface WorkerVersionMetadata {

@@ -12,6 +12,7 @@ import {
   withCors,
 } from "./http.js";
 import { PasswordHasher } from "./password-hasher.js";
+import { adminReleaseHealth, adminSearchPerformance } from "./admin-insights.js";
 import { adminMfaStatus, beginAdminMfa, cleanupExpiredMfaSetup, confirmAdminMfa, verifyAdminMfa } from "./admin-mfa.js";
 import {
   adminOverview,
@@ -191,6 +192,8 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/internal/autopilot/release" && method === "POST") return reserveAutopilotRelease(request, env);
   if (path === "/api/internal/autopilot/authorize-release" && method === "POST") return authorizeAutopilotRelease(request, env);
   if (path === "/api/admin/overview" && method === "GET") return adminOverview(request, env);
+  if (path === "/api/admin/release-health" && method === "GET") return adminReleaseHealth(request, env);
+  if (path === "/api/admin/search-performance" && method === "GET") return adminSearchPerformance(request, env);
   if (path === "/api/admin/content" && method === "GET") return adminContent(request, env);
   if (path === "/api/admin/users" && method === "GET") return adminUsers(request, env);
   if (path === "/api/admin/suggestions" && method === "GET") return adminSuggestions(request, env);

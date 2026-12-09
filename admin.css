@@ -552,3 +552,53 @@ html:has(#contentWorkspace.is-editing) { scroll-padding-block-end: calc(var(--co
 .inventory-held li { display: inline-flex; gap: .4rem; align-items: center; font-size: .82rem; }
 .inventory-held code { font-size: .75rem; color: var(--muted, #9aa6b2); }
 @media (max-width: 720px) { .inventory-row { grid-template-columns: auto 1fr auto; } .inventory-bar { display: none; } }
+
+/* Overview: the attention panel is half width, so its four tiles sit two per row and never clip labels. */
+.compact-metrics.editorial-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.compact-metrics .metric-card span { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.action-queue[hidden] { display: none; }
+
+/* Narrow screens: sections become one swipeable row instead of a wrapped block of buttons. */
+@media (max-width: 900px) {
+  .admin-tabs { display: flex; gap: 0.35rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; padding: 0.1rem 0.1rem 0.25rem; }
+  .admin-tabs::-webkit-scrollbar { display: none; }
+  .admin-tab { flex: 0 0 auto; width: auto; white-space: nowrap; overflow-wrap: normal; scroll-snap-align: start; justify-content: center; }
+  #autopilotTab { grid-column: auto; }
+}
+@media (max-width: 680px) {
+  .admin-tab { overflow-wrap: normal; padding: 0.55rem 0.8rem; }
+}
+
+/* Content Studio: compact rows so more of the catalogue fits on screen; questions with open reports stand out. */
+.content-question-list { gap: 0.3rem; }
+.content-question-item { padding: 0.45rem 0.65rem; border-radius: 9px; }
+.content-question-item strong { font-size: 0.8rem; }
+.content-question-item p { margin-top: 0.15rem; font-size: 0.8rem; -webkit-line-clamp: 1; line-clamp: 1; }
+.content-question-meta { justify-content: flex-start; gap: 0.35rem 0.75rem; margin-top: 0.2rem; font-size: 0.7rem; }
+.content-question-meta .content-question-category { color: var(--muted); }
+.content-question-item.has-reports { border-inline-start: 3px solid #f2b45d; }
+.report-badge { margin-inline-start: auto; padding: 0.05rem 0.45rem; border: 1px solid rgba(242, 180, 93, 0.55); border-radius: 999px; color: #f7cf8f; font-weight: 700; white-space: nowrap; }
+@media (forced-colors: active) { .content-question-item.has-reports { border-inline-start-color: Mark; } .report-badge { border-color: CanvasText; color: CanvasText; } }
+
+/* Release health and Search performance on the Overview. */
+.release-banner { margin: .5rem 0 .25rem; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: 10px; font-size: .86rem; font-weight: 650; }
+.release-banner.is-good { border-color: rgba(98, 214, 160, .45); background: rgba(98, 214, 160, .08); }
+.release-banner.is-warning { border-color: rgba(242, 180, 93, .6); background: rgba(242, 180, 93, .1); color: #f7cf8f; }
+.release-banner.is-danger { border-color: rgba(255, 120, 120, .6); background: rgba(255, 120, 120, .1); color: #ffb3b3; }
+.release-banner.is-muted { color: var(--muted); }
+.fact-list dd.is-danger-text { color: #ffb3b3; }
+.fact-list dd.is-warning-text { color: #f7cf8f; }
+.fact-list dd { text-align: end; }
+.fact-list dd a { color: inherit; }
+.search-panel { margin-bottom: 1.15rem; }
+.search-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.table-scroll { overflow-x: auto; }
+.search-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.search-table th, .search-table td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
+.search-table thead th { color: var(--muted); font-size: .75rem; font-weight: 700; }
+.search-table a { color: inherit; }
+.search-verdict { margin-inline-start: .35rem; padding: .05rem .4rem; border-radius: 999px; font-size: .72rem; border: 1px solid var(--line); }
+.search-verdict.searchBetter { border-color: rgba(98, 214, 160, .5); color: #9ee6c3; }
+.search-verdict.searchWorse { border-color: rgba(255, 120, 120, .5); color: #ffb3b3; }
+@media (max-width: 680px) { .search-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .release-banner { border: 2px solid CanvasText; } .search-verdict { border-color: CanvasText; color: CanvasText; } }

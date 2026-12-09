@@ -154,6 +154,7 @@ export async function startAdminWorkspaceFixture({ port = 0, siteRoot = ROOT } =
         }
         if (path === "/admin/overview") return json({
           metrics: { users: 12, administrators: 2, activeSessions: 4, solved: 350, pendingSuggestions: state.suggestions.filter((item) => item.status === "new").length, suspendedUsers: 1 },
+          trends: { newMembers: { current: 3, previous: 1 }, correctSolves: { current: 41, previous: 35 } },
           permissions: { canViewEmail: role === "OWNER" },
           recentUsers: [{ id: "fixture-member", username: "FixtureMember", email: "member@example.test", role: "USER", createdAt: NOW }],
           recentSuggestions: state.suggestions,
@@ -164,6 +165,27 @@ export async function startAdminWorkspaceFixture({ port = 0, siteRoot = ROOT } =
             publishedOverrides: state.edits.filter((edit) => edit.hasPublishedVersion).length,
           },
           recentEdits: state.edits,
+        });
+        if (path === "/admin/release-health") return json({
+          available: true, repository: "fixture/repository", tokenConfigured: false, checkedAt: NOW,
+          main: { commit: "b".repeat(40), protected: true, committedAt: NOW, title: "Fixture change" },
+          lastRelease: { name: "Release on merge", status: "completed", conclusion: "success", url: "https://github.com/fixture/run/2", commit: "b".repeat(40), createdAt: NOW, updatedAt: NOW },
+          pendingApprovals: [{ name: "Static site", status: "waiting", conclusion: null, url: "https://github.com/fixture/run/3", commit: "b".repeat(40), createdAt: NOW, updatedAt: NOW, expiresAt: NOW }],
+          deployed: { site: { commit: "a".repeat(40) }, api: { commit: "b".repeat(40) } },
+          behind: { commits: 1, releasable: true },
+        });
+        if (path === "/admin/search-performance") return json({
+          configured: true, available: true, property: "sc-domain:example.test",
+          week: { start: "2026-11-30", end: "2026-12-06", clicks: 84, impressions: 4210, ctr: 0.01995, position: 11.4 },
+          previousWeek: { start: "2026-11-23", end: "2026-11-29", clicks: 71, impressions: 4020, ctr: 0.01766, position: 12.1 },
+          watchlist: {
+            changedOn: "2026-12-08", baselineCtr: { low: 0.012, high: 0.021 },
+            before: { start: "2026-11-10", end: "2026-12-07" }, after: { start: "2026-12-08", end: "2026-12-14" },
+            pages: [
+              { path: "/ar/alghaz/", before: { clicks: 9, impressions: 600, ctr: 0.015 }, after: { clicks: 6, impressions: 210, ctr: 0.0286 } },
+              { path: "/ar/alghaz-saaba/", before: { clicks: 5, impressions: 410, ctr: 0.0122 }, after: { clicks: 0, impressions: 0, ctr: 0 } },
+            ],
+          },
         });
         if (path === "/admin/content" && request.method === "GET") {
           // Capture before waiting to reproduce an old read returning after a newer mutation.

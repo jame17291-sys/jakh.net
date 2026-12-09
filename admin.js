@@ -82,6 +82,46 @@
       releaseSchema: "Database schema",
       releaseUnknown: "not reported",
       releaseHistory: "Release history on GitHub",
+      releaseMainProtected: "Main branch protected",
+      releaseLastRun: "Last release",
+      releasePending: "Waiting for approval",
+      releaseLiveCommit: "Live site commit",
+      releaseMainCommit: "Latest on main",
+      releaseYes: "Yes",
+      releaseNo: "No — releases will not start",
+      releaseNone: "None",
+      releasePendingItem: "{name} · expires {date}",
+      releaseBehind: "The live site is {count} commit(s) behind main. Merging started a release; approve it in GitHub Actions if it is waiting.",
+      releaseBehindDocs: "Main has {count} newer commit(s), all documentation only, so no release is needed.",
+      releaseAwaiting: "A release is waiting for your approval in GitHub Actions.",
+      releaseCurrent: "The live site matches the latest main.",
+      releaseHealthUnavailable: "GitHub release data is unavailable right now ({reason}).",
+      releaseRunning: "running",
+      releaseSucceeded: "succeeded",
+      releaseFailed: "failed",
+      releaseCancelled: "cancelled",
+      releaseSkipped: "skipped",
+      releaseWaiting: "waiting for approval",
+      searchPerformance: "Search performance",
+      searchLoading: "Loading Google Search data.",
+      openSearchConsole: "Open Search Console",
+      searchNotConfigured: "Search Console is not connected yet. The owner can add a read-only key; see docs/ADMIN-WORKSPACE.md.",
+      searchInvalidKey: "The Search Console key is not valid. Replace it with the service account's JSON key.",
+      searchUnavailable: "Search Console data is unavailable right now ({reason}).",
+      searchWeek: "Last 7 days with data: {start} to {end}",
+      searchClicks: "Clicks",
+      searchImpressions: "Impressions",
+      searchCtr: "Click-through rate",
+      searchPosition: "Average position",
+      searchVsLastWeek: "{previous} the week before",
+      searchWatchTitle: "Pages rewritten on {date} (baseline CTR {low}–{high})",
+      searchPage: "Page",
+      searchBefore: "CTR before",
+      searchAfter: "CTR since",
+      searchAfterPending: "waiting for data",
+      searchBetter: "above baseline",
+      searchSame: "within baseline",
+      searchWorse: "below baseline",
       contentInventory: "Content inventory",
       inventoryLoading: "Loading the published catalog.",
       inventoryUnavailable: "The published catalog could not be loaded.",
@@ -330,6 +370,46 @@
       releaseSchema: "مخطط قاعدة البيانات",
       releaseUnknown: "غير مُبلّغ",
       releaseHistory: "سجل الإصدارات على GitHub",
+      releaseMainProtected: "الفرع الرئيسي محمي",
+      releaseLastRun: "آخر إصدار",
+      releasePending: "بانتظار الموافقة",
+      releaseLiveCommit: "نسخة الموقع المنشورة",
+      releaseMainCommit: "أحدث نسخة على main",
+      releaseYes: "نعم",
+      releaseNo: "لا، لن تبدأ الإصدارات",
+      releaseNone: "لا يوجد",
+      releasePendingItem: "{name} · تنتهي في {date}",
+      releaseBehind: "الموقع المنشور متأخر عن main بعدد {count} من التغييرات. بدأ الدمج إصدارًا؛ وافق عليه في GitHub Actions إن كان بانتظارك.",
+      releaseBehindDocs: "على main تغييرات أحدث ({count})، كلها في التوثيق فقط، فلا حاجة إلى إصدار.",
+      releaseAwaiting: "يوجد إصدار بانتظار موافقتك في GitHub Actions.",
+      releaseCurrent: "الموقع المنشور مطابق لأحدث نسخة على main.",
+      releaseHealthUnavailable: "بيانات الإصدارات من GitHub غير متاحة الآن ({reason}).",
+      releaseRunning: "قيد التشغيل",
+      releaseSucceeded: "نجح",
+      releaseFailed: "فشل",
+      releaseCancelled: "أُلغي",
+      releaseSkipped: "تُخطّي",
+      releaseWaiting: "بانتظار الموافقة",
+      searchPerformance: "الأداء في البحث",
+      searchLoading: "جارٍ تحميل بيانات بحث Google.",
+      openSearchConsole: "افتح Search Console",
+      searchNotConfigured: "لم يُربط Search Console بعد. يستطيع المالك إضافة مفتاح للقراءة فقط؛ راجع docs/ADMIN-WORKSPACE.md.",
+      searchInvalidKey: "مفتاح Search Console غير صالح. استبدله بمفتاح JSON الخاص بحساب الخدمة.",
+      searchUnavailable: "بيانات Search Console غير متاحة الآن ({reason}).",
+      searchWeek: "آخر 7 أيام متاحة: من {start} إلى {end}",
+      searchClicks: "النقرات",
+      searchImpressions: "مرات الظهور",
+      searchCtr: "نسبة النقر",
+      searchPosition: "متوسط الترتيب",
+      searchVsLastWeek: "{previous} في الأسبوع السابق",
+      searchWatchTitle: "الصفحات التي أُعيدت كتابتها في {date} (نسبة النقر السابقة {low}–{high})",
+      searchPage: "الصفحة",
+      searchBefore: "نسبة النقر قبل",
+      searchAfter: "نسبة النقر بعد",
+      searchAfterPending: "بانتظار البيانات",
+      searchBetter: "أعلى من السابق",
+      searchSame: "ضمن المعدل السابق",
+      searchWorse: "أقل من السابق",
       contentInventory: "جرد المحتوى",
       inventoryLoading: "جارٍ تحميل الفهرس المنشور.",
       inventoryUnavailable: "تعذّر تحميل الفهرس المنشور.",
@@ -512,7 +592,7 @@
 
   Object.assign(COPY.en, {
     adminNavigation: "Administration navigation", adminSections: "Administration sections", siteHome: "Riddle Arabia home", editorialWork: "Editorial work", accountMetrics: "Account metrics",
-    editorialUnavailable: "Editorial data is temporarily unavailable. Refresh to try again.", liveOverrides: "Live overrides", browseContent: "Browse content", categorySearch: "Find a category", categorySearchPlaceholder: "Category name",
+    editorialUnavailable: "Editorial data is temporarily unavailable. Refresh to try again.", liveOverrides: "Live overrides", weekTrend: "+{current} in the last 7 days · {previous} the week before", hasOpenReports: "Has open reports", openReportsCount: "Open reports: {count}", browseContent: "Browse content", categorySearch: "Find a category", categorySearchPlaceholder: "Category name",
     allCategories: "All categories", clearFilters: "Clear filters", pageSize: "Per page",
     previousPage: "Previous", nextPage: "Next", backToResults: "Back to results",
     editorLanguage: "Editing language", english: "English", arabic: "العربية", compareLanguages: "Compare",
@@ -541,7 +621,7 @@
   });
   Object.assign(COPY.ar, {
     adminNavigation: "التنقل في الإدارة", adminSections: "أقسام الإدارة", siteHome: "الصفحة الرئيسية لـ Riddle Arabia", editorialWork: "العمل التحريري", accountMetrics: "إحصاءات الحسابات",
-    editorialUnavailable: "البيانات التحريرية غير متاحة مؤقتًا. حدّث الصفحة للمحاولة مجددًا.", liveOverrides: "التعديلات المعروضة", browseContent: "تصفح المحتوى", categorySearch: "ابحث عن موضوع", categorySearchPlaceholder: "اسم الموضوع",
+    editorialUnavailable: "البيانات التحريرية غير متاحة مؤقتًا. حدّث الصفحة للمحاولة مجددًا.", liveOverrides: "التعديلات المعروضة", weekTrend: "+{current} خلال آخر 7 أيام · {previous} في الأسبوع السابق", hasOpenReports: "عليه بلاغات مفتوحة", openReportsCount: "بلاغات مفتوحة: {count}", browseContent: "تصفح المحتوى", categorySearch: "ابحث عن موضوع", categorySearchPlaceholder: "اسم الموضوع",
     allCategories: "كل المواضيع", clearFilters: "مسح المرشحات", pageSize: "في الصفحة",
     previousPage: "السابق", nextPage: "التالي", backToResults: "العودة إلى النتائج",
     editorLanguage: "لغة التحرير", english: "English", arabic: "العربية", compareLanguages: "مقارنة",
@@ -654,6 +734,7 @@
       catalog: null,
       cards: [],
       edits: new Map(),
+      reports: new Map(),
       selectedId: null,
       category: "",
       revisions: [],
@@ -800,6 +881,8 @@
     renderGate();
     if (state.me) renderIdentity();
     if (state.overview) renderOverview(state.overview);
+    renderReleaseHealth();
+    renderSearchPerformance();
     if (state.health) renderHealth(state.health);
     renderRelease();
     if (els.inventoryList?.innerHTML) void loadInventory();
@@ -934,10 +1017,14 @@
     const metrics = data.metrics || {};
     // Headline row: how the site is doing. Editorial counts live in the
     // "What needs attention" panel below, where the work is.
+    // Week-over-week notes say whether a total is moving, not just how big it is.
+    const weekly = (trend, fallback) => (trend && Number.isFinite(trend.current)
+      ? t("weekTrend", { current: numberFormat(trend.current), previous: numberFormat(trend.previous || 0) })
+      : fallback);
     els.accountMetricGrid.innerHTML = [
-      metric(t("members"), metrics.users, t("allTime")),
+      metric(t("members"), metrics.users, weekly(data.trends?.newMembers, t("allTime"))),
       metric(t("activeSessions"), metrics.activeSessions, t("liveNow")),
-      metric(t("correctSolves"), metrics.solved, t("answeredCorrectly")),
+      metric(t("correctSolves"), metrics.solved, weekly(data.trends?.correctSolves, t("answeredCorrectly"))),
       metric(t("suspendedAccounts"), metrics.suspendedUsers, t("accessRestricted")),
     ].join("");
     const editorial = data.editorial || {};
@@ -956,15 +1043,10 @@
     els.feedbackCount.textContent = numberFormat(metrics.pendingSuggestions);
     els.lastUpdated.textContent = dateFormat(new Date().toISOString(), true);
 
-    const queue = [];
-    if (metrics.pendingSuggestions > 0) {
-      queue.push(`<div class="queue-item"><div><strong>${escapeHtml(numberFormat(metrics.pendingSuggestions))}</strong><span>${escapeHtml(t("feedbackAwaiting"))}</span></div><button class="text-button" type="button" data-open-tab="feedback">${escapeHtml(t("reviewFeedback"))}</button></div>`);
-    }
-    if (editorial.inReview > 0) {
-      queue.push(`<div class="queue-item"><div><strong>${escapeHtml(numberFormat(editorial.inReview))}</strong><span>${escapeHtml(t("pendingReview"))}</span></div><button class="text-button" type="button" data-content-queue="IN_REVIEW">${escapeHtml(t("reviewDrafts"))}</button></div>`);
-    }
-    if (!queue.length) queue.push(`<div class="empty-state">${escapeHtml(t("allCaughtUp"))}</div>`);
-    els.actionQueue.innerHTML = queue.join("");
+    // The four tiles above already link to each queue; only say so when nothing is waiting.
+    const caughtUp = !(metrics.pendingSuggestions > 0) && !(editorial.inReview > 0) && data.editorialAvailable !== false;
+    els.actionQueue.hidden = !caughtUp;
+    els.actionQueue.innerHTML = caughtUp ? `<div class="empty-state">${escapeHtml(t("allCaughtUp"))}</div>` : "";
 
     const canViewEmail = Boolean(data.permissions?.canViewEmail);
     els.recentUsers.innerHTML = data.recentUsers?.length
@@ -1020,6 +1102,113 @@
       state.release = { ...(state.release || {}), site: null };
     }
     renderRelease();
+  }
+
+  // Release health from GitHub Actions, read through the API (the admin CSP cannot reach GitHub).
+  function releaseRunLabel(run) {
+    if (!run) return t("releaseNone");
+    const key = run.status === "waiting" ? "releaseWaiting"
+      : run.status !== "completed" ? "releaseRunning"
+        : { success: "releaseSucceeded", failure: "releaseFailed", cancelled: "releaseCancelled", skipped: "releaseSkipped" }[run.conclusion] || "releaseFailed";
+    return `${t(key)} · ${dateFormat(run.updatedAt || run.createdAt, true)}`;
+  }
+
+  function renderReleaseHealth() {
+    if (!els.releaseHealthFacts) return;
+    const health = state.releaseHealth;
+    const banner = (text, tone) => {
+      els.releaseBanner.hidden = !text;
+      els.releaseBanner.className = `release-banner ${tone || ""}`;
+      els.releaseBanner.textContent = text || "";
+    };
+    if (!health) { banner(""); els.releaseHealthFacts.innerHTML = ""; return; }
+    if (!health.available) {
+      banner(t("releaseHealthUnavailable", { reason: String(health.reason || "unavailable").replace(/_/gu, " ") }), "is-muted");
+      els.releaseHealthFacts.innerHTML = "";
+      return;
+    }
+    const link = (url, text) => (url && /^https:\/\/github\.com\//u.test(url)
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`
+      : escapeHtml(text));
+    const fact = (label, html, tone = "") => `<div><dt>${escapeHtml(label)}</dt><dd class="${tone}">${html}</dd></div>`;
+    const pending = health.pendingApprovals || [];
+    const behind = health.behind;
+    els.releaseHealthFacts.innerHTML = [
+      fact(t("releaseMainProtected"), escapeHtml(t(health.main?.protected ? "releaseYes" : "releaseNo")), health.main?.protected ? "" : "is-danger-text"),
+      fact(t("releaseLastRun"), link(health.lastRelease?.url, releaseRunLabel(health.lastRelease)), health.lastRelease?.conclusion === "failure" ? "is-danger-text" : ""),
+      fact(t("releasePending"), pending.length
+        ? pending.map((run) => link(run.url, t("releasePendingItem", { name: run.name || "—", date: dateFormat(run.expiresAt) }))).join("<br>")
+        : escapeHtml(t("releaseNone")), pending.length ? "is-warning-text" : ""),
+      fact(t("releaseLiveCommit"), `<code dir="ltr">${escapeHtml(shortId(health.deployed?.site?.commit) || "—")}</code>`),
+      fact(t("releaseMainCommit"), `<code dir="ltr">${escapeHtml(shortId(health.main?.commit) || "—")}</code>`),
+    ].join("");
+    if (!health.main?.protected) banner(t("releaseNo"), "is-danger");
+    else if (behind?.releasable && behind.commits > 0) banner(t("releaseBehind", { count: numberFormat(behind.commits) }), "is-warning");
+    else if (pending.length) banner(t("releaseAwaiting"), "is-warning");
+    else if (behind && behind.commits > 0) banner(t("releaseBehindDocs", { count: numberFormat(behind.commits) }), "is-good");
+    else if (behind) banner(t("releaseCurrent"), "is-good");
+    else banner("");
+  }
+
+  async function loadReleaseHealth() {
+    try {
+      state.releaseHealth = await api("/admin/release-health");
+    } catch (error) {
+      // Session and authenticator failures re-gate the workspace; anything else only hides this card.
+      if (error instanceof AdminApiError && (error.status === 401 || ["MFA_REQUIRED", "MFA_ENROLLMENT_REQUIRED"].includes(error.code))) throw error;
+      state.releaseHealth = { available: false, reason: "unavailable" };
+    }
+    renderReleaseHealth();
+  }
+
+  // Google Search performance: weekly totals plus the pages rewritten for a better click-through rate.
+  function percent(value) {
+    return new Intl.NumberFormat(state.lang === "ar" ? "ar" : "en", { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Number(value) || 0);
+  }
+
+  function renderSearchPerformance() {
+    if (!els.searchSummary) return;
+    const data = state.search;
+    els.searchMetricGrid.innerHTML = "";
+    els.searchWatchlist.innerHTML = "";
+    if (!data) { els.searchSummary.textContent = t("searchLoading"); return; }
+    if (!data.configured) { els.searchSummary.textContent = t(data.reason === "invalid_key" ? "searchInvalidKey" : "searchNotConfigured"); return; }
+    if (!data.available) {
+      els.searchSummary.textContent = t("searchUnavailable", { reason: String(data.reason || "unavailable").replace(/_/gu, " ") });
+      return;
+    }
+    els.searchSummary.textContent = t("searchWeek", { start: data.week.start, end: data.week.end });
+    const card = (label, value, note) => `<article class="metric-card"><span>${escapeHtml(label)}</span><strong class="metric-value">${escapeHtml(value)}</strong><span class="metric-note">${escapeHtml(note)}</span></article>`;
+    const previous = data.previousWeek || {};
+    els.searchMetricGrid.innerHTML = [
+      card(t("searchClicks"), numberFormat(data.week.clicks), t("searchVsLastWeek", { previous: numberFormat(previous.clicks || 0) })),
+      card(t("searchImpressions"), numberFormat(data.week.impressions), t("searchVsLastWeek", { previous: numberFormat(previous.impressions || 0) })),
+      card(t("searchCtr"), percent(data.week.ctr), t("searchVsLastWeek", { previous: percent(previous.ctr) })),
+      card(t("searchPosition"), data.week.position ? data.week.position.toFixed(1) : "—", t("searchVsLastWeek", { previous: previous.position ? previous.position.toFixed(1) : "—" })),
+    ].join("");
+    const watch = data.watchlist;
+    if (!watch) return;
+    const verdict = (row) => {
+      if (!row.after || !row.after.impressions) return `<span class="muted">${escapeHtml(t("searchAfterPending"))}</span>`;
+      const ctr = row.after.ctr;
+      const key = ctr > watch.baselineCtr.high ? "searchBetter" : ctr < watch.baselineCtr.low ? "searchWorse" : "searchSame";
+      return `${escapeHtml(percent(ctr))} <span class="search-verdict ${key}">${escapeHtml(t(key))}</span>`;
+    };
+    els.searchWatchlist.innerHTML = `<p class="inventory-caption">${escapeHtml(t("searchWatchTitle", { date: watch.changedOn, low: percent(watch.baselineCtr.low), high: percent(watch.baselineCtr.high) }))}</p>
+      <div class="table-scroll"><table class="search-table"><thead><tr><th scope="col">${escapeHtml(t("searchPage"))}</th><th scope="col">${escapeHtml(t("searchBefore"))}</th><th scope="col">${escapeHtml(t("searchAfter"))}</th></tr></thead><tbody>
+      ${watch.pages.map((row) => `<tr><th scope="row"><a href="${escapeHtml(row.path)}" target="_blank" rel="noopener" dir="ltr">${escapeHtml(row.path)}</a></th><td>${escapeHtml(percent(row.before?.ctr))} <small class="muted">(${escapeHtml(numberFormat(row.before?.impressions || 0))})</small></td><td>${verdict(row)}</td></tr>`).join("")}
+      </tbody></table></div>`;
+  }
+
+  async function loadSearchPerformance() {
+    try {
+      state.search = await api("/admin/search-performance");
+    } catch (error) {
+      // Session and authenticator failures re-gate the workspace; anything else only hides this card.
+      if (error instanceof AdminApiError && (error.status === 401 || ["MFA_REQUIRED", "MFA_ENROLLMENT_REQUIRED"].includes(error.code))) throw error;
+      state.search = { configured: true, available: false, reason: "unavailable" };
+    }
+    renderSearchPerformance();
   }
 
   // Published topics from the public catalog, thinnest first, plus the
@@ -1299,6 +1488,7 @@
       IN_REVIEW: "inReview",
       PUBLISHED: "published",
       LIVE: "liveOverrides",
+      REPORTED: "hasOpenReports",
     }[status] || "unedited");
   }
 
@@ -1358,6 +1548,24 @@
     return edits;
   }
 
+  // Open question reports ("new" feedback that names a card), counted per question so the
+  // library can flag and filter them. Bounded to ten pages; a failure only hides the counts.
+  async function loadOpenReports() {
+    const counts = new Map();
+    let offset = 0;
+    for (let page = 0; page < 10 && offset >= 0; page += 1) {
+      const params = new URLSearchParams({ status: "new", limit: "100", offset: String(offset) });
+      const data = await api(`/admin/suggestions?${params}`);
+      for (const suggestion of data.suggestions || []) {
+        const report = parseQuestionReport(suggestion.text);
+        if (report) counts.set(report.questionId, (counts.get(report.questionId) || 0) + 1);
+      }
+      const next = Number.isInteger(data.nextOffset) ? data.nextOffset : -1;
+      offset = next > offset ? next : -1;
+    }
+    return counts;
+  }
+
   async function loadStaticCategories(categories, refresh = false) {
     // Four workers bound network concurrency; cached categories are reused by filters and search.
     const results = new Array(categories.length);
@@ -1398,7 +1606,9 @@
     return state.content.cards.filter((card) => {
       const edit = state.content.edits.get(card.id);
       if (state.content.category && card.categorySlug !== state.content.category) return false;
-      if (status === "LIVE" ? !edit?.hasPublishedVersion : status && (edit?.workflowStatus || "UNEDITED") !== status) return false;
+      if (status === "REPORTED") {
+        if (!state.content.reports.get(card.id)) return false;
+      } else if (status === "LIVE" ? !edit?.hasPublishedVersion : status && (edit?.workflowStatus || "UNEDITED") !== status) return false;
       if (!search) return true;
       const snapshot = activeContentSnapshot(card);
       return [card.id, snapshot.question?.en, snapshot.question?.ar, snapshot.answer?.en, snapshot.answer?.ar,
@@ -1434,10 +1644,14 @@
       const edit = state.content.edits.get(card.id);
       const snapshot = activeContentSnapshot(card);
       const active = state.content.selectedId === card.id;
-      return `<button class="content-question-item${active ? " is-active" : ""}" type="button" data-content-question="${escapeHtml(card.id)}" ${active ? 'aria-current="true"' : ""}>
-        <strong>${escapeHtml(card.id)}</strong><span class="content-question-category">${escapeHtml(categoryTitle(card.categorySlug))}</span>
+      const reportCount = state.content.reports.get(card.id) || 0;
+      const reportBadge = reportCount
+        ? `<span class="report-badge" title="${escapeHtml(t("openReportsCount", { count: numberFormat(reportCount) }))}">${escapeHtml(t("openReportsCount", { count: numberFormat(reportCount) }))}</span>`
+        : "";
+      return `<button class="content-question-item${active ? " is-active" : ""}${reportCount ? " has-reports" : ""}" type="button" data-content-question="${escapeHtml(card.id)}" ${active ? 'aria-current="true"' : ""}>
+        <strong dir="ltr">${escapeHtml(card.id)}</strong>
         <p dir="auto">${escapeHtml(snapshot.question?.[state.lang] || snapshot.question?.en || "—")}</p>
-        <span class="content-question-meta"><span>${escapeHtml(contentStatusLabel(edit?.workflowStatus || "UNEDITED"))}</span><span>v${escapeHtml(edit?.version || 0)}</span></span>
+        <span class="content-question-meta"><span class="content-question-category">${escapeHtml(categoryTitle(card.categorySlug))}</span><span>${escapeHtml(contentStatusLabel(edit?.workflowStatus || "UNEDITED"))}</span><span>v${escapeHtml(edit?.version || 0)}</span>${reportBadge}</span>
       </button>`;
     }).join("") : `<div class="${state.content.loading ? "loading-state" : "empty-state"}">${escapeHtml(t(state.content.loading ? "loading" : "noMatchingQuestions"))}</div>`;
   }
@@ -1633,12 +1847,17 @@
     try {
       await loadContentCatalog();
       const categories = state.content.catalog.categories || [];
-      const [cards, edits] = await Promise.all([loadStaticCategories(categories, refresh), loadAllContentEdits()]);
+      const [cards, edits, reports] = await Promise.all([
+        loadStaticCategories(categories, refresh),
+        loadAllContentEdits(),
+        loadOpenReports().catch(() => null),
+      ]);
       // Any selection, input, or completed save supersedes this refresh, including A → B → A.
       // Discard the whole response so stale metadata cannot replace a newer successful save.
       if (version !== state.content.loadVersion || editorRevision !== state.content.editorRevision) return;
       state.content.cards = cards;
       state.content.edits = new Map(edits.map((edit) => [edit.questionId, edit]));
+      state.content.reports = reports || new Map();
       state.content.category = category;
       state.content.loaded = true;
       state.content.dirty = false;
@@ -2071,7 +2290,7 @@
 
   async function refreshVisible(showMessage = false) {
     if (showMessage && state.activeTab === "content" && !confirmContentLeave()) return;
-    const tasks = [loadOverview(), loadHealth(), loadSecurity(), loadRelease(), loadInventory()];
+    const tasks = [loadOverview(), loadHealth(), loadSecurity(), loadRelease(), loadReleaseHealth(), loadSearchPerformance(), loadInventory()];
     if (state.activeTab === "people") tasks.push(loadPeople(true));
     if (state.activeTab === "feedback") tasks.push(loadFeedback(true));
     if (state.activeTab === "content") tasks.push(loadContentCategory({ preserveSelection: true, refresh: showMessage, authorized: true }));
@@ -2161,6 +2380,10 @@
       button.setAttribute("aria-selected", String(active));
       button.tabIndex = active ? 0 : -1;
       if (active && moveFocus) button.focus();
+      // On narrow screens the tabs scroll sideways; keep the chosen one in view.
+      if (active && button.parentElement && button.parentElement.scrollWidth > button.parentElement.clientWidth) {
+        button.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
     });
     $$("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== tab; });
     if (tab === "people" && !state.people.items.length) void loadPeople(true).catch(handleActionError);
@@ -2734,7 +2957,8 @@
       "contentUnpublish", "contentHistory", "contentHistoryList",
       "contentCategorySearch", "contentActiveFilters", "contentClearFilters", "contentPageSize", "contentPageInfo", "contentPreviousPage", "contentNextPage",
       "contentWorkspace", "contentBackButton", "contentPreviewLanguage", "contentAddSource", "contentSaveState", "contentReportContext", "contentPublishedState",
-      "recentEdits", "accountMetricGrid", "releaseFacts", "inventorySummary", "inventoryList",
+      "recentEdits", "accountMetricGrid", "releaseFacts", "releaseBanner", "releaseHealthFacts",
+      "searchSummary", "searchMetricGrid", "searchWatchlist", "inventorySummary", "inventoryList",
       "autopilotTab", "autopilotPanel", "autopilotStatus", "autopilotStatusMessage", "autopilotError", "autopilotRefresh", "autopilotToggle",
       "autopilotPolicy", "autopilotBudgetMessage", "autopilotLastRun", "autopilotRuns",
     ].forEach((id) => { els[id] = document.getElementById(id); });

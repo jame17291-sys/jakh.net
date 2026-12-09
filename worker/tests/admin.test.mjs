@@ -697,6 +697,33 @@ test("overview counts editorial work separately from live overrides and returns 
   assert.doesNotMatch(JSON.stringify(body), /private-hash|private-salt|draftJson/u);
 });
 
+test("overview reports week-over-week trends for new members and first correct solves", async (t) => {
+  const { database, env } = await persistedAdminEnv(t);
+  const daysAgo = (days) => new Date(Date.now() - days * 86_400_000).toISOString();
+  const addUser = (id, createdAt) => database.prepare(
+    `INSERT INTO users (id, username, username_key, password_hash, password_salt, password_iterations, created_at, updated_at)
+     VALUES (?, ?, ?, 'hash', 'salt', 100000, ?, ?)`,
+  ).run(id, id, id, createdAt, createdAt);
+  addUser("recent-1", daysAgo(1));
+  addUser("recent-2", daysAgo(6));
+  addUser("previous-1", daysAgo(9));
+  addUser("old-1", daysAgo(40));
+  const solve = (userId, cardId, firstCorrectAt) => database.prepare(
+    "INSERT INTO progress (user_id, card_id, category_id, status, first_correct_at, created_at, updated_at) VALUES (?, ?, 'science', 'correct', ?, ?, ?)",
+  ).run(userId, cardId, firstCorrectAt, firstCorrectAt || daysAgo(1), daysAgo(1));
+  solve("recent-1", "card-1", daysAgo(2));
+  solve("recent-1", "card-2", daysAgo(10));
+  solve("recent-1", "card-3", daysAgo(12));
+  solve("recent-1", "card-4", null);
+  solve("old-1", "card-1", daysAgo(30));
+  const body = await (await adminOverview(request("/api/admin/overview"), env)).json();
+  // actor-1 was created "now", so it counts as a new member this week.
+  assert.deepEqual(body.trends, {
+    newMembers: { current: 3, previous: 1 },
+    correctSolves: { current: 1, previous: 2 },
+  });
+});
+
 test("schema 8 administration fails closed until the authenticator migration is applied", async (t) => {
   const { env, queries } = await persistedAdminEnv(t, "ADMIN", 8);
   await assert.rejects(adminOverview(request("/api/admin/overview"), env), (error) => error.code === "MFA_UNAVAILABLE" && error.status === 503);

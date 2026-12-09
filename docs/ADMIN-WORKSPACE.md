@@ -4,12 +4,33 @@ The admin workspace supports the correction journey from a visitor report to a b
 
 ## Daily work
 
-- Overview prioritizes new feedback, drafts, pending reviews and active published overrides. Each editorial count opens its matching list. Account and service information is available under the secondary account summary.
+- Overview prioritizes new feedback, drafts, pending reviews and active published overrides. Each editorial count opens its matching list.
 - Content opens across all categories. Search matches IDs and English or Arabic question/answer text. Category names can be filtered separately. Results paginate and retain their filters when returning from the editor.
 - At narrower widths, selecting a question opens a dedicated editor with Back to results. Wider layouts keep the list beside the editor. Short result lists do not reserve an empty fixed-height panel.
 - English, Arabic and Compare control the editing view. Preview has its own language control. English content remains left-to-right inside the Arabic interface.
 - Sources use separate title, publisher and HTTPS URL fields. Existing punctuation is preserved. Validation follows the API's eight-source limit.
 - The save bar remains reachable while editing. Draft changes survive interface-language and section changes. Actions that would discard changes prompt first. Failed saves retain the user's input; input typed during an in-flight save is not replaced by the older response.
+
+- The headline numbers show the last seven days against the seven days before (new members, first correct solves). "What needs attention" shows four tiles, two per row; each opens its list, and "All caught up" appears only when nothing is waiting.
+- On phones the section tabs are one row that scrolls sideways; the chosen tab scrolls into view.
+- The question library uses compact rows (ID, question, category, state, version). Questions with open reports carry an amber edge and a count, and the Review state filter has "Has open reports". Counts come from new feedback whose text starts with `[REPORT] category/question-id:` (up to 1,000 newest).
+
+## Release health and search (Overview)
+
+`GET /api/admin/release-health` (admins) reads public GitHub Actions data for this repository: whether `main` is protected, the last Release on merge run, runs waiting for `production` approval (GitHub fails a wait after 30 days), the commit of the last successful Static site deploy and how many commits `main` is ahead. Docs-only and Markdown-only commits never count as unreleased. Results are cached for five minutes (failures for one minute). Without a token GitHub allows 60 requests an hour from the Cloudflare address, so add an optional token:
+
+- `RELEASE_STATUS_TOKEN`: a fine-grained GitHub token limited to this repository with read-only **Actions** and **Contents** (and **Metadata**) access, no write permissions.
+
+`GET /api/admin/search-performance` (admins) shows clicks, impressions, click-through rate and average position for the last seven days with data (Search Console lags about three days) against the week before, plus the five Arabic pages rewritten on 2026-12-08 against their own 28 days before the change and the 1.2–2.1% baseline. Cached for an hour. It needs:
+
+- `SEARCH_CONSOLE_KEY`: the JSON key of a Google Cloud service account (free). Enable the Search Console API in that project, then add the service account's email as a **Restricted** user of the property in Search Console.
+- `SEARCH_CONSOLE_PROPERTY` (optional): `sc-domain:riddlearabia.com` by default; use `https://riddlearabia.com/` for a URL-prefix property.
+
+Add these as GitHub Actions repository secrets. The protected API deploy passes them to the Worker in the same versioned upload as the other optional secrets (`worker/scripts/prepare-duel-push-secrets.mjs`), so they take effect on the next release; never use `wrangler secret put`. Missing values show a "not connected" note instead of an error; a malformed value stops the release before deployment without printing it.
+
+## Theme
+
+Decision (2026-12-09): the admin workspace keeps its dark navy theme. It is a separate operator tool, the dark surface makes it obvious that you are not on the public site, and its contrast is already covered by the admin accessibility checks. The public site keeps the cream, terracotta and hourglass identity. Revisit only if the owner asks for a branded admin.
 
 ## Status and reports
 

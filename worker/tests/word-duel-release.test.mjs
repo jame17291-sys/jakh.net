@@ -4,7 +4,7 @@ import { createECDH } from 'node:crypto';
 import { mkdtemp, stat, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { reminderSecrets, prepareReminderSecrets } from '../scripts/prepare-duel-push-secrets.mjs';
+import { adminInsightSecrets, reminderSecrets, prepareReminderSecrets } from '../scripts/prepare-duel-push-secrets.mjs';
 
 function fixture() {
   const pair = createECDH('prime256v1'); pair.generateKeys();
@@ -37,4 +37,15 @@ test('both production deploy paths install secrets with the version and remove t
   assert.equal((source.match(/--secrets-file "\$\{\{ runner.temp \}\}\/word-duel-vapid.json"/g) || []).length, 2);
   assert.equal((source.match(/run: rm -f "\$\{\{ runner.temp \}\}\/word-duel-vapid.json"/g) || []).length, 2);
   assert.ok(!source.includes('wrangler secret put VAPID'), 'avoid a separate unreceipted production version');
+});
+
+test('optional admin insight secrets pass through only when well-formed and never echo input', () => {
+  assert.deepEqual(adminInsightSecrets({}), {});
+  const key = JSON.stringify({ client_email: 'reader@example.iam.gserviceaccount.com', private_key: '-----BEGIN PRIVATE KEY-----\nAAAA\n-----END PRIVATE KEY-----\n' });
+  const valid = { RELEASE_STATUS_TOKEN: `github_pat_${'A'.repeat(40)}`, SEARCH_CONSOLE_KEY: key, SEARCH_CONSOLE_PROPERTY: 'sc-domain:riddlearabia.com' };
+  assert.deepEqual(adminInsightSecrets(valid), valid);
+  assert.deepEqual(adminInsightSecrets({ SEARCH_CONSOLE_PROPERTY: 'https://riddlearabia.com/' }), { SEARCH_CONSOLE_PROPERTY: 'https://riddlearabia.com/' });
+  for (const [name, value] of [['RELEASE_STATUS_TOKEN', 'not-a-token-secret-value'], ['SEARCH_CONSOLE_KEY', '{"client_email":"x","private_key":"secret-value"}'], ['SEARCH_CONSOLE_KEY', 'secret-value{'], ['SEARCH_CONSOLE_PROPERTY', 'http://secret-value/']]) {
+    assert.throws(() => adminInsightSecrets({ [name]: value }), (error) => !error.message.includes('secret-value'));
+  }
 });

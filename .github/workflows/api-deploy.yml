@@ -338,6 +338,9 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          RELEASE_STATUS_TOKEN: ${{ secrets.RELEASE_STATUS_TOKEN }}
+          SEARCH_CONSOLE_KEY: ${{ secrets.SEARCH_CONSOLE_KEY }}
+          SEARCH_CONSOLE_PROPERTY: ${{ secrets.SEARCH_CONSOLE_PROPERTY }}
         run: node worker/scripts/prepare-duel-push-secrets.mjs "${{ runner.temp }}/word-duel-vapid.json"
       - name: Deploy compatibility or code-only final Worker
         id: deploy_compatibility
@@ -909,6 +912,9 @@ jobs:
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
           VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          RELEASE_STATUS_TOKEN: ${{ secrets.RELEASE_STATUS_TOKEN }}
+          SEARCH_CONSOLE_KEY: ${{ secrets.SEARCH_CONSOLE_KEY }}
+          SEARCH_CONSOLE_PROPERTY: ${{ secrets.SEARCH_CONSOLE_PROPERTY }}
         run: node worker/scripts/prepare-duel-push-secrets.mjs "${{ runner.temp }}/word-duel-vapid.json"
       - name: Deploy final Worker
         id: deploy_final

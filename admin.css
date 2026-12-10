@@ -590,7 +590,7 @@ html:has(#contentWorkspace.is-editing) { scroll-padding-block-end: calc(var(--co
 .fact-list dd.is-warning-text { color: #f7cf8f; }
 .fact-list dd { text-align: end; }
 .fact-list dd a { color: inherit; }
-.search-panel { margin-bottom: 1.15rem; }
+.search-panel, .follow-up-panel { margin-bottom: 1.15rem; }
 .search-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .table-scroll { overflow-x: auto; }
 .search-table { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }

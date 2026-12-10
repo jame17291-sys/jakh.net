@@ -122,6 +122,21 @@
       searchBetter: "above baseline",
       searchSame: "within baseline",
       searchWorse: "below baseline",
+      followUp: "Sign-up follow-up",
+      followUpLoading: "Loading what new members did.",
+      followUpSummary: "Members who joined in the last {days} days and what they did in their first week. Visits and games count only members who allowed analytics; counting started {since}.",
+      followUpNotStarted: "Members who joined in the last {days} days. Visit and game counts start with the first member who allowed analytics.",
+      followUpUnavailable: "Sign-up follow-up is unavailable right now.",
+      followUpJoined: "Joined",
+      followUpJoinedNote: "new member accounts",
+      followUpReturned: "Came back",
+      followUpReturnedNote: "on a later day in week one",
+      followUpPlayed: "Opened a game",
+      followUpPlayedNote: "or activity in week one",
+      followUpAnswered: "Answered a question",
+      followUpAnsweredNote: "topic card in week one",
+      followUpOf: "{share} of joined",
+      followUpNoData: "not available",
       contentInventory: "Content inventory",
       inventoryLoading: "Loading the published catalog.",
       inventoryUnavailable: "The published catalog could not be loaded.",
@@ -410,6 +425,21 @@
       searchBetter: "أعلى من السابق",
       searchSame: "ضمن المعدل السابق",
       searchWorse: "أقل من السابق",
+      followUp: "متابعة الأعضاء الجدد",
+      followUpLoading: "جارٍ تحميل ما فعله الأعضاء الجدد.",
+      followUpSummary: "الأعضاء الذين انضموا خلال آخر {days} يومًا وما فعلوه في أسبوعهم الأول. تشمل الزيارات والألعاب الأعضاء الذين سمحوا بالقياس فقط؛ بدأ العدّ في {since}.",
+      followUpNotStarted: "الأعضاء الذين انضموا خلال آخر {days} يومًا. يبدأ عدّ الزيارات والألعاب مع أول عضو يسمح بالقياس.",
+      followUpUnavailable: "متابعة الأعضاء الجدد غير متاحة الآن.",
+      followUpJoined: "انضموا",
+      followUpJoinedNote: "حسابات أعضاء جديدة",
+      followUpReturned: "عادوا",
+      followUpReturnedNote: "في يوم لاحق من الأسبوع الأول",
+      followUpPlayed: "فتحوا لعبة",
+      followUpPlayedNote: "أو نشاطًا في الأسبوع الأول",
+      followUpAnswered: "أجابوا عن سؤال",
+      followUpAnsweredNote: "بطاقة موضوع في الأسبوع الأول",
+      followUpOf: "{share} من المنضمين",
+      followUpNoData: "غير متاح",
       contentInventory: "جرد المحتوى",
       inventoryLoading: "جارٍ تحميل الفهرس المنشور.",
       inventoryUnavailable: "تعذّر تحميل الفهرس المنشور.",
@@ -883,6 +913,7 @@
     if (state.overview) renderOverview(state.overview);
     renderReleaseHealth();
     renderSearchPerformance();
+    renderFollowUp();
     if (state.health) renderHealth(state.health);
     renderRelease();
     if (els.inventoryList?.innerHTML) void loadInventory();
@@ -1198,6 +1229,40 @@
       <div class="table-scroll"><table class="search-table"><thead><tr><th scope="col">${escapeHtml(t("searchPage"))}</th><th scope="col">${escapeHtml(t("searchBefore"))}</th><th scope="col">${escapeHtml(t("searchAfter"))}</th></tr></thead><tbody>
       ${watch.pages.map((row) => `<tr><th scope="row"><a href="${escapeHtml(row.path)}" target="_blank" rel="noopener" dir="ltr">${escapeHtml(row.path)}</a></th><td>${escapeHtml(percent(row.before?.ctr))} <small class="muted">(${escapeHtml(numberFormat(row.before?.impressions || 0))})</small></td><td>${verdict(row)}</td></tr>`).join("")}
       </tbody></table></div>`;
+  }
+
+  // What members did in their first week: joined, came back, opened a game, answered a question.
+  function renderFollowUp() {
+    if (!els.followUpSummary) return;
+    const data = state.followUp;
+    els.followUpGrid.innerHTML = "";
+    if (!data) { els.followUpSummary.textContent = t("followUpLoading"); return; }
+    if (data.unavailable) { els.followUpSummary.textContent = t("followUpUnavailable"); return; }
+    els.followUpSummary.textContent = data.countingSince
+      ? t("followUpSummary", { days: numberFormat(data.windowDays), since: data.countingSince })
+      : t("followUpNotStarted", { days: numberFormat(data.windowDays) });
+    const card = (label, value, note) => `<article class="metric-card"><span>${escapeHtml(label)}</span><strong class="metric-value">${escapeHtml(value)}</strong><span class="metric-note">${escapeHtml(note)}</span></article>`;
+    const share = (value, note) => {
+      if (value === null || value === undefined) return ["—", t("followUpNoData")];
+      const text = data.joined ? `${t("followUpOf", { share: percent(value / data.joined) })} · ${note}` : note;
+      return [numberFormat(value), text];
+    };
+    els.followUpGrid.innerHTML = [
+      card(t("followUpJoined"), numberFormat(data.joined), t("followUpJoinedNote")),
+      card(t("followUpReturned"), ...share(data.returned, t("followUpReturnedNote"))),
+      card(t("followUpPlayed"), ...share(data.played, t("followUpPlayedNote"))),
+      card(t("followUpAnswered"), ...share(data.answered, t("followUpAnsweredNote"))),
+    ].join("");
+  }
+
+  async function loadFollowUp() {
+    try {
+      state.followUp = await api("/admin/member-follow-up");
+    } catch (error) {
+      if (error instanceof AdminApiError && (error.status === 401 || ["MFA_REQUIRED", "MFA_ENROLLMENT_REQUIRED"].includes(error.code))) throw error;
+      state.followUp = { unavailable: true };
+    }
+    renderFollowUp();
   }
 
   async function loadSearchPerformance() {
@@ -2290,7 +2355,7 @@
 
   async function refreshVisible(showMessage = false) {
     if (showMessage && state.activeTab === "content" && !confirmContentLeave()) return;
-    const tasks = [loadOverview(), loadHealth(), loadSecurity(), loadRelease(), loadReleaseHealth(), loadSearchPerformance(), loadInventory()];
+    const tasks = [loadOverview(), loadHealth(), loadSecurity(), loadRelease(), loadReleaseHealth(), loadFollowUp(), loadSearchPerformance(), loadInventory()];
     if (state.activeTab === "people") tasks.push(loadPeople(true));
     if (state.activeTab === "feedback") tasks.push(loadFeedback(true));
     if (state.activeTab === "content") tasks.push(loadContentCategory({ preserveSelection: true, refresh: showMessage, authorized: true }));
@@ -2958,7 +3023,7 @@
       "contentCategorySearch", "contentActiveFilters", "contentClearFilters", "contentPageSize", "contentPageInfo", "contentPreviousPage", "contentNextPage",
       "contentWorkspace", "contentBackButton", "contentPreviewLanguage", "contentAddSource", "contentSaveState", "contentReportContext", "contentPublishedState",
       "recentEdits", "accountMetricGrid", "releaseFacts", "releaseBanner", "releaseHealthFacts",
-      "searchSummary", "searchMetricGrid", "searchWatchlist", "inventorySummary", "inventoryList",
+      "followUpSummary", "followUpGrid", "searchSummary", "searchMetricGrid", "searchWatchlist", "inventorySummary", "inventoryList",
       "autopilotTab", "autopilotPanel", "autopilotStatus", "autopilotStatusMessage", "autopilotError", "autopilotRefresh", "autopilotToggle",
       "autopilotPolicy", "autopilotBudgetMessage", "autopilotLastRun", "autopilotRuns",
     ].forEach((id) => { els[id] = document.getElementById(id); });

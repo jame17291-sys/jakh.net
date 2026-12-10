@@ -28,6 +28,15 @@ The admin workspace supports the correction journey from a visitor report to a b
 
 Add these as GitHub Actions repository secrets. The protected API deploy passes them to the Worker in the same versioned upload as the other optional secrets (`worker/scripts/prepare-duel-push-secrets.mjs`), so they take effect on the next release; never use `wrangler secret put`. Missing values show a "not connected" note instead of an error; a malformed value stops the release before deployment without printing it.
 
+## Sign-up follow-up (Overview)
+
+`GET /api/admin/member-follow-up` (admins) answers "what do new members do after signing up?" for members (role `USER`) who joined in the last 28 days, within their first seven days:
+
+- **Joined** and **Answered a question** (saved a topic card) come from D1 and cover every member.
+- **Came back** (a signed-in visit on a later UTC day) and **Opened a game** (any page with a play area: games, puzzles, party games, Akshifha, Shuffle Challenge, TV trivia, kids activities) come from `account-gate.js`, which reports them at most once a day per kind through `POST /api/user/activity`, and only for members who allowed analytics on that device. Compare them with Joined as a lower bound.
+
+The counts live in one Durable Object (`member-activity:v1` in the existing `BattleRoom` class, `worker/src/member-activity-ledger.ts`), so no D1 migration or `migrate-final` run is needed. It keeps a number per sign-up date and milestone, never an account id: to count each member once it holds a salted hash per account and milestone that expires eight days after sign-up. Dates older than 120 days are dropped. Counting starts with the release that adds it, so members who joined earlier never appear in Came back or Opened a game; the card shows the start date.
+
 ## Theme
 
 Decision (2026-12-09): the admin workspace keeps its dark navy theme. It is a separate operator tool, the dark surface makes it obvious that you are not on the public site, and its contrast is already covered by the admin accessibility checks. The public site keeps the cream, terracotta and hourglass identity. Revisit only if the owner asks for a branded admin.

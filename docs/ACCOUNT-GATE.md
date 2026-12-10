@@ -74,6 +74,15 @@ Read the funnel as `gate_view` → `gate_signup_click` → `sign_up`. To break e
 `gate` or `surface` in Google Analytics, register them once as event-scoped custom dimensions.
 Counts cover consenting visitors only, so compare ratios, not totals.
 
+### First-week activity of new members
+
+For signed-in members who allowed analytics on the device, `account-gate.js` also posts
+`{ kind: "visit" }` and, on a page with a play area, `{ kind: "play" }` to
+`/api/user/activity`, each at most once a local day (remembered in `localStorage` as
+`ra-activity`). The API counts only the first seven days after sign-up and answers
+`counting: false` afterwards, at which point the browser stops for good. The admin
+Overview shows the result as "Sign-up follow-up"; see `docs/ADMIN-WORKSPACE.md`.
+
 ## Limits to keep in mind
 
 - Safari's engine applies the gate's styles a moment late on pages that fetch a

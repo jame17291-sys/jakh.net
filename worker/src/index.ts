@@ -13,6 +13,7 @@ import {
 } from "./http.js";
 import { PasswordHasher } from "./password-hasher.js";
 import { adminReleaseHealth, adminSearchPerformance } from "./admin-insights.js";
+import { adminMemberFollowUp, recordMemberActivity } from "./member-activity.js";
 import { adminMfaStatus, beginAdminMfa, cleanupExpiredMfaSetup, confirmAdminMfa, verifyAdminMfa } from "./admin-mfa.js";
 import {
   adminOverview,
@@ -163,6 +164,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/user/favorite" && method === "POST") return favorite(request, env);
   if (path === "/api/user/sync" && method === "POST") return syncUserData(request, env);
   if (path === "/api/user/streak" && method === "POST") return streak(request, env);
+  if (path === "/api/user/activity" && method === "POST") return recordMemberActivity(request, env);
   if (path === "/api/analytics/time" && method === "POST") return analytics(request, env);
   if (path === "/api/leaderboard" && method === "GET") return verifiedLeaderboard(request, env);
   if (path === "/api/content/questions" && method === "GET") return publishedContent(request, env);
@@ -193,6 +195,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/internal/autopilot/authorize-release" && method === "POST") return authorizeAutopilotRelease(request, env);
   if (path === "/api/admin/overview" && method === "GET") return adminOverview(request, env);
   if (path === "/api/admin/release-health" && method === "GET") return adminReleaseHealth(request, env);
+  if (path === "/api/admin/member-follow-up" && method === "GET") return adminMemberFollowUp(request, env);
   if (path === "/api/admin/search-performance" && method === "GET") return adminSearchPerformance(request, env);
   if (path === "/api/admin/content" && method === "GET") return adminContent(request, env);
   if (path === "/api/admin/users" && method === "GET") return adminUsers(request, env);

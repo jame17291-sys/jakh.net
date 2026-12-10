@@ -1,8 +1,9 @@
 /* Account gate: games and every level above Piece of Cake need a free account.
    This is a browser-side membership prompt, not a security boundary: the
    question bank stays public data. It never reads or stores account details,
-   only a yes/no hint so returning members are not shown the prompt, and the
-   page a guest chose as today's one free game or activity. */
+   only a yes/no hint so returning members are not shown the prompt, the
+   page a guest chose as today's one free game or activity, and which
+   first-week activity reports this browser already sent today. */
 (() => {
   'use strict';
   const HINT_KEY = 'ra-member';
@@ -259,11 +260,45 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
     intro.after(note);
   }
 
+  // Sign-up follow-up counts for the owner: a signed-in member's first week
+  // reports, at most once a day, a visit and whether a game or activity was
+  // opened. Sent only after the visitor allowed analytics. The API keeps
+  // counts per sign-up date, never who did what, and answers counting=false
+  // once the first week is over, after which this browser stops asking.
+  const ACTIVITY_KEY = 'ra-activity';
+  function reportActivity(playing) {
+    try {
+      if (!member || window.JakhPrivacy?.analyticsAllowed?.() !== true) return;
+      const saved = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || 'null') || {};
+      if (saved.done === true) return;
+      const sent = saved.day === today() && Array.isArray(saved.sent) ? saved.sent : [];
+      const kinds = ['visit', ...(playing ? ['play'] : [])].filter(kind => !sent.includes(kind));
+      if (!kinds.length) return;
+      localStorage.setItem(ACTIVITY_KEY, JSON.stringify({ day: today(), sent: [...sent, ...kinds] }));
+      const local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      const api = local ? `${location.protocol}//${location.hostname}:8787` : 'https://api.riddlearabia.com';
+      kinds.forEach(kind => {
+        fetch(`${api}/api/user/activity`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ kind }),
+        })
+          .then(response => (response.ok ? response.json() : null))
+          .then(result => {
+            if (result?.counting === false) localStorage.setItem(ACTIVITY_KEY, JSON.stringify({ done: true }));
+          })
+          .catch(() => {});
+      });
+    } catch (_) {}
+  }
+
   function apply() {
     root.classList.toggle('ra-guest', !member);
     homeNote();
     document.querySelectorAll('section.ra-gate[data-auto]').forEach(node => node.remove());
     headerButton();
+    if (member) reportActivity(!!document.querySelector(PLAY_AREAS.join(',')));
     const playArea = member ? null : document.querySelector(PLAY_AREAS.join(','));
     const onTrial = !!playArea && trial.includes(here());
     root.classList.toggle('ra-trial', onTrial);

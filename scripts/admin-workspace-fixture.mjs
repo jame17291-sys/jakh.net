@@ -174,6 +174,9 @@ export async function startAdminWorkspaceFixture({ port = 0, siteRoot = ROOT } =
           deployed: { site: { commit: "a".repeat(40) }, api: { commit: "b".repeat(40) } },
           behind: { commits: 1, releasable: true },
         });
+        if (path === "/admin/member-follow-up") return json({
+          windowDays: 28, countingSince: "2026-12-11", joined: 9, returned: 4, played: 6, answered: 3,
+        });
         if (path === "/admin/search-performance") return json({
           configured: true, available: true, property: "sc-domain:example.test",
           week: { start: "2026-11-30", end: "2026-12-06", clicks: 84, impressions: 4210, ctr: 0.01995, position: 11.4 },

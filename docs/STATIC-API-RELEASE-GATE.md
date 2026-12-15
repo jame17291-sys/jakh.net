@@ -10,11 +10,11 @@ a read-only Cloudflare token to capture `wrangler deployments status --json`
 for `jakh-api`, and fetches the public `/api/health` contract. The gate requires:
 
 - exactly one active Worker version serving 100% of traffic;
-- an exact deployment message of `JAKH final <exact SHA> schema 10 run <id>`;
+- an exact deployment message of `JAKH final <exact SHA> schema 11 run <id>`;
 - the same full 40-character commit as the static workflow checkout;
 - HTTP 200 health with `ok=true`, service `jakh-api`, actual and target schema
-  `10`, schema-10 compatibility, and every schema-gated feature, including Content
-  Studio and admin MFA, ready.
+  `11`, schema-11 compatibility, and every schema-gated feature, including Content
+  Studio, admin MFA, agent keys and timed suspensions, ready.
 
 The workflow repeats the same proof after the static deployment. If that second
 proof fails, the release is unverified and the existing exact-version static
@@ -62,7 +62,7 @@ Worker edit/deploy, D1, DNS, zone, or account-administration access. The existin
 `CLOUDFLARE_STATIC_SITE_API_TOKEN` remains the static deployment credential.
 
 Until that read token exists and the live API has an exact final-release
-message for the candidate commit on schema 10, the static workflow fails closed.
+message for the candidate commit on schema 11, the static workflow fails closed.
 
 Run the deterministic gate contract locally without contacting Cloudflare:
 

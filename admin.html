@@ -294,6 +294,24 @@
               <p class="muted" data-i18n="sessionControlLead">End every active session held by non-owner accounts. Your owner session stays signed in.</p>
               <button id="revokeSessionsButton" class="danger-button" type="button" data-i18n="revokeSessions">Sign out non-owner sessions</button>
             </article>
+            <article id="agentKeysCard" class="panel agent-keys-panel" hidden>
+              <div class="panel-heading"><div><span class="eyebrow" data-i18n="ownerOnly">Owner-only</span><h2 data-i18n="agentKeys">Agent keys</h2></div></div>
+              <p class="muted" data-i18n="agentKeysLead">Each key lets one AI agent use a few admin tasks through the API. Agents can suspend members for up to 7 days; everything else on this page stays with you.</p>
+              <form id="agentKeyForm" class="agent-key-form" novalidate>
+                <label class="input-label"><span data-i18n="agentKeyAccount">Administrator account</span><select id="agentKeyAccount" required></select></label>
+                <label class="input-label"><span data-i18n="agentKeyLabel">Label</span><input id="agentKeyLabel" type="text" minlength="1" maxlength="60" required data-i18n-placeholder="agentKeyLabelPlaceholder" placeholder="Support agent"></label>
+                <label class="input-label"><span data-i18n="agentKeyDays">Expires after (days)</span><input id="agentKeyDays" type="number" min="1" max="90" step="1" value="30" required></label>
+                <fieldset class="agent-key-scopes"><legend data-i18n="agentKeyScopes">What this key can do</legend><div id="agentKeyScopes"></div></fieldset>
+                <p id="agentKeyError" class="form-error" role="alert" hidden></p>
+                <button id="agentKeyCreate" class="primary-button" type="submit" data-i18n="agentKeyCreate">Create key</button>
+              </form>
+              <div id="agentKeyReveal" class="agent-key-reveal" hidden>
+                <p class="muted" data-i18n="agentKeyShownOnce">Copy this key now. It is shown only once and is never stored in readable form.</p>
+                <label class="input-label"><span data-i18n="agentKeyNew">New key</span><input id="agentKeyValue" type="text" readonly autocomplete="off" spellcheck="false"></label>
+                <div class="person-actions"><button id="agentKeyCopy" class="secondary-button compact-action" type="button" data-i18n="agentKeyCopy">Copy key</button><button id="agentKeyDismiss" class="secondary-button compact-action" type="button" data-i18n="agentKeyDismiss">I have saved it</button></div>
+              </div>
+              <div id="agentKeyList" class="agent-key-list" aria-live="polite"></div>
+            </article>
           </div>
         </section>
         <section id="autopilotPanel" class="tab-panel" role="tabpanel" aria-labelledby="autopilotTab" data-panel="autopilot" hidden>

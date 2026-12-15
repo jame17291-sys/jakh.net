@@ -82,9 +82,9 @@ async function mockApi(context, { battle = null, profile = null, member = true }
         headers,
         body: JSON.stringify({
           ok: true,
-          schema: "10",
-          targetSchema: "10",
-          features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true },
+          schema: "11",
+          targetSchema: "11",
+          features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true },
         }),
       });
       return;

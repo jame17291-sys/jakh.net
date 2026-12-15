@@ -188,6 +188,50 @@
       sessionControl: "Session control",
       sessionControlLead: "End every active session held by non-owner accounts. Your owner session stays signed in.",
       revokeSessions: "Sign out non-owner sessions",
+      agentKeys: "Agent keys",
+      agentKeysLead: "Each key lets one AI agent use a few admin tasks through the API. Agents can suspend members for up to 7 days; everything else on this page stays with you.",
+      agentKeyAccount: "Administrator account",
+      agentKeyLabel: "Label",
+      agentKeyLabelPlaceholder: "Support agent",
+      agentKeyDays: "Expires after (days)",
+      agentKeyScopes: "What this key can do",
+      agentKeyCreate: "Create key",
+      agentKeyShownOnce: "Copy this key now. It is shown only once and is never stored in readable form.",
+      agentKeyNew: "New key",
+      agentKeyCopy: "Copy key",
+      agentKeyCopied: "Key copied.",
+      agentKeyDismiss: "I have saved it",
+      agentKeyRevoke: "Revoke",
+      agentKeyNone: "No agent keys yet.",
+      agentKeyNoAccounts: "Create an administrator account for the agent first.",
+      agentKeyActive: "Active",
+      agentKeyRevoked: "Revoked",
+      agentKeyExpired: "Expired",
+      agentKeyMeta: "{account} · expires {date} · last used {used}",
+      agentKeyNeverUsed: "never",
+      agentKeyLabelRequired: "Give the key a label.",
+      agentKeyScopesRequired: "Choose at least one thing the key can do.",
+      agentKeyDaysInvalid: "Choose 1 to {max} days.",
+      agentKeyCreated: "Agent key created.",
+      agentKeyRevokedToast: "Agent key revoked.",
+      createAgentKeyAction: "Create agent key",
+      createAgentKeyImpact: "An AI agent holding this key can act as {account} for: {scopes}. It stops working after {days} days or when you revoke it.",
+      revokeAgentKeyAction: "Revoke agent key",
+      revokeAgentKeyImpact: "The agent using this key loses access straight away.",
+      "scope.overview:read": "See the overview",
+      "scope.users:read": "See members",
+      "scope.users:ban": "Suspend members (up to 7 days)",
+      "scope.feedback:read": "See feedback",
+      "scope.feedback:write": "Update feedback",
+      "scope.content:read": "See content",
+      "scope.content:write": "Save content drafts",
+      banLength: "Suspension length",
+      banDaysOption: "{days} day(s)",
+      banUntilRestored: "Until restored",
+      suspendedUntil: "Suspended until {date}",
+      suspendForImpact: "The account will be suspended for {length}, and active sessions will end immediately.",
+      auditAgentKeyCreated: "created an agent key",
+      auditAgentKeyRevoked: "revoked an agent key",
       reauthTitle: "Confirm it is you",
       reauthLead: "Enter your current Riddle Arabia password. It is used only to confirm this session and is never stored by the console.",
       currentPassword: "Current password",
@@ -476,6 +520,50 @@
       sessionControl: "التحكم بالجلسات",
       sessionControlLead: "إنهاء كل الجلسات النشطة للحسابات غير المالكة. تبقى جلسة المالك مسجلة.",
       revokeSessions: "تسجيل خروج جلسات غير المالك",
+      agentKeys: "مفاتيح الوكلاء",
+      agentKeysLead: "كل مفتاح يتيح لوكيل ذكاء اصطناعي واحد تنفيذ بعض مهام الإدارة عبر الواجهة البرمجية. يمكن للوكلاء تعليق الأعضاء حتى 7 أيام؛ وكل ما عدا ذلك في هذه الصفحة يبقى لك.",
+      agentKeyAccount: "حساب المسؤول",
+      agentKeyLabel: "الاسم",
+      agentKeyLabelPlaceholder: "وكيل الدعم",
+      agentKeyDays: "ينتهي بعد (أيام)",
+      agentKeyScopes: "ما يمكن لهذا المفتاح فعله",
+      agentKeyCreate: "إنشاء مفتاح",
+      agentKeyShownOnce: "انسخ هذا المفتاح الآن. يظهر مرة واحدة فقط ولا يُحفظ بصيغة مقروءة.",
+      agentKeyNew: "المفتاح الجديد",
+      agentKeyCopy: "نسخ المفتاح",
+      agentKeyCopied: "تم نسخ المفتاح.",
+      agentKeyDismiss: "حفظته",
+      agentKeyRevoke: "إلغاء",
+      agentKeyNone: "لا توجد مفاتيح وكلاء بعد.",
+      agentKeyNoAccounts: "أنشئ حساب مسؤول للوكيل أولاً.",
+      agentKeyActive: "نشط",
+      agentKeyRevoked: "ملغى",
+      agentKeyExpired: "منتهي",
+      agentKeyMeta: "{account} · ينتهي {date} · آخر استخدام {used}",
+      agentKeyNeverUsed: "لم يُستخدم",
+      agentKeyLabelRequired: "أدخل اسماً للمفتاح.",
+      agentKeyScopesRequired: "اختر صلاحية واحدة على الأقل.",
+      agentKeyDaysInvalid: "اختر من 1 إلى {max} يوماً.",
+      agentKeyCreated: "تم إنشاء مفتاح الوكيل.",
+      agentKeyRevokedToast: "تم إلغاء مفتاح الوكيل.",
+      createAgentKeyAction: "إنشاء مفتاح وكيل",
+      createAgentKeyImpact: "يمكن للوكيل الذي يحمل هذا المفتاح العمل باسم {account} في: {scopes}. يتوقف بعد {days} يوماً أو عند إلغائه.",
+      revokeAgentKeyAction: "إلغاء مفتاح الوكيل",
+      revokeAgentKeyImpact: "يفقد الوكيل الذي يستخدم هذا المفتاح الوصول فوراً.",
+      "scope.overview:read": "عرض النظرة العامة",
+      "scope.users:read": "عرض الأعضاء",
+      "scope.users:ban": "تعليق الأعضاء (حتى 7 أيام)",
+      "scope.feedback:read": "عرض الملاحظات",
+      "scope.feedback:write": "تحديث الملاحظات",
+      "scope.content:read": "عرض المحتوى",
+      "scope.content:write": "حفظ مسودات المحتوى",
+      banLength: "مدة التعليق",
+      banDaysOption: "{days} يوم",
+      banUntilRestored: "حتى الاستعادة",
+      suspendedUntil: "معلّق حتى {date}",
+      suspendForImpact: "سيُعلّق الحساب لمدة {length} وتنتهي جلساته النشطة فوراً.",
+      auditAgentKeyCreated: "أنشأ مفتاح وكيل",
+      auditAgentKeyRevoked: "ألغى مفتاح وكيل",
       reauthTitle: "أكد أنك أنت",
       reauthLead: "أدخل كلمة مرور Riddle Arabia الحالية. تُستخدم فقط لتأكيد هذه الجلسة ولا تخزنها اللوحة.",
       currentPassword: "كلمة المرور الحالية",
@@ -725,6 +813,7 @@
     health: null,
     security: null,
     audit: null,
+    agentKeys: null,
     autopilot: { data: null, phase: "idle", pending: false, errorKey: "", requestVersion: 0 },
     activeTab: "overview",
     gateMode: "checking",
@@ -890,6 +979,7 @@
     if (state.feedback.items.length) renderFeedback();
     if (state.audit) renderAudit();
     if (state.security) renderSecurity();
+    if (state.agentKeys) renderAgentKeys();
     renderAutopilot();
     if (state.content.catalog) renderContentCategoryOptions();
     if (state.content.loaded) {
@@ -1002,6 +1092,7 @@
     els.auditTab.hidden = user.role !== "OWNER";
     els.autopilotTab.hidden = user.role !== "OWNER";
     els.sessionControlCard.hidden = user.role !== "OWNER";
+    els.agentKeysCard.hidden = !(user.role === "OWNER" && state.security?.controls?.agentKeys === true);
   }
 
   function metric(label, value, note, action = "") {
@@ -1268,13 +1359,18 @@
   function personActionMarkup(user) {
     const isOwner = state.me.role === "OWNER";
     const canChangeRole = isOwner && user.role !== "OWNER" && user.id !== state.me.id;
-    const canManageBan = user.role !== "OWNER" && user.id !== state.me.id && (isOwner || user.role !== "ADMIN");
+    const canManageBan = user.role !== "OWNER" && user.id !== state.me.id && (isOwner || user.role !== "ADMIN")
+      && (isOwner || !user.isBanned || canNonOwnerLift(user));
     const actions = [];
     if (canChangeRole) {
       actions.push(`<select class="compact-select" data-role-change="${escapeHtml(user.id)}" data-name="${escapeHtml(user.username)}" aria-label="${escapeHtml(t("changeRole"))}">
         <option value="USER" ${user.role === "USER" ? "selected" : ""}>${escapeHtml(t("member"))}</option>
         <option value="ADMIN" ${user.role === "ADMIN" ? "selected" : ""}>${escapeHtml(t("administrator"))}</option>
       </select>`);
+    }
+    if (canManageBan && !user.isBanned) {
+      const choices = isOwner ? [1, 3, 7, 30, 90, 365, 0] : [1, 3, 7];
+      actions.push(`<select class="compact-select ban-length" data-ban-length-for="${escapeHtml(user.id)}" aria-label="${escapeHtml(t("banLength"))}">${choices.map((days) => `<option value="${days}" ${days === 3 ? "selected" : ""}>${escapeHtml(days ? t("banDaysOption", { days }) : t("banUntilRestored"))}</option>`).join("")}</select>`);
     }
     if (canManageBan) {
       actions.push(`<button class="${user.isBanned ? "secondary-button" : "danger-button"} compact-action" type="button" data-user-ban="${escapeHtml(user.id)}" data-banned="${user.isBanned ? "0" : "1"}" data-name="${escapeHtml(user.username)}">${escapeHtml(user.isBanned ? t("restore") : t("suspend"))}</button>`);
@@ -1283,6 +1379,17 @@
       actions.push(`<button class="secondary-button compact-action" type="button" data-mfa-unlock="${escapeHtml(user.id)}" data-name="${escapeHtml(user.username)}">${escapeHtml(t("unlockAuthenticator"))}</button>`);
     }
     return actions.length ? `<div class="person-actions">${actions.join("")}</div>` : `<div class="person-actions"><span class="person-meta">${escapeHtml(user.role === "OWNER" ? t("ownerOnly") : "—")}</span></div>`;
+  }
+
+  // Non-owners may lift only timed suspensions that end within 7 days; the API enforces the same rule.
+  function canNonOwnerLift(user) {
+    const until = user.bannedUntil ? Date.parse(user.bannedUntil) : Number.NaN;
+    return Number.isFinite(until) && until - Date.now() <= 7 * 24 * 60 * 60 * 1000;
+  }
+
+  function banStatusText(user) {
+    if (!user.isBanned) return t("active");
+    return user.bannedUntil ? t("suspendedUntil", { date: dateFormat(user.bannedUntil, true) }) : t("suspended");
   }
 
   function renderPeople() {
@@ -1296,7 +1403,7 @@
         return `<article class="person-card">
           <div class="person-name"><span class="avatar" aria-hidden="true">${escapeHtml((user.username || "?").slice(0, 1).toUpperCase())}</span><div><strong>${escapeHtml(user.username)}</strong><div class="person-meta">${escapeHtml(metadata)}</div></div></div>
           <div><span class="mini-role ${escapeHtml(String(user.role || "USER").toLowerCase())}">${escapeHtml(roleLabel(user.role))}</span></div>
-          <div><span class="status-label${user.isBanned ? " suspended" : ""}">${escapeHtml(user.isBanned ? t("suspended") : t("active"))}</span></div>
+          <div><span class="status-label${user.isBanned ? " suspended" : ""}">${escapeHtml(banStatusText(user))}</span></div>
           ${personActionMarkup(user)}
         </article>`;
       }).join("");
@@ -1448,6 +1555,8 @@
       "security.authenticator_failed": "auditMfaFailed",
       "security.authenticator_locked": "auditMfaLocked",
       "security.authenticator_unlocked": "auditMfaUnlocked",
+      "agent_key.created": "auditAgentKeyCreated",
+      "agent_key.revoked": "auditAgentKeyRevoked",
     };
     return t(labels[event.action] || (String(event.action || "").startsWith("content.") ? "auditContent" : "auditGeneric"));
   }
@@ -2150,7 +2259,129 @@
     const data = await api("/admin/security");
     state.security = data;
     renderSecurity();
+    if (state.me) renderIdentity();
+    if (data.controls?.agentKeys === true) await loadAgentKeys().catch(() => undefined);
     return data;
+  }
+
+  async function loadAgentKeys() {
+    if (state.me?.role !== "OWNER") return;
+    state.agentKeys = await api("/admin/agent-keys");
+    renderAgentKeys();
+  }
+
+  function agentKeyStatus(key) {
+    if (key.revokedAt) return "agentKeyRevoked";
+    return key.active ? "agentKeyActive" : "agentKeyExpired";
+  }
+
+  function renderAgentKeys() {
+    const data = state.agentKeys;
+    if (!data || !els.agentKeysCard) return;
+    const accounts = data.accounts || [];
+    const selected = els.agentKeyAccount.value;
+    els.agentKeyAccount.innerHTML = accounts.length
+      ? accounts.map((account) => `<option value="${escapeHtml(account.id)}" ${account.id === selected ? "selected" : ""}>${escapeHtml(account.username)}</option>`).join("")
+      : `<option value="">${escapeHtml(t("agentKeyNoAccounts"))}</option>`;
+    els.agentKeyAccount.disabled = !accounts.length;
+    els.agentKeyCreate.disabled = !accounts.length;
+    els.agentKeyDays.max = String(data.limits?.keyMaxDays || 90);
+    const checked = new Set([...els.agentKeyScopes.querySelectorAll("input:checked")].map((input) => input.value));
+    els.agentKeyScopes.innerHTML = (data.scopes || []).map((scope) => `<label><input type="checkbox" value="${escapeHtml(scope)}" ${checked.has(scope) ? "checked" : ""}> ${escapeHtml(t(`scope.${scope}`))}</label>`).join("");
+    const keys = data.keys || [];
+    els.agentKeyList.innerHTML = keys.length
+      ? keys.map((key) => {
+        const meta = t("agentKeyMeta", {
+          account: key.username || "—",
+          date: dateFormat(key.expiresAt, true),
+          used: key.lastUsedAt ? dateFormat(key.lastUsedAt, true) : t("agentKeyNeverUsed"),
+        });
+        const scopes = (key.scopes || []).map((scope) => t(`scope.${scope}`)).join(", ");
+        const revoke = key.active ? `<button class="danger-button compact-action" type="button" data-agent-key-revoke="${escapeHtml(key.id)}" data-name="${escapeHtml(key.label)}">${escapeHtml(t("agentKeyRevoke"))}</button>` : "";
+        return `<article class="agent-key-item${key.active ? "" : " is-inactive"}"><div><strong>${escapeHtml(key.label)}</strong> <span class="status-label${key.active ? "" : " suspended"}">${escapeHtml(t(agentKeyStatus(key)))}</span><div class="person-meta">${escapeHtml(meta)}</div><div class="person-meta">${escapeHtml(scopes)}</div></div>${revoke}</article>`;
+      }).join("")
+      : `<div class="empty-state">${escapeHtml(t("agentKeyNone"))}</div>`;
+  }
+
+  function showAgentKeyError(key, values) {
+    els.agentKeyError.textContent = t(key, values);
+    els.agentKeyError.hidden = false;
+  }
+
+  async function createAgentKeyFromForm(event) {
+    event.preventDefault();
+    els.agentKeyError.hidden = true;
+    const userId = els.agentKeyAccount.value;
+    const label = els.agentKeyLabel.value.trim();
+    const scopes = [...els.agentKeyScopes.querySelectorAll("input:checked")].map((input) => input.value);
+    const maxDays = state.agentKeys?.limits?.keyMaxDays || 90;
+    const days = Number(els.agentKeyDays.value);
+    if (!userId) return;
+    if (!label) { showAgentKeyError("agentKeyLabelRequired"); els.agentKeyLabel.focus(); return; }
+    if (!scopes.length) { showAgentKeyError("agentKeyScopesRequired"); return; }
+    if (!Number.isInteger(days) || days < 1 || days > maxDays) { showAgentKeyError("agentKeyDaysInvalid", { max: maxDays }); els.agentKeyDays.focus(); return; }
+    if (!await requestStepUp()) return;
+    const account = (state.agentKeys?.accounts || []).find((item) => item.id === userId)?.username || "—";
+    const review = await requestActionReview({
+      actionKey: "createAgentKeyAction",
+      target: label,
+      impactKey: "createAgentKeyImpact",
+      impactValues: { account, scopes: scopes.map((scope) => t(`scope.${scope}`)).join(", "), days },
+    });
+    if (!review) return;
+    setButtonBusy(els.agentKeyCreate, true);
+    try {
+      const result = await api("/admin/agent-keys", { method: "POST", body: mutationPayload({ userId, label, scopes, days }, review.reason) });
+      els.agentKeyValue.value = result.key || "";
+      els.agentKeyReveal.hidden = !result.key;
+      els.agentKeyForm.reset();
+      showToast(t("agentKeyCreated"));
+      await loadAgentKeys();
+      if (state.audit) await loadAudit();
+      els.agentKeyValue.focus();
+      els.agentKeyValue.select();
+    } catch (error) {
+      handleActionError(error);
+    } finally {
+      setButtonBusy(els.agentKeyCreate, false);
+    }
+  }
+
+  async function copyAgentKey() {
+    try {
+      await navigator.clipboard.writeText(els.agentKeyValue.value);
+      showToast(t("agentKeyCopied"));
+    } catch {
+      els.agentKeyValue.focus();
+      els.agentKeyValue.select();
+    }
+  }
+
+  function dismissAgentKey() {
+    els.agentKeyValue.value = "";
+    els.agentKeyReveal.hidden = true;
+  }
+
+  async function revokeAgentKeyFromButton(button) {
+    const keyId = button.dataset.agentKeyRevoke;
+    if (!keyId) return;
+    const review = await requestActionReview({
+      actionKey: "revokeAgentKeyAction",
+      target: button.dataset.name || keyId,
+      impactKey: "revokeAgentKeyImpact",
+      impactValues: {},
+    });
+    if (!review) return;
+    setButtonBusy(button, true);
+    try {
+      await api(`/admin/agent-keys/${encodeURIComponent(keyId)}/revoke`, { method: "POST", body: mutationPayload({}, review.reason) });
+      showToast(t("agentKeyRevokedToast"));
+      await loadAgentKeys();
+      if (state.audit) await loadAudit();
+    } catch (error) {
+      handleActionError(error);
+      setButtonBusy(button, false);
+    }
   }
 
   function autopilotRunStatus(status) {
@@ -2603,17 +2834,22 @@
     const username = button.dataset.name || t("member");
     const banned = button.dataset.banned === "1";
     if (!userId) return;
+    const lengthSelect = banned ? [...document.querySelectorAll("[data-ban-length-for]")].find((node) => node.dataset.banLengthFor === userId) : null;
+    const days = lengthSelect ? Number(lengthSelect.value) : 0;
+    if (banned && !(Number.isInteger(days) && days >= 0)) return;
     if (!await requestStepUp()) return;
+    const length = days ? t("banDaysOption", { days }) : t("banUntilRestored");
     const review = await requestActionReview({
       actionKey: banned ? "suspendAction" : "restoreAction",
       target: username,
-      impactKey: banned ? "suspendImpact" : "restoreImpact",
-      impactValues: {},
+      impactKey: banned ? "suspendForImpact" : "restoreImpact",
+      impactValues: banned ? { length } : {},
     });
     if (!review) return;
     setButtonBusy(button, true);
     try {
-      await api(`/admin/users/${encodeURIComponent(userId)}/ban`, { method: "PATCH", body: mutationPayload({ banned }, review.reason) });
+      const values = banned && days ? { banned, days } : { banned };
+      await api(`/admin/users/${encodeURIComponent(userId)}/ban`, { method: "PATCH", body: mutationPayload(values, review.reason) });
       showToast(t(banned ? "accessSuspended" : "accessRestored"));
       await Promise.all([loadPeople(true), loadOverview(), loadSecurity()]);
       if (state.audit) await loadAudit();
@@ -2836,6 +3072,8 @@
       }
       const ban = event.target.closest("[data-user-ban]");
       if (ban) void changeUserBan(ban);
+      const keyRevoke = event.target.closest("[data-agent-key-revoke]");
+      if (keyRevoke) void revokeAgentKeyFromButton(keyRevoke);
       const mfaUnlock = event.target.closest("[data-mfa-unlock]");
       if (mfaUnlock) void clearAuthenticatorLock(mfaUnlock);
       const question = event.target.closest("[data-content-question]");
@@ -2923,6 +3161,9 @@
     els.contentHistoryButton.addEventListener("click", () => void loadContentHistory().catch(handleActionError));
     els.reauthenticateButton.addEventListener("click", () => void requestStepUp(true));
     els.revokeSessionsButton.addEventListener("click", () => void revokeSessions(els.revokeSessionsButton));
+    els.agentKeyForm.addEventListener("submit", (event) => void createAgentKeyFromForm(event));
+    els.agentKeyCopy.addEventListener("click", () => void copyAgentKey());
+    els.agentKeyDismiss.addEventListener("click", dismissAgentKey);
     els.reauthForm.addEventListener("submit", reauthenticate);
     els.reauthCancel.addEventListener("click", () => els.reauthDialog.close("cancelled"));
     els.reauthDialog.addEventListener("close", () => {
@@ -2945,6 +3186,8 @@
       "actionQueue", "recentUsers", "recentSuggestions", "peopleSearch", "peopleRole", "peopleStatus", "peopleSearchButton",
       "peoplePrivacyNotice", "peopleResults", "loadMorePeople", "feedbackStatus", "feedbackFilterButton", "feedbackResults", "loadMoreFeedback",
       "reloadAudit", "auditResults", "stepUpPill", "stepUpMessage", "reauthenticateButton", "revokeSessionsButton",
+      "agentKeysCard", "agentKeyForm", "agentKeyAccount", "agentKeyLabel", "agentKeyDays", "agentKeyScopes", "agentKeyError", "agentKeyCreate",
+      "agentKeyReveal", "agentKeyValue", "agentKeyCopy", "agentKeyDismiss", "agentKeyList",
       "reauthDialog", "reauthForm", "reauthPassword", "reauthError", "reauthSubmit", "reauthCancel", "toastRegion",
       "actionReviewDialog", "actionReviewForm", "actionReviewAction", "actionReviewTarget", "actionReviewImpact", "actionReviewReason",
       "actionReviewReasonLabel", "actionReviewReasonHint", "actionReviewReasonError",

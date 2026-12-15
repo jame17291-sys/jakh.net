@@ -21,8 +21,8 @@ function executor({ failures = new Set(), branch = "main", remoteSha = SHA, chan
     return { stdout };
   } };
 }
-const fetchImpl = async () => new Response(JSON.stringify({ ok: true, service: "jakh-api", schema: "10", targetSchema: "10", compatibleSchemas: ["9", "10"],
-  workerVersionId: "12345678-1234-4123-8123-123456789012", features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true } }), { status: 200, headers: { "content-type": "application/json" } });
+const fetchImpl = async () => new Response(JSON.stringify({ ok: true, service: "jakh-api", schema: "11", targetSchema: "11", compatibleSchemas: ["10", "11"],
+  workerVersionId: "12345678-1234-4123-8123-123456789012", features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true } }), { status: 200, headers: { "content-type": "application/json" } });
 
 test("safety arguments reject unknown options while preserving literal output paths", () => {
   assert.deepEqual(parseSafetyOptions(["--check", "--verbose", "--output=/private/tmp/a $(whoami).json"]), { check: true, verbose: true, output: "/private/tmp/a $(whoami).json" });

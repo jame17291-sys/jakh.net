@@ -44,10 +44,10 @@ function mockApi({ failPath = null, cleanupFails = false, passwordFailure = null
     if (path === "/api/health") {
       return json({
         ok: true,
-        schema: "10",
-        targetSchema: "10",
+        schema: "11",
+        targetSchema: "11",
         workerVersionId: WORKER_VERSION,
-        features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true },
+        features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true },
       });
     }
     if (path === "/api/auth/register") {

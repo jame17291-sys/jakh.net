@@ -36,8 +36,8 @@ function deployment(version, message) {
   return { id: `deployment-${version}`, versions: [{ version_id: version, percentage: 100 }], annotations: { "workers/message": message } };
 }
 function health(version = NEW) {
-  return { ok: true, service: "jakh-api", version: "1.5.0", schema: "10", targetSchema: "10", compatibleSchemas: ["9", "10"], workerVersionId: version,
-    features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true }, contentPublication: CONTENT_PUBLICATION_CONTRACT };
+  return { ok: true, service: "jakh-api", version: "1.5.0", schema: "11", targetSchema: "11", compatibleSchemas: ["10", "11"], workerVersionId: version,
+    features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true }, contentPublication: CONTENT_PUBLICATION_CONTRACT };
 }
 function monitor(scope) {
   const names = scope === "api" ? ["API: health and allowed CORS", "API quarantine: held leaderboard category", "API quarantine: held Battle category"]
@@ -48,12 +48,12 @@ function monitor(scope) {
 }
 const environment = { GITHUB_REPOSITORY: REPOSITORY, GITHUB_SHA: SHA, GITHUB_REF: "refs/heads/main", GITHUB_RUN_ID: RUN_ID, GITHUB_RUN_ATTEMPT: "1" };
 function validApiFiles() {
-  const source = { service: "jakh-api", version: "1.5.0", schema: "10", compatibleSchemas: ["9", "10"], migrations: [] };
-  const database = [{ success: true, results: [{ value: "10" }] }];
+  const source = { service: "jakh-api", version: "1.5.0", schema: "11", compatibleSchemas: ["10", "11"], migrations: [] };
+  const database = [{ success: true, results: [{ value: "11" }] }];
   const migrations = "No migrations to apply!";
   const preflight = apiPreflight({ phase: "compatibility", source, deployment: deployment(OLD, "previous"), health: health(OLD), databaseResult: database, migrationList: migrations, environment });
   assert.deepEqual(preflight.errors, []);
-  const candidate = deployment(NEW, `JAKH final ${SHA} schema 10 run ${RUN_ID}`);
+  const candidate = deployment(NEW, `JAKH final ${SHA} schema 11 run ${RUN_ID}`);
   const receipt = preflight.receipt;
   receipt.safety.rollbackProof = { safe: true };
   assert.deepEqual(buildPostCompatibility({ receipt, deployment: candidate, health: health(), httpStatus: "200", databaseResult: database, migrationList: migrations }).errors, []);
@@ -64,18 +64,18 @@ function validApiFiles() {
     "worker-after-runtime-monitor.json": candidate, "health-after-compatibility.json": health(), "database-after-compatibility.json": database, "migrations-after-compatibility.txt": migrations };
 }
 function validFinalApiFiles() {
-  const source = { service: "jakh-api", version: "1.5.0", schema: "10", compatibleSchemas: ["9", "10"], migrations: [] };
-  const previous = deployment(OLD, `JAKH compatibility ${SHA} target schema 10 run 98765`);
-  const beforeHealth = { ...health(OLD), schema: "9", features: { ...health(OLD).features, adminMfa: false } };
-  const databaseBefore = [{ success: true, results: [{ value: "9" }] }];
-  const databaseAfter = [{ success: true, results: [{ value: "10" }] }];
+  const source = { service: "jakh-api", version: "1.5.0", schema: "11", compatibleSchemas: ["10", "11"], migrations: [] };
+  const previous = deployment(OLD, `JAKH compatibility ${SHA} target schema 11 run 98765`);
+  const beforeHealth = { ...health(OLD), schema: "10", features: { ...health(OLD).features, agentKeys: false, timedSuspensions: false } };
+  const databaseBefore = [{ success: true, results: [{ value: "10" }] }];
+  const databaseAfter = [{ success: true, results: [{ value: "11" }] }];
   const migrations = "No migrations to apply!";
   const preflight = apiPreflight({ phase: "migrate-final", source, deployment: previous, health: beforeHealth,
-    databaseResult: databaseBefore, migrationList: "0010_admin_mfa.sql", environment });
+    databaseResult: databaseBefore, migrationList: "0011_agent_keys.sql", environment });
   assert.deepEqual(preflight.errors, []);
   const receipt = preflight.receipt;
   assert.deepEqual(buildPostMigration({ receipt, deployment: previous, health: health(OLD), httpStatus: "200", databaseResult: databaseAfter, migrationList: migrations }).errors, []);
-  const candidate = deployment(NEW, `JAKH final ${SHA} schema 10 run ${RUN_ID}`);
+  const candidate = deployment(NEW, `JAKH final ${SHA} schema 11 run ${RUN_ID}`);
   assert.deepEqual(apiPostDeploy({ receipt, deployment: candidate, health: health(), httpStatus: "200", databaseResult: databaseAfter, migrationList: migrations }).errors, []);
   const runtime = monitor("api"); runtime.monitor.allowCompatibleSchema = false;
   assert.equal(apiRuntimeProof({ receipt, stage: "candidate", deploymentBefore: candidate, deploymentAfter: candidate, monitorReport: runtime, allowCompatibleSchema: false }).proof.safe, true);
@@ -104,7 +104,7 @@ function validSiteFiles() {
   const runtime = monitor("site");
   assert.equal(siteRuntimeProof({ receipt, stage: "candidate", deploymentBefore: candidate, deploymentAfter: candidate, monitorReport: runtime }).proof.safe, true);
   finalizeSite(receipt, { preflight: "success", rollbackProof: "success", deploy: "success", smoke: "success", verification: "success" });
-  const apiDeployment = deployment(NEW, `JAKH final ${SHA} schema 10 run 56789`);
+  const apiDeployment = deployment(NEW, `JAKH final ${SHA} schema 11 run 56789`);
   const gate = verifyStaticApiRelease({ deployment: apiDeployment, health: health(), httpStatus: "200", expectedCommit: SHA });
   assert.deepEqual(gate.errors, []);
   const files = { "release-receipt.json": receipt, "runtime-monitor.json": runtime, "deployment-after.json": candidate, "deployment-after-runtime-monitor.json": candidate };

@@ -107,7 +107,7 @@ npm --prefix worker test
 
 ## Release boundaries and recovery
 
-Before generating a candidate, the cycle builds its trusted base and compares its static build ID with the live admin response. Before the automatic API deployment, release evidence must prove that the predecessor API comes from that same source commit. Automatic API release is restricted to an unchanged **schema 10** with the compatibility/code-only path. Autopilot cannot request database migrations or a domain cutover.
+Before generating a candidate, the cycle builds its trusted base and compares its static build ID with the live admin response. Before the automatic API deployment, release evidence must prove that the predecessor API comes from that same source commit. Automatic API release is restricted to an unchanged **schema 11** with the compatibility/code-only path. Autopilot cannot request database migrations or a domain cutover.
 
 These checks deliberately stop a generated repair from also releasing unrelated human changes that have been merged but not deployed. Release those changes through the existing reviewed process first. If a generated repair was merged but its deployment failed, a later zero-diff cycle still checks the source/live build identity and keeps the mismatch visible for review; it does not silently claim production is current or promise an automatic retry of the failed release.
 
@@ -119,4 +119,4 @@ The implementation is intentionally deterministic. Expanding the allowed files, 
 
 All seven scheduled runs from 24–30 September were skipped before the daily claim. Repository settings contained no `AUTOPILOT_RELEASE_ENABLED`, no App IDs/private-key secret, and no `autopilot-production` environment. The workflow previously required that release switch before even inspecting. Daily inspection now runs independently of those publishing prerequisites; owner pause, protected-main identity, daily limits and release authorization remain enforced. This change does not create or authorize a GitHub App. A first real post-release inspection receipt is required before calling scheduling restored in production.
 
-The current MFA release moves D1 from schema 9 to 10 through the existing compatibility, encrypted backup, migration and final verification sequence. Autopilot never performs that migration: its later code-only releases require an unchanged final schema 10 and ready MFA feature evidence.
+The agent keys release moves D1 from schema 10 to 11 (`0011_agent_keys.sql`) through the existing compatibility, encrypted backup, migration and final verification sequence. Autopilot never performs that migration: its later code-only releases require an unchanged final schema 11 and ready MFA, agent key and timed suspension feature evidence.

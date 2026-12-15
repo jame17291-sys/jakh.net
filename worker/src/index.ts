@@ -14,7 +14,11 @@ import {
 import { PasswordHasher } from "./password-hasher.js";
 import { adminReleaseHealth, adminSearchPerformance } from "./admin-insights.js";
 import { adminMfaStatus, beginAdminMfa, cleanupExpiredMfaSetup, confirmAdminMfa, verifyAdminMfa } from "./admin-mfa.js";
+import { liftExpiredBans, presentsAgentKey } from "./agent-keys.js";
 import {
+  adminAgentKeys,
+  createAgentKey,
+  revokeAgentKey,
   adminOverview,
   adminContent,
   adminContentRevisions,
@@ -92,6 +96,7 @@ const MAINTENANCE_JOBS = Object.freeze([
   { name: "mfa-setup", run: cleanupExpiredMfaSetup },
   { name: "privacy-retention", run: cleanupPrivacyRetentionState },
   { name: "server-checked-challenges", run: cleanupExpiredVerifiedChallenges },
+  { name: "timed-suspensions", run: liftExpiredBans },
 ] as const);
 
 export class ScheduledMaintenanceError extends Error {
@@ -205,6 +210,10 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/admin/security/revoke-non-owner-sessions" && method === "POST") {
     return revokeNonOwnerSessions(request, env);
   }
+  if (path === "/api/admin/agent-keys" && method === "GET") return adminAgentKeys(request, env);
+  if (path === "/api/admin/agent-keys" && method === "POST") return createAgentKey(request, env);
+  const agentKeyRevokeMatch = /^\/api\/admin\/agent-keys\/([0-9a-f]{16})\/revoke$/u.exec(path);
+  if (agentKeyRevokeMatch && method === "POST") return revokeAgentKey(request, env, agentKeyRevokeMatch[1] || "");
   const roleMatch = /^\/api\/admin\/users\/([A-Za-z0-9-]{36})\/role$/u.exec(path);
   if (roleMatch && method === "PATCH") return updateUserRole(request, env, roleMatch[1] || "");
   const banMatch = /^\/api\/admin\/users\/([A-Za-z0-9-]{36})\/ban$/u.exec(path);
@@ -250,7 +259,13 @@ export default {
     }
     const machineRequest = request.method === "POST" && !request.headers.has("origin")
       && /^\/api\/internal\/autopilot\/(claim|report|release|authorize-release)$/u.test(new URL(request.url).pathname);
-    if (!machineRequest && !originIsAllowed(request, env.ALLOWED_ORIGINS)) {
+    // Agent keys are sent by servers, never browsers: no Origin header, an
+    // admin path and a key in the Authorization header. The key is checked in
+    // full by the handler, and a request that does carry an Origin is refused.
+    const agentKeyRequest = !request.headers.has("origin")
+      && new URL(request.url).pathname.startsWith("/api/admin/")
+      && presentsAgentKey(request);
+    if (!machineRequest && !agentKeyRequest && !originIsAllowed(request, env.ALLOWED_ORIGINS)) {
       return withWorkerVersion(
         withCors(
           json({ error: "Origin is not allowed", code: "ORIGIN_NOT_ALLOWED" }, 403),

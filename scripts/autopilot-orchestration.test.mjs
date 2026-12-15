@@ -431,7 +431,7 @@ test('automatic deployments use a reserved environment while manual approvals an
   assert.match(apiPredeployGate, /AUTOPILOT_TARGET_SCHEMA: \$\{\{ steps\.preflight\.outputs\.target-schema \}\}/u);
   assert.match(apiPredeployGate, /AUTOPILOT_CURRENT_SCHEMA: \$\{\{ steps\.preflight\.outputs\.current-schema \}\}/u);
   assert.match(apiPredeployGate, /AUTOPILOT_SCHEMA_CHANGED: \$\{\{ steps\.preflight\.outputs\.schema-changed \}\}/u);
-  assert.match(apiPredeployGate, /\[ "\$AUTOPILOT_TARGET_SCHEMA" != "10" \] \|\| \[ "\$AUTOPILOT_CURRENT_SCHEMA" != "10" \] \|\| \[ "\$AUTOPILOT_SCHEMA_CHANGED" != "false" \]/u);
+  assert.match(apiPredeployGate, /\[ "\$AUTOPILOT_TARGET_SCHEMA" != "11" \] \|\| \[ "\$AUTOPILOT_CURRENT_SCHEMA" != "11" \] \|\| \[ "\$AUTOPILOT_SCHEMA_CHANGED" != "false" \]/u);
   assert.match(apiPredeployGate, /AUTOPILOT_PREDECESSOR_DIR: \$\{\{ runner\.temp \}\}\/jakh-api-release/u);
   assert.ok(apiPredeployGate.indexOf('exit 1') < apiPredeployGate.indexOf('node scripts/autopilot-client.mjs authorize-release'));
 
@@ -560,18 +560,18 @@ test('publication refuses to run without a live owner pause check', async () => 
   assert.deepEqual(setup.writes, []);
 });
 
-test('automatic API release requires the exact live maintenance predecessor and healthy unchanged schema 10', async (t) => {
+test('automatic API release requires the exact live maintenance predecessor and healthy unchanged schema 11', async (t) => {
   const directory = await fs.mkdtemp(path.join(os.tmpdir(), 'autopilot-predecessor-'));
   t.after(() => fs.rm(directory, { recursive: true, force: true }));
   const version = '11111111-1111-4111-8111-111111111111';
   const quarantine = loadProductionQuarantine();
   const deployment = {
-    id: 'verified-predecessor', annotations: { 'workers/message': `JAKH final ${NEXT} schema 10 run 98765` },
+    id: 'verified-predecessor', annotations: { 'workers/message': `JAKH final ${NEXT} schema 11 run 98765` },
     versions: [{ version_id: version, percentage: 100 }],
   };
   const health = {
-    ok: true, service: 'jakh-api', workerVersionId: version, schema: '10', targetSchema: '10', compatibleSchemas: ['8', '9', '10'],
-    features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true },
+    ok: true, service: 'jakh-api', workerVersionId: version, schema: '11', targetSchema: '11', compatibleSchemas: ['8', '9', '10', '11'],
+    features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true },
     contentPublication: { state: 'safety-quarantine-active', quarantinedCategories: [...quarantine.categorySlugs],
       quarantinedQuestions: quarantine.manifest.totalCards, publicQuestions: 3398, manifestSha256: quarantine.policySha256 },
   };
@@ -594,10 +594,10 @@ test('automatic API release requires the exact live maintenance predecessor and 
   await writeProof();
   assert.deepEqual(await authorizeRelease(env, mockFetch), receipt);
   assert.equal(calls.length, 3);
-  await writeProof({ ...deployment, annotations: { 'workers/message': `JAKH final ${BASE} schema 10 run 98765` } });
+  await writeProof({ ...deployment, annotations: { 'workers/message': `JAKH final ${BASE} schema 11 run 98765` } });
   await assert.rejects(() => authorizeRelease(env, mockFetch), /automatic repair base is not the live API source:.*active API source commit/u);
   await writeProof(deployment, { ...health, schema: '8' });
-  await assert.rejects(() => authorizeRelease(env, mockFetch), /API health schema was 8, expected 10/u);
+  await assert.rejects(() => authorizeRelease(env, mockFetch), /API health schema was 8, expected 11/u);
   await writeProof({ ...deployment, versions: [{ version_id: version, percentage: 50 }] });
   await assert.rejects(() => authorizeRelease(env, mockFetch), /exactly one active Worker version serving 100%/u);
   await writeProof();

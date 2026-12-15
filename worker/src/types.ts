@@ -39,6 +39,9 @@ export interface SessionUser {
   tokenHash: string;
   sessionCreatedAt: string;
   adminLastActiveAt: string | null;
+  /** Set when the request was made with a scoped agent key instead of a browser session. */
+  agentKeyId?: string;
+  agentScopes?: readonly string[];
 }
 
 export interface BattleQuestion {

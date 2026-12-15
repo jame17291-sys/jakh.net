@@ -17,6 +17,8 @@ const FEATURE_SCHEMA = Object.freeze({
   accountDeletion: 8,
   contentStudio: 9,
   adminMfa: 10,
+  agentKeys: 11,
+  timedSuspensions: 11,
 });
 
 function invariant(condition, message) {

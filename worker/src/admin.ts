@@ -4,6 +4,19 @@ import { ApiError, json, parseJson } from "./http.js";
 import { verifyPasswordInHasher } from "./password-hasher.js";
 import { authenticatorLockouts, clearAuthenticatorLockout, requireAdminMfa } from "./admin-mfa.js";
 import { clientIp, sha256, validatePassword } from "./security.js";
+import {
+  AGENT_BAN_MAX_DAYS,
+  AGENT_KEY_DEFAULT_DAYS,
+  AGENT_KEY_MAX_DAYS,
+  AGENT_SCOPES,
+  agentKeyUser,
+  agentKeysAvailable,
+  isAgentScope,
+  mintAgentKey,
+  parseStoredScopes,
+  revokeAccountKeysStatement,
+  type AgentScope,
+} from "./agent-keys.js";
 import type {
   Env,
   SessionUser,
@@ -60,6 +73,7 @@ interface AdminUserRow {
   email: string | null;
   role: AdminUserRole;
   isBanned: number;
+  bannedUntil: string | null;
   createdAt: string;
   lastLoginAt: string | null;
 }
@@ -130,12 +144,33 @@ function auditStatement(
     action,
     targetType,
     targetId,
-    detail === "" ? "" : JSON.stringify(detail),
+    detail === "" ? "" : JSON.stringify(withAgentKey(actor, detail)),
     timestamp(),
   );
 }
 
-export async function requireAdmin(request: Request, env: Env): Promise<SessionUser> {
+// Actions taken with an agent key are recorded under the agent's account and
+// also name the key, so the owner can see which key did what.
+function withAgentKey(actor: SessionUser, detail: unknown): unknown {
+  if (!actor.agentKeyId) return detail;
+  if (detail && typeof detail === "object" && !Array.isArray(detail)) {
+    return { ...(detail as Record<string, unknown>), agentKeyId: actor.agentKeyId };
+  }
+  return { value: detail, agentKeyId: actor.agentKeyId };
+}
+
+/**
+ * An administrator for this request. With a scope, a scoped agent key that
+ * holds that scope is also accepted; without one, agent keys are refused.
+ */
+export async function requireAdmin(request: Request, env: Env, scope?: AgentScope): Promise<SessionUser> {
+  const agent = await agentKeyUser(request, env);
+  if (agent) {
+    if (!scope || !agent.agentScopes?.includes(scope)) {
+      throw new ApiError(403, "This agent key does not allow this action", undefined, "AGENT_SCOPE_DENIED");
+    }
+    return agent;
+  }
   const user = await requireUser(request, env);
   if (user.role !== "ADMIN" && user.role !== "OWNER") {
     throw new ApiError(403, "Administrator access is required", undefined, "ADMIN_REQUIRED");
@@ -435,7 +470,7 @@ interface WeeklyCountRow {
 }
 
 export async function adminOverview(request: Request, env: Env): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "overview:read");
   const schema = await env.DB.prepare("SELECT value FROM schema_meta WHERE key = 'schema_version'")
     .first<{ value: string }>();
   const editorialAvailable = Number(schema?.value || 0) >= 9;
@@ -501,7 +536,7 @@ export async function adminOverview(request: Request, env: Env): Promise<Respons
 }
 
 export async function adminUsers(request: Request, env: Env): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "users:read");
   const url = new URL(request.url);
   const search = (url.searchParams.get("search") || "").trim().slice(0, 64);
   const query = search ? `%${search.replaceAll("%", "\\%").replaceAll("_", "\\_")}%` : "%";
@@ -524,8 +559,10 @@ export async function adminUsers(request: Request, env: Env): Promise<Response> 
     filters.push("is_banned = ?");
     values.push(banState);
   }
+  const bannedUntilColumn = (await agentKeysAvailable(env)) ? "banned_until" : "NULL";
   const rows = await env.DB.prepare(
-    `SELECT id, username, email, role, is_banned AS isBanned, created_at AS createdAt, last_login_at AS lastLoginAt
+    `SELECT id, username, email, role, is_banned AS isBanned, ${bannedUntilColumn} AS bannedUntil,
+            created_at AS createdAt, last_login_at AS lastLoginAt
        FROM users WHERE ${filters.join(" AND ")}
       ORDER BY created_at DESC LIMIT ? OFFSET ?`,
   ).bind(...values, limit + 1, offset).all<AdminUserRow>();
@@ -565,6 +602,7 @@ export async function updateUserRole(request: Request, env: Env, targetId: strin
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET role = ?, updated_at = ? WHERE id = ?").bind(role, now, targetId),
     env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(targetId),
+    ...((await agentKeysAvailable(env)) ? [revokeAccountKeysStatement(env, targetId, now)] : []),
     auditStatement(env, owner, "user.role_changed", "user", targetId, detailWithReason({
       from: target.role,
       to: role,
@@ -573,34 +611,124 @@ export async function updateUserRole(request: Request, env: Env, targetId: strin
   return json({ success: true, changed: true, sessionsRevoked: true });
 }
 
+const OWNER_BAN_MAX_DAYS = 365;
+
+// How long a new suspension lasts, in days; null means no end date. Anyone
+// but the owner (human administrators and agent keys alike) may only suspend
+// for 1 to 7 days. Longer suspensions and ones with no end date are the
+// owner's alone.
+function banDays(value: unknown, banned: boolean, isOwner: boolean): number | null {
+  if (!banned) {
+    if (value !== undefined && value !== null) {
+      throw new ApiError(400, "Days only apply when suspending", undefined, "BAN_DAYS_INVALID");
+    }
+    return null;
+  }
+  if (value === undefined || value === null) {
+    if (!isOwner) {
+      throw new ApiError(
+        403,
+        `Only the owner can suspend without an end date. Choose 1 to ${AGENT_BAN_MAX_DAYS} days.`,
+        undefined,
+        "BAN_LENGTH_OWNER_ONLY",
+      );
+    }
+    return null;
+  }
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > OWNER_BAN_MAX_DAYS) {
+    throw new ApiError(400, `Days must be a whole number from 1 to ${OWNER_BAN_MAX_DAYS}`, undefined, "BAN_DAYS_INVALID");
+  }
+  if (value > AGENT_BAN_MAX_DAYS && !isOwner) {
+    throw new ApiError(
+      403,
+      `Only the owner can suspend for more than ${AGENT_BAN_MAX_DAYS} days`,
+      undefined,
+      "BAN_LENGTH_OWNER_ONLY",
+    );
+  }
+  return value;
+}
+
 export async function updateUserBan(request: Request, env: Env, targetId: string): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "users:ban");
   await rateLimitAdmin(request, env, admin, "ban");
-  await requireRecentStepUp(env, admin);
-  const body = await parseJson<{ banned?: unknown; reason?: unknown }>(request, 1_024);
+  // An agent key cannot confirm a password; the owner confirmed theirs when
+  // creating the key, and the key itself only allows short suspensions.
+  if (!admin.agentKeyId) await requireRecentStepUp(env, admin);
+  const body = await parseJson<{ banned?: unknown; reason?: unknown; days?: unknown }>(request, 1_024);
   if (typeof body.banned !== "boolean") throw new ApiError(400, "Invalid ban state", undefined, "BAN_STATE_INVALID");
   const reason = optionalAuditReason(body.reason);
-  const target = await env.DB.prepare("SELECT id, role, is_banned AS isBanned FROM users WHERE id = ?")
-    .bind(targetId).first<Pick<AdminUserRow, "id" | "role" | "isBanned">>();
+  const isOwner = admin.role === "OWNER";
+  const days = banDays(body.days, body.banned, isOwner);
+  const timedBans = await agentKeysAvailable(env);
+  if (days !== null && !timedBans) {
+    throw new ApiError(
+      503,
+      "Timed suspensions are temporarily unavailable during a database upgrade",
+      { "retry-after": "300" },
+      "FEATURE_UNAVAILABLE",
+    );
+  }
+  const target = await env.DB.prepare(
+    `SELECT id, role, is_banned AS isBanned, ${timedBans ? "banned_until" : "NULL"} AS bannedUntil
+       FROM users WHERE id = ?`,
+  ).bind(targetId).first<Pick<AdminUserRow, "id" | "role" | "isBanned" | "bannedUntil">>();
   if (!target) throw new ApiError(404, "User not found", undefined, "USER_NOT_FOUND");
   if (target.role === "OWNER" || target.id === admin.id) {
     throw new ApiError(403, "This account is protected", undefined, "ACCOUNT_PROTECTED");
   }
-  if (target.role === "ADMIN" && admin.role !== "OWNER") {
+  if (target.role === "ADMIN" && !isOwner) {
     throw new ApiError(403, "Only an owner can manage an administrator", undefined, "ADMIN_PROTECTED");
   }
-  const isBanned = body.banned ? 1 : 0;
-  if (target.isBanned === isBanned) return json({ success: true, changed: false });
+  const now = new Date();
+  const nowIso = now.toISOString();
+
+  if (body.banned) {
+    // Only the owner changes a suspension that is already in place, so a
+    // short suspension can't be used to cut a longer one down.
+    if (target.isBanned && !isOwner) return json({ success: true, changed: false });
+    const bannedUntil = days === null ? null : new Date(now.getTime() + days * DAY_MS).toISOString();
+    await env.DB.batch([
+      timedBans
+        ? env.DB.prepare("UPDATE users SET is_banned = 1, banned_until = ?, updated_at = ? WHERE id = ?")
+          .bind(bannedUntil, nowIso, targetId)
+        : env.DB.prepare("UPDATE users SET is_banned = 1, updated_at = ? WHERE id = ?").bind(nowIso, targetId),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(targetId),
+      ...(timedBans && target.role === "ADMIN" ? [revokeAccountKeysStatement(env, targetId, nowIso)] : []),
+      auditStatement(env, admin, "user.banned", "user", targetId, detailWithReason({
+        from: Boolean(target.isBanned),
+        to: true,
+        days,
+        bannedUntil,
+      }, reason)),
+    ]);
+    return json({ success: true, changed: true, sessionsRevoked: true, bannedUntil });
+  }
+
+  if (!target.isBanned) return json({ success: true, changed: false });
+  if (!isOwner) {
+    const untilMs = target.bannedUntil === null ? Number.NaN : Date.parse(target.bannedUntil);
+    if (!Number.isFinite(untilMs) || untilMs - now.getTime() > AGENT_BAN_MAX_DAYS * DAY_MS) {
+      throw new ApiError(
+        403,
+        "Only the owner can lift this suspension",
+        undefined,
+        "BAN_LIFT_OWNER_ONLY",
+      );
+    }
+  }
   await env.DB.batch([
-    env.DB.prepare("UPDATE users SET is_banned = ?, updated_at = ? WHERE id = ?")
-      .bind(isBanned, timestamp(), targetId),
-    ...(body.banned ? [env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(targetId)] : []),
-    auditStatement(env, admin, body.banned ? "user.banned" : "user.unbanned", "user", targetId, detailWithReason({
-      from: Boolean(target.isBanned),
-      to: body.banned,
+    timedBans
+      ? env.DB.prepare("UPDATE users SET is_banned = 0, banned_until = NULL, updated_at = ? WHERE id = ?")
+        .bind(nowIso, targetId)
+      : env.DB.prepare("UPDATE users SET is_banned = 0, updated_at = ? WHERE id = ?").bind(nowIso, targetId),
+    auditStatement(env, admin, "user.unbanned", "user", targetId, detailWithReason({
+      from: true,
+      to: false,
+      bannedUntil: target.bannedUntil,
     }, reason)),
   ]);
-  return json({ success: true, changed: true, sessionsRevoked: body.banned });
+  return json({ success: true, changed: true, sessionsRevoked: false });
 }
 
 // Lets the owner clear another account's authenticator lockout (both the app
@@ -628,7 +756,7 @@ export async function unlockUserAuthenticator(request: Request, env: Env, target
 }
 
 export async function adminSuggestions(request: Request, env: Env): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "feedback:read");
   const status = optionalSuggestionStatus(request);
   const limit = boundedLimit(request, 40);
   const offset = boundedOffset(request);
@@ -648,7 +776,7 @@ export async function adminSuggestions(request: Request, env: Env): Promise<Resp
 }
 
 export async function updateSuggestion(request: Request, env: Env, suggestionId: string): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "feedback:write");
   await rateLimitAdmin(request, env, admin, "suggestion");
   const body = await parseJson<{ status?: unknown; reason?: unknown }>(request, 1_024);
   if (!SUGGESTION_STATUSES.has(body.status as SuggestionStatus)) {
@@ -677,7 +805,7 @@ export async function updateSuggestion(request: Request, env: Env, suggestionId:
 }
 
 export async function adminContent(request: Request, env: Env): Promise<Response> {
-  await requireAdmin(request, env);
+  await requireAdmin(request, env, "content:read");
   await requireContentStudioSchema(env);
   const url = new URL(request.url);
   const category = (url.searchParams.get("category") || "").trim();
@@ -734,7 +862,7 @@ export async function adminContentRevisions(
   env: Env,
   questionId: string,
 ): Promise<Response> {
-  await requireAdmin(request, env);
+  await requireAdmin(request, env, "content:read");
   await requireContentStudioSchema(env);
   if (!CONTENT_ID_PATTERN.test(questionId)) {
     throw new ApiError(400, "Invalid question ID", undefined, "CONTENT_QUESTION_ID_INVALID");
@@ -768,7 +896,7 @@ export async function saveAdminContent(
   env: Env,
   questionId: string,
 ): Promise<Response> {
-  const admin = await requireAdmin(request, env);
+  const admin = await requireAdmin(request, env, "content:write");
   await requireContentStudioSchema(env);
   await rateLimitAdmin(request, env, admin, "content-save");
   if (!CONTENT_ID_PATTERN.test(questionId)) {
@@ -1036,7 +1164,10 @@ export async function adminSecurity(request: Request, env: Env): Promise<Respons
       maxAgeSeconds: STEP_UP_MAX_AGE_MS / 1_000,
       requiredFor: ["role changes", "access suspension", "global session revocation"],
     },
-    controls: { revokeNonOwnerSessions: admin.role === "OWNER" },
+    controls: {
+      revokeNonOwnerSessions: admin.role === "OWNER",
+      agentKeys: admin.role === "OWNER" && await agentKeysAvailable(env),
+    },
   });
 }
 
@@ -1090,19 +1221,208 @@ export async function revokeNonOwnerSessions(request: Request, env: Env): Promis
       WHERE u.role <> 'OWNER'`,
   ).first<{ count: number }>();
   const revokedSessions = count?.count || 0;
+  const keysAvailable = await agentKeysAvailable(env);
+  const activeKeys = keysAvailable
+    ? await env.DB.prepare("SELECT COUNT(*) AS count FROM admin_agent_keys WHERE revoked_at IS NULL")
+      .first<{ count: number }>()
+    : null;
+  const revokedAgentKeys = activeKeys?.count || 0;
   await env.DB.batch([
     env.DB.prepare(
       `DELETE FROM sessions
         WHERE user_id IN (SELECT id FROM users WHERE role <> 'OWNER')`,
     ),
+    // Signing everyone out also switches off every agent key.
+    ...(keysAvailable
+      ? [env.DB.prepare("UPDATE admin_agent_keys SET revoked_at = ? WHERE revoked_at IS NULL").bind(timestamp())]
+      : []),
     auditStatement(
       env,
       owner,
       "security.non_owner_sessions_revoked",
       "session",
       "non-owner",
-      detailWithReason({ revokedSessions }, reason),
+      detailWithReason({ revokedSessions, revokedAgentKeys }, reason),
     ),
   ]);
-  return json({ success: true, revokedSessions });
+  return json({ success: true, revokedSessions, revokedAgentKeys });
+}
+
+interface AgentKeyListRow {
+  id: string;
+  userId: string;
+  username: string | null;
+  label: string;
+  scopes: string;
+  createdAt: string;
+  expiresAt: string;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+}
+
+const AGENT_KEY_LABEL_MAX_LENGTH = 60;
+const AGENT_KEY_ID_PATTERN = /^[0-9a-f]{16}$/u;
+const AGENT_KEYS_ACTIVE_LIMIT = 20;
+
+async function requireAgentKeysSchema(env: Env): Promise<void> {
+  if (await agentKeysAvailable(env)) return;
+  throw new ApiError(
+    503,
+    "Agent keys are temporarily unavailable during a database upgrade",
+    { "retry-after": "300" },
+    "FEATURE_UNAVAILABLE",
+  );
+}
+
+function agentKeyLabel(value: unknown): string {
+  const label = typeof value === "string" ? value.trim() : "";
+  if (!label || label.length > AGENT_KEY_LABEL_MAX_LENGTH || /[\u0000-\u001F\u007F-\u009F]/u.test(label)) {
+    throw new ApiError(
+      400,
+      `Label must be 1–${AGENT_KEY_LABEL_MAX_LENGTH} characters`,
+      undefined,
+      "AGENT_KEY_LABEL_INVALID",
+    );
+  }
+  return label;
+}
+
+function agentKeyScopes(value: unknown): AgentScope[] {
+  if (!Array.isArray(value) || value.length === 0 || !value.every(isAgentScope)) {
+    throw new ApiError(
+      400,
+      `Scopes must be a list drawn from: ${AGENT_SCOPES.join(", ")}`,
+      undefined,
+      "AGENT_KEY_SCOPES_INVALID",
+    );
+  }
+  return [...new Set(value)].sort() as AgentScope[];
+}
+
+function agentKeyDays(value: unknown): number {
+  if (value === undefined || value === null) return AGENT_KEY_DEFAULT_DAYS;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > AGENT_KEY_MAX_DAYS) {
+    throw new ApiError(
+      400,
+      `Days must be a whole number from 1 to ${AGENT_KEY_MAX_DAYS}`,
+      undefined,
+      "AGENT_KEY_DAYS_INVALID",
+    );
+  }
+  return value;
+}
+
+// Lists agent keys (never their secrets) and the admin accounts a new key can
+// belong to. Owner only, from a browser session.
+export async function adminAgentKeys(request: Request, env: Env): Promise<Response> {
+  await requireOwner(request, env);
+  await requireAgentKeysSchema(env);
+  const [keys, accounts] = await Promise.all([
+    env.DB.prepare(
+      `SELECT k.id, k.user_id AS userId, u.username, k.label, k.scopes, k.created_at AS createdAt,
+              k.expires_at AS expiresAt, k.last_used_at AS lastUsedAt, k.revoked_at AS revokedAt
+         FROM admin_agent_keys k
+         LEFT JOIN users u ON u.id = k.user_id
+        ORDER BY k.created_at DESC, k.rowid DESC
+        LIMIT 100`,
+    ).all<AgentKeyListRow>(),
+    env.DB.prepare(
+      "SELECT id, username FROM users WHERE role = 'ADMIN' AND is_banned = 0 ORDER BY username_key ASC LIMIT 100",
+    ).all<{ id: string; username: string }>(),
+  ]);
+  const now = Date.now();
+  return json({
+    scopes: [...AGENT_SCOPES],
+    limits: { banMaxDays: AGENT_BAN_MAX_DAYS, keyMaxDays: AGENT_KEY_MAX_DAYS, keyDefaultDays: AGENT_KEY_DEFAULT_DAYS },
+    accounts: accounts.results,
+    keys: keys.results.map((row) => ({
+      id: row.id,
+      userId: row.userId,
+      username: row.username,
+      label: row.label,
+      scopes: parseStoredScopes(row.scopes),
+      createdAt: row.createdAt,
+      expiresAt: row.expiresAt,
+      lastUsedAt: row.lastUsedAt,
+      revokedAt: row.revokedAt,
+      active: row.revokedAt === null && Date.parse(row.expiresAt) > now,
+    })),
+  });
+}
+
+// Creates a key for one ADMIN account. The key is in this response only.
+export async function createAgentKey(request: Request, env: Env): Promise<Response> {
+  const owner = await requireOwner(request, env);
+  await requireAgentKeysSchema(env);
+  await rateLimitAdmin(request, env, owner, "agent-key-create");
+  await requireRecentStepUp(env, owner);
+  const body = await parseJson<{
+    userId?: unknown;
+    label?: unknown;
+    scopes?: unknown;
+    days?: unknown;
+    reason?: unknown;
+  }>(request, 2_048);
+  if (typeof body.userId !== "string" || !/^[A-Za-z0-9-]{36}$/u.test(body.userId)) {
+    throw new ApiError(400, "Choose an administrator account", undefined, "AGENT_KEY_ACCOUNT_INVALID");
+  }
+  const label = agentKeyLabel(body.label);
+  const scopes = agentKeyScopes(body.scopes);
+  const days = agentKeyDays(body.days);
+  const reason = optionalAuditReason(body.reason);
+  const account = await env.DB.prepare("SELECT id, role, is_banned AS isBanned FROM users WHERE id = ?")
+    .bind(body.userId).first<{ id: string; role: string; isBanned: number }>();
+  if (!account || account.role !== "ADMIN" || account.isBanned) {
+    throw new ApiError(
+      400,
+      "Agent keys can only belong to an active administrator account",
+      undefined,
+      "AGENT_KEY_ACCOUNT_INVALID",
+    );
+  }
+  const nowIso = timestamp();
+  const active = await env.DB.prepare(
+    "SELECT COUNT(*) AS count FROM admin_agent_keys WHERE revoked_at IS NULL AND expires_at > ?",
+  ).bind(nowIso).first<{ count: number }>();
+  if ((active?.count || 0) >= AGENT_KEYS_ACTIVE_LIMIT) {
+    throw new ApiError(409, "Revoke an unused key before creating another", undefined, "AGENT_KEY_LIMIT");
+  }
+  const minted = await mintAgentKey(env);
+  const expiresAt = new Date(Date.now() + days * DAY_MS).toISOString();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT INTO admin_agent_keys (id, user_id, label, secret_hash, scopes, created_by, created_at, expires_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+    ).bind(minted.id, account.id, label, minted.secretHash, JSON.stringify(scopes), owner.id, nowIso, expiresAt),
+    auditStatement(env, owner, "agent_key.created", "agent_key", minted.id, detailWithReason({
+      userId: account.id,
+      label,
+      scopes,
+      expiresAt,
+    }, reason)),
+  ]);
+  return json(
+    { success: true, id: minted.id, key: minted.key, label, scopes, expiresAt },
+    201,
+  );
+}
+
+export async function revokeAgentKey(request: Request, env: Env, keyId: string): Promise<Response> {
+  const owner = await requireOwner(request, env);
+  await requireAgentKeysSchema(env);
+  await rateLimitAdmin(request, env, owner, "agent-key-revoke");
+  if (!AGENT_KEY_ID_PATTERN.test(keyId)) {
+    throw new ApiError(400, "Invalid key", undefined, "AGENT_KEY_NOT_FOUND");
+  }
+  const reason = await optionalReasonFromRequest(request);
+  const key = await env.DB.prepare("SELECT id, revoked_at AS revokedAt FROM admin_agent_keys WHERE id = ?")
+    .bind(keyId).first<{ id: string; revokedAt: string | null }>();
+  if (!key) throw new ApiError(404, "Key not found", undefined, "AGENT_KEY_NOT_FOUND");
+  if (key.revokedAt !== null) return json({ success: true, changed: false });
+  await env.DB.batch([
+    env.DB.prepare("UPDATE admin_agent_keys SET revoked_at = ? WHERE id = ? AND revoked_at IS NULL")
+      .bind(timestamp(), keyId),
+    auditStatement(env, owner, "agent_key.revoked", "agent_key", keyId, detailWithReason({}, reason)),
+  ]);
+  return json({ success: true, changed: true });
 }

@@ -134,7 +134,7 @@ export async function startAdminWorkspaceFixture({ port = 0, siteRoot = ROOT } =
       if (url.pathname.startsWith("/api/")) {
         state.requests.push({ path: url.pathname, query: url.search, method: request.method, body, role });
         const path = url.pathname.slice(4);
-        if (path === "/health") return json({ ok: true, schema: "10", targetSchema: "10", features: { contentStudio: true, adminMfa: true } });
+        if (path === "/health") return json({ ok: true, schema: "11", targetSchema: "11", features: { contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true } });
         if (path === "/auth/session") return json({ authenticated: state.authenticated });
         if (!state.authenticated) return json({ error: "Sign in required", code: "UNAUTHORIZED" }, 401);
         if (path === "/user/profile") return json({ id: actorId, username, email: "owner@example.test", avatar: "R", role });

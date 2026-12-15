@@ -58,14 +58,16 @@ test("health reports ready only when secrets, bindings, schema, and catalog exis
     version: "1.5.0",
     workerVersionId: "11111111-1111-4111-8111-111111111111",
     schema: "9",
-    targetSchema: "10",
-    compatibleSchemas: ["8", "9", "10"],
+    targetSchema: "11",
+    compatibleSchemas: ["8", "9", "10", "11"],
     features: {
       registration: true,
       accountRecovery: true,
       accountDeletion: true,
       contentStudio: true,
       adminMfa: false,
+      agentKeys: false,
+      timedSuspensions: false,
     },
     contentPublication: EXPECTED_CONTENT_PUBLICATION,
   });
@@ -80,14 +82,16 @@ test("health honestly reports compatibility and feature readiness during phased 
     version: "1.5.0",
     workerVersionId: "11111111-1111-4111-8111-111111111111",
     schema: "8",
-    targetSchema: "10",
-    compatibleSchemas: ["8", "9", "10"],
+    targetSchema: "11",
+    compatibleSchemas: ["8", "9", "10", "11"],
     features: {
       registration: true,
       accountRecovery: true,
       accountDeletion: true,
       contentStudio: false,
       adminMfa: false,
+      agentKeys: false,
+      timedSuspensions: false,
     },
     contentPublication: EXPECTED_CONTENT_PUBLICATION,
   });
@@ -99,14 +103,16 @@ test("health rejects unsupported schemas and incomplete security configuration",
   assert.equal(stale.status, 503);
   const stalePayload = await stale.json();
   assert.equal(stalePayload.schema, "0");
-  assert.equal(stalePayload.targetSchema, "10");
-  assert.deepEqual(stalePayload.compatibleSchemas, ["8", "9", "10"]);
+  assert.equal(stalePayload.targetSchema, "11");
+  assert.deepEqual(stalePayload.compatibleSchemas, ["8", "9", "10", "11"]);
   assert.deepEqual(stalePayload.features, {
     registration: false,
     accountRecovery: false,
     accountDeletion: false,
     contentStudio: false,
       adminMfa: false,
+    agentKeys: false,
+    timedSuspensions: false,
   });
   assert.deepEqual(stalePayload.contentPublication, EXPECTED_CONTENT_PUBLICATION);
 

@@ -254,7 +254,7 @@ test('daily receipts retain exactly 30 records and preserve unrelated schema met
   const result = await (await adminAutopilot(owner(), env)).json();
   assert.equal(result.runs.length, 30);
   assert.equal(result.lastRun.day, DAY);
-  assert.equal(database.prepare('SELECT value FROM schema_meta WHERE key=\'schema_version\'').get().value, '10');
+  assert.equal(database.prepare('SELECT value FROM schema_meta WHERE key=\'schema_version\'').get().value, '11');
 });
 
 test('a single candidate may reserve one daily release and CAS prevents competing candidates', async (t) => {

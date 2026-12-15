@@ -38,7 +38,7 @@ without first resolving whether that account still exists.
 
 Run only after explicit production owner approval. Before creating the
 account, the command itself requires `/api/health` to report `ok`, schema and
-target schema `10`, a Worker version, and ready registration, account
+target schema `11`, a Worker version, and ready registration, account
 recovery, account deletion, Content Studio and admin MFA features:
 
 ```sh

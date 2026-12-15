@@ -15,6 +15,12 @@ The admin workspace supports the correction journey from a visitor report to a b
 - On phones the section tabs are one row that scrolls sideways; the chosen tab scrolls into view.
 - The question library uses compact rows (ID, question, category, state, version). Questions with open reports carry an amber edge and a count, and the Review state filter has "Has open reports". Counts come from new feedback whose text starts with `[REPORT] category/question-id:` (up to 1,000 newest).
 
+## Suspensions and agent keys
+
+- Suspending a member asks for a length. Administrators choose 1, 3 or 7 days; the owner can also choose 30, 90 or 365 days, or until restored. People shows the end date. Expired suspensions lift on their own (hourly, and at sign-in).
+- Administrators can lift only suspensions that end within 7 days. Longer and open-ended suspensions are the owner's to lift.
+- Security has an owner-only Agent keys card for AI agents. See [AGENT-KEYS.md](AGENT-KEYS.md).
+
 ## Release health and search (Overview)
 
 `GET /api/admin/release-health` (admins) reads public GitHub Actions data for this repository: whether `main` is protected, the last Release on merge run, runs waiting for `production` approval (GitHub fails a wait after 30 days), the commit of the last successful Static site deploy and how many commits `main` is ahead. Docs-only and Markdown-only commits never count as unreleased. Results are cached for five minutes (failures for one minute). Without a token GitHub allows 60 requests an hour from the Cloudflare address, so add an optional token:

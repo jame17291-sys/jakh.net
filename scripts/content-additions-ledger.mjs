@@ -10,11 +10,13 @@
 import fs from 'node:fs';
 
 export const CONTENT_ADDITIONS_LEDGER = 'docs/content-review/content-additions-2026-10-25.json';
-// Later additions only append new cards. Each is recorded in its own ledger and
-// taken out again here, so this ledger and the ones it chains to keep verifying
-// the topic files exactly as the 2026-10-25 additions left them.
+// Later ledgers append new cards or correct existing ones. Each is recorded in
+// its own ledger and reversed again here (corrections from their recorded
+// previous values, newest first), so this ledger and the ones it chains to keep
+// verifying the topic files exactly as the 2026-10-25 additions left them.
 export const LATER_CONTENT_ADDITIONS_LEDGERS = Object.freeze([
   'docs/content-review/content-additions-2026-11-27.json',
+  'docs/content-review/content-corrections-2026-12-15.json',
 ]);
 
 const repositoryFile = relative => new URL(`../${relative}`, import.meta.url);
@@ -39,11 +41,17 @@ export function readCurrentTopicFile(category) {
 }
 
 // The card list of a topic as the 2026-10-25 additions left it: cards that a
-// later additions ledger appended are taken out.
+// later ledger appended are taken out and later corrections are undone.
 export function readTopicFile(category) {
-  const later = new Set(readLaterContentAdditionsLedgers()
+  const ledgers = readLaterContentAdditionsLedgers();
+  const later = new Set(ledgers
     .flatMap(ledger => ledger.added.filter(entry => entry.category === category).map(entry => entry.id)));
-  return readCurrentTopicFile(category).filter(card => !later.has(card.id));
+  let cards = readCurrentTopicFile(category).filter(card => !later.has(card.id));
+  for (const ledger of [...ledgers].reverse()) {
+    const changes = new Map((ledger.changes || []).filter(entry => entry.category === category).map(entry => [entry.id, entry]));
+    if (changes.size) cards = cards.map(card => (changes.has(card.id) ? beforeAdditionsChange(card, changes.get(card.id)) : card));
+  }
+  return cards;
 }
 
 export function beforeAdditionsChange(card, change) {

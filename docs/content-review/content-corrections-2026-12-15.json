@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-15",
+  "baseCommit": "43210e7",
+  "scope": "Owner decision of 15 Dec 2026: correct cards that members reported. One card changes: the Arabic question of math-002 now writes the divisor as ½ so it cannot be read as halving 30. No card is added or removed, the answer is unchanged, and held categories are untouched.",
+  "ownerDecision": {
+    "date": "2026-12-15",
+    "request": "A member reported math-002 from the Arabic site on 8 Dec 2026 (the report button sends no comment). The owner approved a wording fix after the answer was checked."
+  },
+  "reviewStatus": "pending editorial review; a passing validator or AI review is not factual or bilingual approval",
+  "reviewNote": "Claude (an AI) checked the answer (30 ÷ ½ = 60, 60 + 10 = 70) and changed only the Arabic question wording. No human editor or native-speaker reviewer has checked this change; the card keeps review status pending. classic-riddles-110, reported on 12 Dec 2026, was checked and is unchanged: its answer (lunch and dinner) is the standard one.",
+  "counts": {
+    "addedCards": 0,
+    "changedCards": 1
+  },
+  "descriptionChanges": [],
+  "changes": [
+    {
+      "id": "math-002",
+      "category": "math",
+      "beforeHash": "0c2ecb2a82a1a00c3edf09c99955bc2e92f59cfccc01d4eebe85b4a908668ef7",
+      "afterHash": "183d4dcb295fbb6cc57438d4e82ee89e0e2de75bd6bb9283785b808667f2ada7",
+      "reason": "Member report: «اقسم 30 على نصف» can be read as «split 30 in half», which gives 25, one of the Quick Fire choices. Writing the divisor as ½ keeps the classic trap but removes the misreading. The English question already says «by a half».",
+      "sources": [],
+      "previous": {
+        "question.ar": "اقسم 30 على نصف، ثم أضف 10. ما الناتج؟"
+      }
+    }
+  ],
+  "added": []
+}

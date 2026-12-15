@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import test from 'node:test';
-import { LATER_CONTENT_ADDITIONS_LEDGERS, readCurrentTopicFile, readTopicFile } from './content-additions-ledger.mjs';
+import {
+  LATER_CONTENT_ADDITIONS_LEDGERS, beforeAdditionsChange, readCurrentTopicFile, readLaterContentAdditionsLedgers, readTopicFile,
+} from './content-additions-ledger.mjs';
 import { RIDDLE_ARABIA_SEO_PAGES } from './riddlearabia-seo.mjs';
 
 // The 2026-11-27 riddle additions: 38 new Classic Riddles cards so that the two
@@ -58,8 +60,15 @@ test('the 2026-11-27 riddle additions are recorded, pending review, and only app
   }
   assert.deepEqual(current.slice(0, before.length), before, 'the existing cards keep their order and content');
   assert.deepEqual(current.slice(before.length).map(card => card.id), ledger.added.map(entry => entry.id), 'the new cards are appended in ledger order');
+  // Corrections recorded in later ledgers are undone first, so this checks the
+  // topic files as these additions left them.
+  const laterCorrections = readLaterContentAdditionsLedgers().slice(LATER_CONTENT_ADDITIONS_LEDGERS.indexOf(LEDGER) + 1).reverse();
+  const asLeftByThisLedger = slug => laterCorrections.reduce((cards, later) => {
+    const changes = new Map((later.changes || []).filter(entry => entry.category === slug).map(entry => [entry.id, entry]));
+    return cards.map(card => (changes.has(card.id) ? beforeAdditionsChange(card, changes.get(card.id)) : card));
+  }, readCurrentTopicFile(slug));
   for (const slug of slugs.filter(slug => slug !== CATEGORY)) {
-    assert.deepEqual(readCurrentTopicFile(slug), readTopicFile(slug), `${slug}: unchanged`);
+    assert.deepEqual(asLeftByThisLedger(slug), readTopicFile(slug), `${slug}: unchanged`);
   }
 });
 

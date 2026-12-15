@@ -55,7 +55,7 @@
     "mode": "quiz",
     "question": {
       "en": "Divide 30 by a half, then add 10. What do you get?",
-      "ar": "اقسم 30 على نصف، ثم أضف 10. ما الناتج؟"
+      "ar": "اقسم 30 على ½ (نصف)، ثم أضف 10. ما الناتج؟"
     },
     "answer": {
       "en": "70. Dividing by a half doubles the number: 30 ÷ ½ = 60, and 60 + 10 = 70.",

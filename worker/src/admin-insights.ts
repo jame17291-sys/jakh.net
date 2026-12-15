@@ -146,7 +146,7 @@ async function loadReleaseHealth(env: Env) {
 }
 
 export async function adminReleaseHealth(request: Request, env: Env): Promise<Response> {
-  await requireAdmin(request, env);
+  await requireAdmin(request, env, "overview:read");
   const checkedAt = new Date().toISOString();
   try {
     const health = await cached("release-health", RELEASE_CACHE_MS, () => loadReleaseHealth(env));
@@ -280,7 +280,7 @@ async function loadSearchPerformance(env: Env, key: ServiceAccountKey, property:
 }
 
 export async function adminSearchPerformance(request: Request, env: Env): Promise<Response> {
-  await requireAdmin(request, env);
+  await requireAdmin(request, env, "overview:read");
   const property = env.SEARCH_CONSOLE_PROPERTY || DEFAULT_SEARCH_PROPERTY;
   const key = parseServiceAccountKey(env.SEARCH_CONSOLE_KEY);
   if (!key) {

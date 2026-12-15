@@ -45,6 +45,7 @@ function adminEnv({
   contentRevision = null,
   contentRows = [],
   revisionRows = [],
+  schemaVersion = "11",
 } = {}) {
   const prepared = [];
   const batches = [];
@@ -77,14 +78,14 @@ function adminEnv({
               };
             }
             if (sql.includes("INSERT INTO rate_limits")) return { count: 1 };
-            if (sql.includes("FROM schema_meta")) return { value: "10" };
+            if (sql.includes("FROM schema_meta")) return { value: schemaVersion };
             if (sql.includes("FROM admin_totp")) return { credential_id: "test-credential" };
             if (sql.includes("FROM admin_mfa_sessions")) return { verified_at: new Date().toISOString() };
             if (sql.includes("FROM admin_step_ups")) return stepUp;
             if (sql.includes("FROM content_question_edits WHERE question_id")) return contentEdit;
             if (sql.includes("FROM content_question_revisions WHERE id")) return contentRevision;
             if (sql.includes("SELECT id, role, is_banned")) {
-              return { id: "target-1", role: targetRole, isBanned: 0 };
+              return { id: "target-1", role: targetRole, isBanned: 0, bannedUntil: null };
             }
             if (sql.includes("SELECT id, status FROM suggestions")) {
               return { id: "suggestion-1", status: suggestionStatus };
@@ -168,7 +169,7 @@ test("owner role changes require a recent password confirmation", async () => {
 test("an administrator cannot suspend a peer administrator", async () => {
   await assert.rejects(
     updateUserBan(
-      request("/api/admin/users/target-1/ban", "PATCH", { banned: true }),
+      request("/api/admin/users/target-1/ban", "PATCH", { banned: true, days: 3 }),
       adminEnv({
         actorRole: "ADMIN",
         targetRole: "ADMIN",
@@ -199,7 +200,7 @@ test("admin mutations record an optional human-readable reason", async () => {
 
   const banEnv = adminEnv({ stepUp: { verifiedAt: new Date().toISOString() } });
   await updateUserBan(
-    request("/api/admin/users/target-1/ban", "PATCH", { banned: true, reason }),
+    request("/api/admin/users/target-1/ban", "PATCH", { banned: true, days: 3, reason }),
     banEnv,
     "target-1",
   );

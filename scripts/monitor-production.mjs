@@ -68,15 +68,17 @@ export const CONTENT_PUBLICATION_CONTRACT = Object.freeze({
 export const API_RELEASE_CONTRACT = Object.freeze({
   service: "jakh-api",
   version: "1.5.0",
-  schema: "10",
-  targetSchema: "10",
-  compatibleSchemas: ["8", "9", "10"],
+  schema: "11",
+  targetSchema: "11",
+  compatibleSchemas: ["8", "9", "10", "11"],
   features: {
     registration: true,
     accountRecovery: true,
     accountDeletion: true,
     contentStudio: true,
     adminMfa: true,
+    agentKeys: true,
+    timedSuspensions: true,
   },
   contentPublication: CONTENT_PUBLICATION_CONTRACT,
 });
@@ -1333,6 +1335,8 @@ export async function runProductionMonitor(options = {}) {
           accountDeletion: schemaNumber >= 8,
           contentStudio: schemaNumber >= 9,
           adminMfa: schemaNumber >= 10,
+          agentKeys: schemaNumber >= 11,
+          timedSuspensions: schemaNumber >= 11,
         }
       : API_RELEASE_CONTRACT.features;
     expect(

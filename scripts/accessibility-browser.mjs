@@ -259,9 +259,9 @@ async function configureContext(context, { shuffleState = "", ownerAdmin = false
     if (path === "/api/health") {
       await fulfillJson({
         ok: true,
-        schema: "10",
-        targetSchema: "10",
-        features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true },
+        schema: "11",
+        targetSchema: "11",
+        features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true },
       });
       return;
     }

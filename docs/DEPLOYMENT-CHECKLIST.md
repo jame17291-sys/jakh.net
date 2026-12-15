@@ -339,8 +339,8 @@ The compatibility phase is then the final code-only API release.
 If there is a reviewed target schema change, require
 `compatibility-worker-verified` and its successful runtime proof.
 Continue to Phase 3 only under approval for that actual migration.
-Do not invent schema 11, add a migration, or run `migrate-final` for a
-schema-10 code-only change; the workflow deliberately refuses that case.
+Do not invent schema 12, add a migration, or run `migrate-final` for a
+schema-11 code-only change; the workflow deliberately refuses that case.
 
 ### Phase 2 exit criteria
 
@@ -447,13 +447,13 @@ If `main` advances, repeat the API release for that source before deploying it.
 
 ### 4.1 Confirm the final API gate and artifact
 
-The current gate requires schema **10**, all final features including
-`adminMfa=true`, matching publication state and quarantine digest, and exactly
+The current gate requires schema **11**, all final features including
+`adminMfa=true`, `agentKeys=true` and `timedSuspensions=true`, matching publication state and quarantine digest, and exactly
 one active API Worker serving 100% of traffic.
 The deployment message must match:
 
 ```text
-JAKH final <full-source-sha> schema 10 run <api-run-id>
+JAKH final <full-source-sha> schema 11 run <api-run-id>
 ```
 
 A static workflow's API dry-run inventory proves a build artifact only.

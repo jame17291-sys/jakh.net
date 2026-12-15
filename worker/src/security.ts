@@ -66,7 +66,7 @@ export async function hashPassword(
   }
 }
 
-function constantTimeEqual(left: string, right: string): boolean {
+export function constantTimeEqual(left: string, right: string): boolean {
   const a = encoder.encode(left);
   const b = encoder.encode(right);
   const length = Math.max(a.length, b.length);

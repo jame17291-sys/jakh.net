@@ -288,6 +288,18 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
 .audit-item time { color: var(--subtle); font-size: 0.74rem; }
 
 .security-grid .panel { min-height: 205px; }
+.agent-keys-panel { grid-column: 1 / -1; }
+.agent-key-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; align-items: end; margin: 1rem 0; }
+.agent-key-scopes { grid-column: 1 / -1; display: block; margin: 0; padding: 0.75rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.agent-key-scopes > div { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; }
+.agent-key-scopes label { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; }
+.agent-key-form .form-error, .agent-key-form .primary-button { grid-column: 1 / -1; justify-self: start; }
+.agent-key-reveal { margin: 0 0 1rem; padding: 0.75rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-sm); }
+.agent-key-reveal input { font-family: ui-monospace, monospace; }
+.agent-key-list { display: grid; gap: 0.6rem; }
+.agent-key-item { display: flex; justify-content: space-between; gap: 0.75rem; align-items: center; padding: 0.7rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); }
+.agent-key-item.is-inactive { opacity: 0.62; }
+.ban-length { min-height: 2.3rem; font-size: 0.82rem; }
 .danger-panel { border-color: rgba(255, 155, 173, 0.34); background: linear-gradient(145deg, var(--danger-surface), rgba(40, 17, 26, 0.76)); }
 .safeguard-list { display: grid; gap: 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.88rem; }
 .safeguard-list li { position: relative; padding-inline-start: 1.18rem; }
@@ -337,6 +349,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
   .admin-tab { width: 100%; min-width: 0; white-space: normal; }
   .sidebar-footer { display: none; }
   .dashboard-grid, .security-grid { grid-template-columns: 1fr; }
+  .agent-key-form { grid-template-columns: 1fr; }
   .content-language-grid { grid-template-columns: 1fr; }
   .person-card { grid-template-columns: minmax(0, 1fr) minmax(120px, 0.52fr) minmax(110px, 0.48fr); }
   .person-actions { grid-column: 1 / -1; justify-content: flex-start; }

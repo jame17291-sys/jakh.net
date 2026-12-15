@@ -38,6 +38,7 @@ import {
 } from "./security.js";
 import { PRIVACY_NOTICE_VERSION } from "./privacy.js";
 import { requireEnrolledAdminMfa } from "./admin-mfa.js";
+import { liftExpiredBanFor } from "./agent-keys.js";
 import type { Env } from "./types.js";
 
 const AVATARS = new Set(["👤", "🦊", "🦉", "🐉", "⚡️", "🔥", "👻", "👽", "🦄", "🦁", "🐼", "👑", "🚀", "🧠", "🧙‍♂️", "👾"]);
@@ -66,8 +67,8 @@ const LOGIN_DEVICE_FAILURE_LIMIT = 10;
 const RECOVERY_NETWORK_LIMIT = 8;
 const RECOVERY_ACCOUNT_NETWORK_FAILURE_LIMIT = 5;
 export const API_VERSION = "1.5.0";
-const SCHEMA_VERSION = "10";
-export const COMPATIBLE_SCHEMAS = Object.freeze(["8", "9", "10"] as const);
+const SCHEMA_VERSION = "11";
+export const COMPATIBLE_SCHEMAS = Object.freeze(["8", "9", "10", "11"] as const);
 
 export interface FeatureReadiness {
   registration: boolean;
@@ -75,6 +76,8 @@ export interface FeatureReadiness {
   accountDeletion: boolean;
   contentStudio: boolean;
   adminMfa: boolean;
+  agentKeys: boolean;
+  timedSuspensions: boolean;
 }
 
 type SchemaGatedFeature = keyof FeatureReadiness;
@@ -170,6 +173,8 @@ function readinessForSchema(schema: string): FeatureReadiness {
     accountDeletion: supported && schemaNumber >= 8,
     contentStudio: supported && schemaNumber >= 9,
     adminMfa: supported && schemaNumber >= 10,
+    agentKeys: supported && schemaNumber >= 11,
+    timedSuspensions: supported && schemaNumber >= 11,
   };
 }
 
@@ -427,7 +432,11 @@ export async function login(request: Request, env: Env): Promise<Response> {
     throw new ApiError(401, "Invalid credentials");
   }
   await releaseFailureSlot();
-  if (user.is_banned) throw new ApiError(403, "This account has been suspended");
+  // A suspension with an end date that has passed is lifted at sign-in rather
+  // than waiting for the hourly clean-up.
+  if (user.is_banned && !(await liftExpiredBanFor(env, user.id))) {
+    throw new ApiError(403, "This account has been suspended");
+  }
   if (user.password_iterations < PASSWORD_ITERATIONS) await upgradePasswordHash(env, user, password);
 
   const timestamp = now();

@@ -174,7 +174,7 @@ function staticBody(pathname, { siteOrigin, apiOrigin, legacySite = false, preNa
   return null;
 }
 
-async function startFixture({ brokenCors = false, homeDelayMs = 0, apiSchema = "10", pagesMode = false, legacySite = false, preNavigation = false, productionSite = false, builtHtml = false, publicQuestions = CURRENT_PUBLIC_QUESTIONS, publicCategories = fixtureCategories(publicQuestions) } = {}) {
+async function startFixture({ brokenCors = false, homeDelayMs = 0, apiSchema = "11", pagesMode = false, legacySite = false, preNavigation = false, productionSite = false, builtHtml = false, publicQuestions = CURRENT_PUBLIC_QUESTIONS, publicCategories = fixtureCategories(publicQuestions) } = {}) {
   const server = http.createServer(async (request, response) => {
     const url = new URL(request.url, "http://fixture.test");
     const requestOrigin = request.headers.origin;
@@ -214,6 +214,8 @@ async function startFixture({ brokenCors = false, homeDelayMs = 0, apiSchema = "
           accountDeletion: Number(apiSchema) >= 8,
           contentStudio: Number(apiSchema) >= 9,
           adminMfa: Number(apiSchema) >= 10,
+          agentKeys: Number(apiSchema) >= 11,
+          timedSuspensions: Number(apiSchema) >= 11,
         },
       }));
       return;

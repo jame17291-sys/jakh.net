@@ -48,10 +48,10 @@ test("restore attestation requires one supported schema with a real table invent
   assert.equal(attested.restoreProof.destructiveProductionOperation, false);
   assert.throws(() => attestRestore(receipt, [{ success: true, results: [{ schema_version: "8", table_count: 2 }] }]), /too few tables/u);
   assert.throws(() => attestRestore(receipt, [{ success: true, results: [{ schema_version: "5", table_count: 17 }] }]), /unsupported/u);
-  assert.throws(() => attestRestore(receipt, [{ success: true, results: [{ schema_version: "11", table_count: 20 }] }]), /unsupported/u);
+  assert.throws(() => attestRestore(receipt, [{ success: true, results: [{ schema_version: "12", table_count: 20 }] }]), /unsupported/u);
 });
 
-test("encrypted schema-10 backup restores the actual migrations and privileged authentication records", (t) => {
+test("encrypted schema-11 backup restores the actual migrations and privileged authentication records", (t) => {
   const migrations = new URL("../worker/migrations/", import.meta.url);
   const source = readdirSync(migrations).filter(name => /^\d{4}_.+\.sql$/u.test(name)).sort()
     .map(name => readFileSync(new URL(name, migrations), "utf8")).join("\n");
@@ -64,6 +64,10 @@ test("encrypted schema-10 backup restores the actual migrations and privileged a
       VALUES ('fixture-owner','fixture-credential','fixture-encrypted-secret','2026-09-30T00:00:00Z');
     INSERT INTO admin_mfa_sessions (token_hash,user_id,credential_id,verified_at)
       VALUES ('fixture-session','fixture-owner','fixture-credential','2026-09-30T00:00:00Z');
+    INSERT INTO users (id,username,username_key,password_hash,password_salt,password_iterations,role,created_at,updated_at)
+      VALUES ('fixture-agent','agent','agent','fixture-hash','fixture-salt',100000,'ADMIN','2026-09-30T00:00:00Z','2026-09-30T00:00:00Z');
+    INSERT INTO admin_agent_keys (id,user_id,label,secret_hash,scopes,created_by,created_at,expires_at)
+      VALUES ('0123456789abcdef','fixture-agent','Support agent','fixture-agent-key-hash','["users:read"]','fixture-owner','2026-09-30T00:00:00Z','2026-10-30T00:00:00Z');
     INSERT INTO admin_mfa_recovery_codes (code_hash,user_id,credential_id,created_at)
       VALUES ('fixture-recovery-hash','fixture-owner','fixture-credential','2026-09-30T00:00:00Z');
   `;
@@ -73,14 +77,15 @@ test("encrypted schema-10 backup restores the actual migrations and privileged a
   restored.exec(decryptBackup({ encrypted, key, receipt }).toString('utf8'));
   const inventory = restored.prepare("SELECT value AS schema_version, (SELECT COUNT(*) FROM sqlite_master WHERE type='table') AS table_count FROM schema_meta WHERE key='schema_version'").all();
   const attested = attestRestore(receipt, [{ success: true, results: inventory }]);
-  assert.equal(attested.restoreProof.schemaVersion, '10');
-  for (const table of ['admin_totp','admin_totp_pending','admin_mfa_sessions','admin_mfa_recovery_codes']) {
+  assert.equal(attested.restoreProof.schemaVersion, '11');
+  for (const table of ['admin_totp','admin_totp_pending','admin_mfa_sessions','admin_mfa_recovery_codes','admin_agent_keys']) {
     assert.equal(restored.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type='table' AND name=?").get(table).count, 1);
   }
   assert.equal(restored.prepare("SELECT secret_ciphertext FROM admin_totp WHERE user_id='fixture-owner'").get().secret_ciphertext, 'fixture-encrypted-secret');
   assert.equal(restored.prepare('SELECT COUNT(*) AS count FROM admin_mfa_sessions').get().count, 1);
   assert.equal(restored.prepare('SELECT COUNT(*) AS count FROM admin_mfa_recovery_codes').get().count, 1);
-  assert.doesNotMatch(JSON.stringify(attested), /fixture-encrypted-secret|fixture-session|fixture-recovery-hash/u);
+  assert.equal(restored.prepare('SELECT COUNT(*) AS count FROM admin_agent_keys').get().count, 1);
+  assert.doesNotMatch(JSON.stringify(attested), /fixture-encrypted-secret|fixture-session|fixture-recovery-hash|fixture-agent-key-hash/u);
 });
 
 test("restore attestation supports the latest checked-in D1 migration", () => {

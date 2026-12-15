@@ -320,8 +320,10 @@ async function run() {
       accountDeletion: true,
       contentStudio: true,
       adminMfa: true,
+      agentKeys: true,
+      timedSuspensions: true,
     });
-    assert.equal(health.schema, "10");
+    assert.equal(health.schema, "11");
     assert.equal(health.features.adminMfa, true);
 
     const saturatedScheduled = await fetch(`${baseUrl}/cdn-cgi/handler/scheduled`);

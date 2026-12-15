@@ -160,7 +160,7 @@ test("the hand-off accepts only the byte-identical validated candidate", { skip:
   const { root, build, runner } = await handoffFixture();
   try {
     const sha = execFileSync("git", ["rev-parse", "HEAD"], { cwd: repositoryRoot, encoding: "utf8" }).trim();
-    execFileSync(process.execPath, [resolve(repositoryRoot, "scripts/release-manifest.mjs"), "create", "--source-commit", sha, "--expected-schema", "10",
+    execFileSync(process.execPath, [resolve(repositoryRoot, "scripts/release-manifest.mjs"), "create", "--source-commit", sha, "--expected-schema", "11",
       "--pages-name", "jakh-static-55-1", "--pages-dir", join(build, "site-worker/dist"), "--worker-name", "jakh-api-55-1",
       "--worker-dir", join(runner, "jakh-api-artifact"), "--migrations-dir", join(build, "worker/migrations"),
       "--output", join(runner, "jakh-site-release/candidate-artifact-inventory.json")], { stdio: "pipe" });

@@ -9,6 +9,7 @@ import { siteHeader, navigationScript } from "./site-navigation-markup.mjs";
 import { kidsRoutePairs } from "./generate-kids-pages.mjs";
 import { illustrationMarkup, SECTION_ILLUSTRATIONS, COLLECTION_ILLUSTRATIONS, TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import { AR_COUNT, arabicCount } from "../arabic-count.js";
+import { applyShareImage } from "./share-images.mjs";
 
 import {
   PRIMARY_SITE_ORIGIN,
@@ -65,7 +66,7 @@ function cleanText(value) {
 
 function emit(relativePath, content) {
   const normalized = rewritePublicSiteIdentity(content.endsWith("\n") ? content : `${content}\n`);
-  outputs.set(relativePath, normalized);
+  outputs.set(relativePath, relativePath.endsWith(".html") ? applyShareImage(normalized) : normalized);
 }
 
 function jsonLd(value) {

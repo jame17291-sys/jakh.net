@@ -8,6 +8,7 @@
 
 import fs from "node:fs";
 import { isGoogleVerificationAsset } from "./public-seo-release-contract.mjs";
+import { DEFAULT_SHARE_IMAGE, pageIdentity, shareImageFor } from "./share-images.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -159,8 +160,25 @@ function hasType(node, expected) {
   return types.some((type) => String(type).toLowerCase() === expected.toLowerCase());
 }
 
+function jpegInfo(bytes) {
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return null;
+  let offset = 2;
+  while (offset + 9 < bytes.length) {
+    if (bytes[offset] !== 0xff) return null;
+    const marker = bytes[offset + 1];
+    const length = bytes.readUInt16BE(offset + 2);
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return { mime: "image/jpeg", width: bytes.readUInt16BE(offset + 7), height: bytes.readUInt16BE(offset + 5) };
+    }
+    offset += 2 + length;
+  }
+  return null;
+}
+
 function rasterInfo(file) {
   const bytes = fs.readFileSync(file);
+  const jpeg = jpegInfo(bytes);
+  if (jpeg) return jpeg;
   if (bytes.length >= 24 && bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) {
     return { mime: "image/png", width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
   }
@@ -176,9 +194,17 @@ function rasterInfo(file) {
   return null;
 }
 
-const socialImagePath = path.join(root, "assets/riddlearabia-og-image.png");
+const socialImagePath = path.join(root, DEFAULT_SHARE_IMAGE.image);
 const socialImage = fs.existsSync(socialImagePath) ? rasterInfo(socialImagePath) : null;
-if (!socialImage) fail("assets/riddlearabia-og-image.png", "missing or unsupported social image");
+if (!socialImage) fail(DEFAULT_SHARE_IMAGE.image, "missing or unsupported social image");
+const shareRasters = new Map();
+function shareRaster(relativeImage) {
+  if (!shareRasters.has(relativeImage)) {
+    const file = path.join(root, relativeImage);
+    shareRasters.set(relativeImage, fs.existsSync(file) ? rasterInfo(file) : null);
+  }
+  return shareRasters.get(relativeImage);
+}
 
 const pages = listHtmlFiles().filter((file) => !isGoogleVerificationAsset(path.relative(root, file).split(path.sep).join("/"), fs.readFileSync(file))).map((file) => {
   const relative = path.relative(root, file).split(path.sep).join("/");
@@ -228,12 +254,18 @@ for (const page of pages) {
       if (values(attribute, name).length !== 1) fail(page.relative, `expected exactly one ${name}`);
     }
     if (values("property", "og:url")[0] !== page.canonical) fail(page.relative, "og:url must equal canonical");
-    const expectedImage = `${siteOrigin}/assets/riddlearabia-og-image.png`;
-    if (values("property", "og:image")[0] !== expectedImage) fail(page.relative, "og:image must use the Riddle Arabia social image");
-    if (socialImage) {
-      if (values("property", "og:image:type")[0] !== socialImage.mime) fail(page.relative, "og:image:type does not match the raster");
-      if (values("property", "og:image:width")[0] !== String(socialImage.width)) fail(page.relative, "og:image:width does not match the raster");
-      if (values("property", "og:image:height")[0] !== String(socialImage.height)) fail(page.relative, "og:image:height does not match the raster");
+    // Each page uses its own preview image while that image still matches the
+    // page title (scripts/share-images.mjs), and the shared one otherwise.
+    const share = shareImageFor(pageIdentity(page.source) || {});
+    const expectedImage = `${siteOrigin}/${share.image}`;
+    if (values("property", "og:image")[0] !== expectedImage) fail(page.relative, `og:image must be ${expectedImage}`);
+    const raster = shareRaster(share.image);
+    if (!raster) fail(page.relative, `social image ${share.image} is missing or unsupported`);
+    else {
+      if (raster.width !== 1200 || raster.height !== 630) fail(page.relative, `social image ${share.image} must be 1200x630`);
+      if (values("property", "og:image:type")[0] !== raster.mime) fail(page.relative, "og:image:type does not match the raster");
+      if (values("property", "og:image:width")[0] !== String(raster.width)) fail(page.relative, "og:image:width does not match the raster");
+      if (values("property", "og:image:height")[0] !== String(raster.height)) fail(page.relative, "og:image:height does not match the raster");
     }
     if (values("name", "twitter:card")[0] !== "summary_large_image") fail(page.relative, "twitter:card must be summary_large_image");
     if (values("name", "twitter:image")[0] !== expectedImage) fail(page.relative, "twitter:image must equal og:image");

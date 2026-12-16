@@ -1,3 +1,4 @@
+import { applyShareImage } from './share-images.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,8 +58,8 @@ ${siteHeader({ lang, alternate, active: 'games' })}
     const relative = ar ? `ar/games/${slug}/index.html` : `${slug}.html`;
     const target = path.join(root, relative);
     if (check) {
-      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== html) throw Error(`Party game page is stale: ${relative}`);
-    } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, html); }
+      if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== applyShareImage(html)) throw Error(`Party game page is stale: ${relative}`);
+    } else { fs.mkdirSync(path.dirname(target), { recursive: true }); fs.writeFileSync(target, applyShareImage(html)); }
   }
 }
 generatePartyGames({ check: process.argv.includes('--check') });

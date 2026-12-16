@@ -1,3 +1,4 @@
+import { applyShareImage } from "./share-images.mjs";
 import { puzzleMarkup } from './puzzle-markup.mjs';
 import { partyDirectory } from '../party-games-markup.js';
 import fs from "node:fs";
@@ -554,7 +555,7 @@ function renderRoute(route) {
     html = html.replace(/<!-- puzzle-room:start -->[\s\S]*?<!-- puzzle-room:end -->/u, puzzleMarkup("ar"));
     html = html.replace(/<!-- party-directory:start -->[\s\S]*?<!-- party-directory:end -->/u, `<!-- party-directory:start -->\n${partyDirectory("ar")}\n<!-- party-directory:end -->`);
   }
-  return rewritePublicSiteIdentity(html.endsWith("\n") ? html : `${html}\n`);
+  return applyShareImage(rewritePublicSiteIdentity(html.endsWith("\n") ? html : `${html}\n`));
 }
 
 const stale = [];

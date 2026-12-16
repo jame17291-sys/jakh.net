@@ -1,0 +1,1353 @@
+{
+  "generatedBy": "scripts/generate-share-images.mjs",
+  "format": 1,
+  "type": "image/jpeg",
+  "width": 1200,
+  "height": 630,
+  "pages": {
+    "/": {
+      "image": "assets/share/home.5dc8d1893ec48a55.jpg",
+      "title": "Arabic Riddles With Answers, Trivia & Free Games | Riddle Arabia"
+    },
+    "/about": {
+      "image": "assets/share/about.15d486838935f77f.jpg",
+      "title": "About Riddle Arabia"
+    },
+    "/akshifha": {
+      "image": "assets/share/akshifha.a7d1dd66cc2ee480.jpg",
+      "title": "Akshifha: Connect the Clues | Riddle Arabia"
+    },
+    "/alliances": {
+      "image": "assets/share/alliances.476e35a8b063ad28.jpg",
+      "title": "Alliances Online — Free Browser Game | Riddle Arabia"
+    },
+    "/ancient-civilizations": {
+      "image": "assets/share/ancient-civilizations.f9656cb010afe047.jpg",
+      "title": "Ancient Civilizations | Riddle Arabia"
+    },
+    "/animal-kingdom": {
+      "image": "assets/share/animal-kingdom.752b072b6f28d316.jpg",
+      "title": "Animal Kingdom | Riddle Arabia"
+    },
+    "/animal-quiz": {
+      "image": "assets/share/animal-quiz.04ebe878f0a31d2e.jpg",
+      "title": "30 Animal Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/anime": {
+      "image": "assets/share/anime.ffef29e7ea7ad8a4.jpg",
+      "title": "Anime | Riddle Arabia"
+    },
+    "/anime-quiz": {
+      "image": "assets/share/anime-quiz.4a3dec8521984975.jpg",
+      "title": "30 Anime Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/ar/": {
+      "image": "assets/share/ar-home.c51b3a688664a3fa.jpg",
+      "title": "ألغاز عربية مع الحل وأسئلة ثقافية وألعاب مجانية | ريدل أرابيا"
+    },
+    "/ar/about/": {
+      "image": "assets/share/ar-about.f138f3dc1b37dad5.jpg",
+      "title": "عن ريدل أرابيا"
+    },
+    "/ar/alab-al-dimagh/": {
+      "image": "assets/share/ar-alab-al-dimagh.f83414cc00d96bd5.jpg",
+      "title": "ألعاب ذكاء مجانية: كلمات متقاطعة وسودوكو والمزيد | ريدل أرابيا"
+    },
+    "/ar/alam-alduwal/": {
+      "image": "assets/share/ar-alam-alduwal.c3a4d9cacda9aa25.jpg",
+      "title": "30 سؤالاً عن أعلام الدول مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/alghaz-arabiya/": {
+      "image": "assets/share/ar-alghaz-arabiya.5e8e732cccfa01d4.jpg",
+      "title": "ألغاز عربية مع الحل: 30 لغزاً للتخمين | ريدل أرابيا"
+    },
+    "/ar/alghaz-atfal/": {
+      "image": "assets/share/ar-alghaz-atfal.b49b228c727db843.jpg",
+      "title": "ألغاز للأطفال مع الحل: 24 لغزاً سهلاً | ريدل أرابيا"
+    },
+    "/ar/alghaz-mantiq/": {
+      "image": "assets/share/ar-alghaz-mantiq.55a21d00fd65acbc.jpg",
+      "title": "30 لغزاً منطقياً ولغز ذكاء مع الحل | ريدل أرابيا"
+    },
+    "/ar/alghaz-riyadiyat/": {
+      "image": "assets/share/ar-alghaz-riyadiyat.b9a2ebaf63f0c68a.jpg",
+      "title": "ألغاز رياضية مع الحل: 60 لغز أرقام وذكاء | ريدل أرابيا"
+    },
+    "/ar/alghaz-saaba/": {
+      "image": "assets/share/ar-alghaz-saaba.28f3b255d525fa92.jpg",
+      "title": "ألغاز صعبة مع الحل: 50 لغز ذكاء للكبار | ريدل أرابيا"
+    },
+    "/ar/alghaz/": {
+      "image": "assets/share/ar-alghaz.91567d8953809586.jpg",
+      "title": "ألغاز مع الحل: 50 لغزاً من السهل إلى الصعب | ريدل أرابيا"
+    },
+    "/ar/asila-an-alfadaa/": {
+      "image": "assets/share/ar-asila-an-alfadaa.f1c8601ddaf53783.jpg",
+      "title": "30 سؤالاً عن الفضاء مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-an-alhayawanat/": {
+      "image": "assets/share/ar-asila-an-alhayawanat.11e88ebbaa71690e.jpg",
+      "title": "30 سؤالاً عن الحيوانات مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-anime/": {
+      "image": "assets/share/ar-asila-anime.b3fc0f07a3ffb968.jpg",
+      "title": "30 سؤالاً عن الأنمي مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-ilm-alnafs/": {
+      "image": "assets/share/ar-asila-ilm-alnafs.fc06ad329803941b.jpg",
+      "title": "30 سؤالاً في علم النفس مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-ilmiya/": {
+      "image": "assets/share/ar-asila-ilmiya.a87e22da170bf871.jpg",
+      "title": "30 سؤالاً علمياً مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-jughrafiya/": {
+      "image": "assets/share/ar-asila-jughrafiya.45a7c07ff7e0a583.jpg",
+      "title": "30 سؤالاً في الجغرافيا مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-kurat-alqadam/": {
+      "image": "assets/share/ar-asila-kurat-alqadam.31dfccd6403cdda2.jpg",
+      "title": "30 سؤالاً في كرة القدم مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-musalsalat/": {
+      "image": "assets/share/ar-asila-musalsalat.d98f16c5c5373ba4.jpg",
+      "title": "30 سؤالاً عن المسلسلات مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/asila-tarikhiya/": {
+      "image": "assets/share/ar-asila-tarikhiya.f6964e45d2d831ca.jpg",
+      "title": "30 سؤالاً في التاريخ مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/collections/": {
+      "image": "assets/share/ar-collections.ba3de7ebc6e42f1e.jpg",
+      "title": "مجموعات ألغاز واختبارات قصيرة | ريدل أرابيا"
+    },
+    "/ar/daily/": {
+      "image": "assets/share/ar-daily.4d45a0994905139e.jpg",
+      "title": "تحدي الخلطة | ريدل أرابيا"
+    },
+    "/ar/games/akshifha/": {
+      "image": "assets/share/ar-games-akshifha.c70dd3412823ef68.jpg",
+      "title": "اكشفها: اربط الأدلة واكتشف الحل | ريدل أرابيا"
+    },
+    "/ar/games/alliances/": {
+      "image": "assets/share/ar-games-alliances.05696160defd480a.jpg",
+      "title": "تحالفات أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/backgammon/": {
+      "image": "assets/share/ar-games-backgammon.7a97203c63200dff.jpg",
+      "title": "طاولة الزهر — لعبة متصفح مجانية | Riddle Arabia"
+    },
+    "/ar/games/bonus-puzzles/": {
+      "image": "assets/share/ar-games-bonus-puzzles.6ebefc482c62f667.jpg",
+      "title": "تحديات إضافية: ثلاث تنويعات للألغاز | ريدل أرابيا"
+    },
+    "/ar/games/chess/": {
+      "image": "assets/share/ar-games-chess.1c56d3fc4cb33ba1.jpg",
+      "title": "الشطرنج — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/code-breaker/": {
+      "image": "assets/share/ar-games-code-breaker.e4dae12d59ba2f16.jpg",
+      "title": "كاسر الشيفرة أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/crossword/": {
+      "image": "assets/share/ar-games-crossword.0c85db8141675592.jpg",
+      "title": "الكلمات المتقاطعة الكبيرة: لغز بحجم ١٣ × ١٣ | ريدل أرابيا"
+    },
+    "/ar/games/fireworks/": {
+      "image": "assets/share/ar-games-fireworks.de98378bca0e02db.jpg",
+      "title": "ألعاب نارية أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/five-letters/": {
+      "image": "assets/share/ar-games-five-letters.9c62eb740d550b63.jpg",
+      "title": "خمسة حروف: اكتشف الكلمة المخفية | ريدل أرابيا"
+    },
+    "/ar/games/four-groups/": {
+      "image": "assets/share/ar-games-four-groups.d9b8f47cfb92083e.jpg",
+      "title": "أربع مجموعات: رتّب ست عشرة كلمة حسب الرابط بينها | ريدل أرابيا"
+    },
+    "/ar/games/friendship-court/": {
+      "image": "assets/share/ar-games-friendship-court.bfe9ea44ab303eb7.jpg",
+      "title": "محكمة الأصدقاء | ريدل أرابيا"
+    },
+    "/ar/games/go/": {
+      "image": "assets/share/ar-games-go.e362a51c41fe40cd.jpg",
+      "title": "غو أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/how-well-do-you-know-me/": {
+      "image": "assets/share/ar-games-how-well-do-you-know-me.623100a7310ff2b4.jpg",
+      "title": "ما مدى معرفتك بي؟ | ريدل أرابيا"
+    },
+    "/ar/games/island-traders/": {
+      "image": "assets/share/ar-games-island-traders.9a010877847bcca2.jpg",
+      "title": "جزيرة التجّار أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/letter-square/": {
+      "image": "assets/share/ar-games-letter-square.9a3af6afc26f1f3f.jpg",
+      "title": "مربّع الحروف: اربط كلمات من اثني عشر حرفاً | ريدل أرابيا"
+    },
+    "/ar/games/logic-dominoes/": {
+      "image": "assets/share/ar-games-logic-dominoes.37fe19efa9b3a329.jpg",
+      "title": "دومينو المنطق: حقّق شرط كل منطقة | ريدل أرابيا"
+    },
+    "/ar/games/midi-crossword/": {
+      "image": "assets/share/ar-games-midi-crossword.b1ed66716240fb54.jpg",
+      "title": "الكلمات المتقاطعة المتوسطة: شبكة ٩ × ٩ | ريدل أرابيا"
+    },
+    "/ar/games/mini-crossword/": {
+      "image": "assets/share/ar-games-mini-crossword.a798b352a9531ecd.jpg",
+      "title": "الكلمات المتقاطعة السريعة: شبكة ٥ × ٥ | ريدل أرابيا"
+    },
+    "/ar/games/mosaic/": {
+      "image": "assets/share/ar-games-mosaic.7c964f3f506687bc.jpg",
+      "title": "زخارف: طابق الطبقات وأفرغ اللوحة | ريدل أرابيا"
+    },
+    "/ar/games/most-likely-to/": {
+      "image": "assets/share/ar-games-most-likely-to.9af9b744128c5de5.jpg",
+      "title": "مَن تتوقّعون؟ تصويت الأصدقاء | ريدل أرابيا"
+    },
+    "/ar/games/panic-mode/": {
+      "image": "assets/share/ar-games-panic-mode.9028b268878812c5.jpg",
+      "title": "تحدّي خمس ثوانٍ | ريدل أرابيا"
+    },
+    "/ar/games/reversi/": {
+      "image": "assets/share/ar-games-reversi.f5008849c1989325.jpg",
+      "title": "ريفيرسي أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/secret-word-impostor/": {
+      "image": "assets/share/ar-games-secret-word-impostor.7e07c4c06664e526.jpg",
+      "title": "المندسّ والكلمة السرية | ريدل أرابيا"
+    },
+    "/ar/games/spy-words/": {
+      "image": "assets/share/ar-games-spy-words.5ec1ce86b610d5d3.jpg",
+      "title": "كلمات السر أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/sudoku/": {
+      "image": "assets/share/ar-games-sudoku.6eb2a2e11c80b109.jpg",
+      "title": "سودوكو: ألغاز مجانية بثلاثة مستويات | ريدل أرابيا"
+    },
+    "/ar/games/triple-match/": {
+      "image": "assets/share/ar-games-triple-match.662775913be6b2e7.jpg",
+      "title": "ثلاثيات أونلاين — لعبة متصفح مجانية | ريدل أرابيا"
+    },
+    "/ar/games/word-duel/": {
+      "image": "assets/share/ar-games-word-duel.2828c5f9c0758672.jpg",
+      "title": "مبارزة الكلمات: العب مع صديق عبر الإنترنت | ريدل أرابيا"
+    },
+    "/ar/games/word-hive/": {
+      "image": "assets/share/ar-games-word-hive.b1f1f06f711a608c.jpg",
+      "title": "خلية الحروف: كوّن كلمات من سبعة حروف | ريدل أرابيا"
+    },
+    "/ar/games/word-trails/": {
+      "image": "assets/share/ar-games-word-trails.1386a9a661c82d92.jpg",
+      "title": "خيوط الكلمات: اتبع الموضوع عبر الحروف | ريدل أرابيا"
+    },
+    "/ar/hanin-spacetoon/": {
+      "image": "assets/share/ar-hanin-spacetoon.db30e46a0dbc34aa.jpg",
+      "title": "اختبار حنين سبيستون: 8 أسئلة | ريدل أرابيا"
+    },
+    "/ar/malumat-amma/": {
+      "image": "assets/share/ar-malumat-amma.d06ba3d88c8b5470.jpg",
+      "title": "30 سؤالاً ثقافياً ومعلومات عامة مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/mind-lab/": {
+      "image": "assets/share/ar-mind-lab.9473a7be1b998ead.jpg",
+      "title": "ألغاز وأسئلة معلومات عامة وثقافية | ريدل أرابيا"
+    },
+    "/ar/play/": {
+      "image": "assets/share/ar-play.2f4e0634c27ebb9f.jpg",
+      "title": "ألعاب كلمات وألغاز بالعربية والإنجليزية | ريدل أرابيا"
+    },
+    "/ar/privacy/": {
+      "image": "assets/share/ar-privacy.7f18089aa654b969.jpg",
+      "title": "مركز الخصوصية | ريدل أرابيا"
+    },
+    "/ar/tarikh-al-arab/": {
+      "image": "assets/share/ar-tarikh-al-arab.6549f4383db5a99c.jpg",
+      "title": "30 سؤالاً عن تاريخ العرب والشرق الأوسط مع الأجوبة | ريدل أرابيا"
+    },
+    "/ar/topics/ancient-civilizations/": {
+      "image": "assets/share/ar-topics-ancient-civilizations.30c67b72f1a997f8.jpg",
+      "title": "الحضارات القديمة | ريدل أرابيا"
+    },
+    "/ar/topics/animal-kingdom/": {
+      "image": "assets/share/ar-topics-animal-kingdom.b55ee5d42e73538f.jpg",
+      "title": "عالم الحيوان | ريدل أرابيا"
+    },
+    "/ar/topics/anime/": {
+      "image": "assets/share/ar-topics-anime.69204987f9a62834.jpg",
+      "title": "الأنمي | ريدل أرابيا"
+    },
+    "/ar/topics/architecture-and-landmarks/": {
+      "image": "assets/share/ar-topics-architecture-and-landmarks.a11ed01a46182e7e.jpg",
+      "title": "العمارة والمعالم | ريدل أرابيا"
+    },
+    "/ar/topics/art-and-painters/": {
+      "image": "assets/share/ar-topics-art-and-painters.d49d98ffcd348744.jpg",
+      "title": "الفن والرسّامون | ريدل أرابيا"
+    },
+    "/ar/topics/automotive/": {
+      "image": "assets/share/ar-topics-automotive.17322c1caae7c72c.jpg",
+      "title": "عالم السيارات | ريدل أرابيا"
+    },
+    "/ar/topics/ayam-tayebeen/": {
+      "image": "assets/share/ar-topics-ayam-tayebeen.29d448340b5e5b3a.jpg",
+      "title": "أيام الطيبين - سبيستون | ريدل أرابيا"
+    },
+    "/ar/topics/biology/": {
+      "image": "assets/share/ar-topics-biology.e2d6d4e5a28b229f.jpg",
+      "title": "علم الأحياء | ريدل أرابيا"
+    },
+    "/ar/topics/books-and-quotes/": {
+      "image": "assets/share/ar-topics-books-and-quotes.1262768c7f4c531c.jpg",
+      "title": "الكتب والاقتباسات | ريدل أرابيا"
+    },
+    "/ar/topics/business-and-management/": {
+      "image": "assets/share/ar-topics-business-and-management.b5e0ba251f9fc347.jpg",
+      "title": "إدارة الأعمال | ريدل أرابيا"
+    },
+    "/ar/topics/chemistry/": {
+      "image": "assets/share/ar-topics-chemistry.c9651007182b1e75.jpg",
+      "title": "الكيمياء | ريدل أرابيا"
+    },
+    "/ar/topics/cinema-and-film-history/": {
+      "image": "assets/share/ar-topics-cinema-and-film-history.a4ade6063c8d1ed4.jpg",
+      "title": "السينما والأفلام | ريدل أرابيا"
+    },
+    "/ar/topics/classic-riddles/": {
+      "image": "assets/share/ar-topics-classic-riddles.859c10ddbfed67f1.jpg",
+      "title": "ألغاز كلاسيكية | ريدل أرابيا"
+    },
+    "/ar/topics/currencies/": {
+      "image": "assets/share/ar-topics-currencies.5b8db60906de3cbc.jpg",
+      "title": "العملات العالمية | ريدل أرابيا"
+    },
+    "/ar/topics/electrical-engineering/": {
+      "image": "assets/share/ar-topics-electrical-engineering.bee10a7bb0636876.jpg",
+      "title": "الهندسة الكهربائية | ريدل أرابيا"
+    },
+    "/ar/topics/environment-and-ecology/": {
+      "image": "assets/share/ar-topics-environment-and-ecology.ff3ba0a41d162268.jpg",
+      "title": "البيئة وعلم البيئة | ريدل أرابيا"
+    },
+    "/ar/topics/fictional-worlds/": {
+      "image": "assets/share/ar-topics-fictional-worlds.9e716b2680d7eb65.jpg",
+      "title": "العوالم الخيالية | ريدل أرابيا"
+    },
+    "/ar/topics/flag-questions/": {
+      "image": "assets/share/ar-topics-flag-questions.3dc80ad34bc13a61.jpg",
+      "title": "أعلام العالم | ريدل أرابيا"
+    },
+    "/ar/topics/food-and-cuisines/": {
+      "image": "assets/share/ar-topics-food-and-cuisines.ebfa5ebfe256ccca.jpg",
+      "title": "الطعام والمأكولات | ريدل أرابيا"
+    },
+    "/ar/topics/football/": {
+      "image": "assets/share/ar-topics-football.a5d70c0f20202bbf.jpg",
+      "title": "كرة القدم | ريدل أرابيا"
+    },
+    "/ar/topics/future-tech-and-energy/": {
+      "image": "assets/share/ar-topics-future-tech-and-energy.3208155eaa4a8efd.jpg",
+      "title": "تقنية المستقبل والطاقة | ريدل أرابيا"
+    },
+    "/ar/topics/geography/": {
+      "image": "assets/share/ar-topics-geography.dc946c02237c8e9b.jpg",
+      "title": "الجغرافيا | ريدل أرابيا"
+    },
+    "/ar/topics/geology/": {
+      "image": "assets/share/ar-topics-geology.b1bd0e5bea25070f.jpg",
+      "title": "الجيولوجيا | ريدل أرابيا"
+    },
+    "/ar/topics/history/": {
+      "image": "assets/share/ar-topics-history.dcea9874bb6d8c53.jpg",
+      "title": "التاريخ | ريدل أرابيا"
+    },
+    "/ar/topics/infrastructure-systems/": {
+      "image": "assets/share/ar-topics-infrastructure-systems.c489e5ae9e7b4e4c.jpg",
+      "title": "الهندسة المدنية والبنية التحتية | ريدل أرابيا"
+    },
+    "/ar/topics/inventions-and-minds/": {
+      "image": "assets/share/ar-topics-inventions-and-minds.d753e69f35a210e3.jpg",
+      "title": "الاختراعات والأفكار | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/": {
+      "image": "assets/share/ar-topics-kids-riddles.008acdc959a5c07d.jpg",
+      "title": "ألغاز وألعاب وأنشطة للأطفال من 3 إلى 12 سنة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/activities/": {
+      "image": "assets/share/ar-topics-kids-riddles-activities.3174b77338c3b366.jpg",
+      "title": "جميع أنشطة الأطفال | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/ages/3-4/": {
+      "image": "assets/share/ar-topics-kids-riddles-ages-3-4.94c253133875a8f4.jpg",
+      "title": "مستكشفون صغار · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/ages/5-6/": {
+      "image": "assets/share/ar-topics-kids-riddles-ages-5-6.f95424fdb5bc1398.jpg",
+      "title": "بدايات فضولية · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/ages/7-8/": {
+      "image": "assets/share/ar-topics-kids-riddles-ages-7-8.ffd5ea351759715a.jpg",
+      "title": "أفكار تنمو · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/ages/9-12/": {
+      "image": "assets/share/ar-topics-kids-riddles-ages-9-12.ce983edbc7f66753.jpg",
+      "title": "مستكشفون مستقلّون · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/creativity/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-creativity.a34755d7f3ea3d81.jpg",
+      "title": "الإبداع والصنع | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/language/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-language.6e49e96d7d96991a.jpg",
+      "title": "اللغة والقصص | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/life/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-life.3158388ed80cb237.jpg",
+      "title": "التعاون ومهارات الحياة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/logic/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-logic.d7169030b1d77d5b.jpg",
+      "title": "المنطق وحلّ المشكلات | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/maths/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-maths.d3fc92ae8daa6838.jpg",
+      "title": "الرياضيات في حياتنا | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/areas/science/": {
+      "image": "assets/share/ar-topics-kids-riddles-areas-science.88cc970c6667c020.jpg",
+      "title": "العلوم والطبيعة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents.89584e87b066db41.jpg",
+      "title": "دعم عملي للأهل | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/adapt-the-activity/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-adapt-the-activity.64458d05ae7a4a4f.jpg",
+      "title": "طريقة لكل طفل للمشاركة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/bilingual-play/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-bilingual-play.089452df20f4b806.jpg",
+      "title": "مساحة للّعب باللغتين | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/choose-a-starting-level/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-choose-a-starting-level.c5356e52088da48f.jpg",
+      "title": "اختيار بداية مناسبة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/help-without-giving-answers/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-help-without-giving-answers.ab981bdbd3d51a69.jpg",
+      "title": "المساعدة دون إعطاء الإجابة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/learning-from-mistakes/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-learning-from-mistakes.e38aacaa671b9c66.jpg",
+      "title": "حوّل الخطأ إلى سؤال | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/mixed-age-siblings/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-mixed-age-siblings.4ad90158c3c0ffaf.jpg",
+      "title": "اللّعب بين أعمار مختلفة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/take-learning-offline/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-take-learning-offline.22d63d5473b8f726.jpg",
+      "title": "انقل الفكرة بعيدًا عن الشاشة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/parents/ten-minute-routine/": {
+      "image": "assets/share/ar-topics-kids-riddles-parents-ten-minute-routine.01132226b641da61.jpg",
+      "title": "روتين لطيف في عشر دقائق | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables.f7023ecab1d26876.jpg",
+      "title": "حزم أنشطة قابلة للطباعة | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-creativity/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-creativity.41106c5e7353d902.jpg",
+      "title": "الإبداع والصنع · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-language/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-language.044e4c3579cfbf61.jpg",
+      "title": "اللغة والقصص · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-life/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-life.76d0bcb58092aead.jpg",
+      "title": "التعاون ومهارات الحياة · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-logic/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-logic.05de0b3668d3790c.jpg",
+      "title": "المنطق وحلّ المشكلات · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-maths/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-maths.9d59d6e956dc4dcd.jpg",
+      "title": "الرياضيات في حياتنا · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-3-4-science/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-3-4-science.c48001253fe7a3c8.jpg",
+      "title": "العلوم والطبيعة · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-creativity/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-creativity.46987f7e2d704ee1.jpg",
+      "title": "الإبداع والصنع · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-language/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-language.657aec5dabb4f597.jpg",
+      "title": "اللغة والقصص · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-life/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-life.317b401a09c995b3.jpg",
+      "title": "التعاون ومهارات الحياة · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-logic/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-logic.76e595398e01fd4a.jpg",
+      "title": "المنطق وحلّ المشكلات · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-maths/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-maths.465402a35d931c40.jpg",
+      "title": "الرياضيات في حياتنا · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-5-6-science/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-5-6-science.8e7bd3c7680d8377.jpg",
+      "title": "العلوم والطبيعة · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-creativity/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-creativity.375cb81dfb352b25.jpg",
+      "title": "الإبداع والصنع · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-language/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-language.f3ae93be06f70caa.jpg",
+      "title": "اللغة والقصص · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-life/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-life.088e2385e4521d8b.jpg",
+      "title": "التعاون ومهارات الحياة · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-logic/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-logic.d117480c1b201a46.jpg",
+      "title": "المنطق وحلّ المشكلات · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-maths/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-maths.e3a99189274a84c0.jpg",
+      "title": "الرياضيات في حياتنا · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-7-8-science/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-7-8-science.cbdf902700417b25.jpg",
+      "title": "العلوم والطبيعة · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-creativity/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-creativity.65b4d55e481be370.jpg",
+      "title": "الإبداع والصنع · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-language/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-language.3d4ea2cb6e3ed224.jpg",
+      "title": "اللغة والقصص · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-life/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-life.0f381b1f9ca423c0.jpg",
+      "title": "التعاون ومهارات الحياة · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-logic/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-logic.edfb6b3fbecea7ad.jpg",
+      "title": "المنطق وحلّ المشكلات · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-maths/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-maths.26fd822b7bb5c954.jpg",
+      "title": "الرياضيات في حياتنا · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/printables/pack-9-12-science/": {
+      "image": "assets/share/ar-topics-kids-riddles-printables-pack-9-12-science.6c549f778a3e7541.jpg",
+      "title": "العلوم والطبيعة · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/riddles/": {
+      "image": "assets/share/ar-topics-kids-riddles-riddles.3e1df2d20dcdb62b.jpg",
+      "title": "ألغاز الأطفال مع الإجابات | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/toolkit/": {
+      "image": "assets/share/ar-topics-kids-riddles-toolkit.956eaac4f71418a2.jpg",
+      "title": "أدوات أسرتنا | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans.d3d37f59944c63fe.jpg",
+      "title": "أسبوع مرح جاهز للاستخدام | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-3-4-1/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-3-4-1.d1ec6f8261dcb0b4.jpg",
+      "title": "نلاحظ ونتساءل · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-3-4-2/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-3-4-2.28b91cdb4e49f2b6.jpg",
+      "title": "أنماط واحتمالات · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-3-4-3/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-3-4-3.fa92997fce0269e3.jpg",
+      "title": "نصنع ونشرح · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-3-4-4/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-3-4-4.6f53829d34831532.jpg",
+      "title": "نجرّب ونشارك ونكتشف · الأعمار 3-4 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-5-6-1/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-5-6-1.327c319494062d20.jpg",
+      "title": "نلاحظ ونتساءل · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-5-6-2/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-5-6-2.3956d6bf040c7fd4.jpg",
+      "title": "أنماط واحتمالات · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-5-6-3/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-5-6-3.b85c1a513d38c352.jpg",
+      "title": "نصنع ونشرح · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-5-6-4/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-5-6-4.f2b17df45747f1a4.jpg",
+      "title": "نجرّب ونشارك ونكتشف · الأعمار 5-6 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-7-8-1/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-7-8-1.d8d1f52e47785605.jpg",
+      "title": "نلاحظ ونتساءل · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-7-8-2/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-7-8-2.d79e2407d21e54dd.jpg",
+      "title": "أنماط واحتمالات · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-7-8-3/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-7-8-3.00bdeecf495fada5.jpg",
+      "title": "نصنع ونشرح · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-7-8-4/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-7-8-4.2a3716c5f4be20db.jpg",
+      "title": "نجرّب ونشارك ونكتشف · الأعمار 7-8 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-9-12-1/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-9-12-1.b286c27f40ffbc66.jpg",
+      "title": "نلاحظ ونتساءل · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-9-12-2/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-9-12-2.aa27e7405d080b6b.jpg",
+      "title": "أنماط واحتمالات · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-9-12-3/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-9-12-3.22e0aa5a3cc27dff.jpg",
+      "title": "نصنع ونشرح · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/kids-riddles/weekly-plans/week-9-12-4/": {
+      "image": "assets/share/ar-topics-kids-riddles-weekly-plans-week-9-12-4.ea0c5d3bc169283c.jpg",
+      "title": "نجرّب ونشارك ونكتشف · الأعمار 9-12 | ريدل أرابيا"
+    },
+    "/ar/topics/linguistics/": {
+      "image": "assets/share/ar-topics-linguistics.5b898480da0c1696.jpg",
+      "title": "علم اللغة | ريدل أرابيا"
+    },
+    "/ar/topics/logic-puzzles/": {
+      "image": "assets/share/ar-topics-logic-puzzles.57eac9c5f84c8aee.jpg",
+      "title": "ألغاز منطقية | ريدل أرابيا"
+    },
+    "/ar/topics/math/": {
+      "image": "assets/share/ar-topics-math.0529c24fbeea94a4.jpg",
+      "title": "الرياضيات | ريدل أرابيا"
+    },
+    "/ar/topics/mechanical-engineering/": {
+      "image": "assets/share/ar-topics-mechanical-engineering.fc35891d505b6eb9.jpg",
+      "title": "الهندسة الميكانيكية | ريدل أرابيا"
+    },
+    "/ar/topics/middle-east-history/": {
+      "image": "assets/share/ar-topics-middle-east-history.9d1c336544cefeee.jpg",
+      "title": "تاريخ الشرق الأوسط | ريدل أرابيا"
+    },
+    "/ar/topics/music-and-performing-arts/": {
+      "image": "assets/share/ar-topics-music-and-performing-arts.452fa29b617e1761.jpg",
+      "title": "الموسيقى والفنون الأدائية | ريدل أرابيا"
+    },
+    "/ar/topics/mythology-legends/": {
+      "image": "assets/share/ar-topics-mythology-legends.11f05ea12e713cb9.jpg",
+      "title": "الأساطير والملاحم | ريدل أرابيا"
+    },
+    "/ar/topics/philosophy/": {
+      "image": "assets/share/ar-topics-philosophy.d13159b0e669401a.jpg",
+      "title": "الفلسفة | ريدل أرابيا"
+    },
+    "/ar/topics/pop-culture/": {
+      "image": "assets/share/ar-topics-pop-culture.601ee825c629e563.jpg",
+      "title": "الثقافة الشعبية | ريدل أرابيا"
+    },
+    "/ar/topics/psychology/": {
+      "image": "assets/share/ar-topics-psychology.f42ba75abd6b5ad6.jpg",
+      "title": "علم النفس | ريدل أرابيا"
+    },
+    "/ar/topics/relationship-questions/": {
+      "image": "assets/share/ar-topics-relationship-questions.6a85146d51288bf9.jpg",
+      "title": "العلاقات | ريدل أرابيا"
+    },
+    "/ar/topics/science/": {
+      "image": "assets/share/ar-topics-science.cbd2508893f54283.jpg",
+      "title": "العلوم | ريدل أرابيا"
+    },
+    "/ar/topics/social-sciences/": {
+      "image": "assets/share/ar-topics-social-sciences.25d9c8d94327e181.jpg",
+      "title": "العلوم الاجتماعية | ريدل أرابيا"
+    },
+    "/ar/topics/software-and-computing/": {
+      "image": "assets/share/ar-topics-software-and-computing.23d9b17716009f4e.jpg",
+      "title": "البرمجيات والحوسبة | ريدل أرابيا"
+    },
+    "/ar/topics/space-and-astrology/": {
+      "image": "assets/share/ar-topics-space-and-astrology.54058df06196b892.jpg",
+      "title": "الفضاء وعلم الفلك | ريدل أرابيا"
+    },
+    "/ar/topics/story-mysteries/": {
+      "image": "assets/share/ar-topics-story-mysteries.6852fb8ea1406e41.jpg",
+      "title": "ألغاز القصص | ريدل أرابيا"
+    },
+    "/ar/topics/superheroes/": {
+      "image": "assets/share/ar-topics-superheroes.40431c7d2b5095e5.jpg",
+      "title": "الأبطال الخارقين | ريدل أرابيا"
+    },
+    "/ar/topics/tech-retro/": {
+      "image": "assets/share/ar-topics-tech-retro.d26b89867e20698f.jpg",
+      "title": "تقنيات الماضي | ريدل أرابيا"
+    },
+    "/ar/topics/true-crime/": {
+      "image": "assets/share/ar-topics-true-crime.7f3c75f1707c0f27.jpg",
+      "title": "الجرائم الحقيقية | ريدل أرابيا"
+    },
+    "/ar/topics/tv-shows-trivia/": {
+      "image": "assets/share/ar-topics-tv-shows-trivia.0478ece9a48f8be5.jpg",
+      "title": "المسلسلات | ريدل أرابيا"
+    },
+    "/ar/topics/world-habits-and-etiquette/": {
+      "image": "assets/share/ar-topics-world-habits-and-etiquette.febe5ec15bbd9fe5.jpg",
+      "title": "عادات البلدان والإتيكيت | ريدل أرابيا"
+    },
+    "/arabia-quiz": {
+      "image": "assets/share/arabia-quiz.83b789ccf71d5b8a.jpg",
+      "title": "30 Arab & Middle East History Quiz Questions | Riddle Arabia"
+    },
+    "/arabic-riddles": {
+      "image": "assets/share/arabic-riddles.c814e1c1a6e96958.jpg",
+      "title": "30 Arabic Riddles With Answers (English Too) | Riddle Arabia"
+    },
+    "/architecture-and-landmarks": {
+      "image": "assets/share/architecture-and-landmarks.6f35bcfbfbaf16dc.jpg",
+      "title": "Architecture & Landmarks | Riddle Arabia"
+    },
+    "/art-and-painters": {
+      "image": "assets/share/art-and-painters.f91343f5fe987bc7.jpg",
+      "title": "Art & Painters | Riddle Arabia"
+    },
+    "/automotive": {
+      "image": "assets/share/automotive.40bb4cd15984eb89.jpg",
+      "title": "Automotive & Racing | Riddle Arabia"
+    },
+    "/ayam-tayebeen": {
+      "image": "assets/share/ayam-tayebeen.ed601de8e0bd9587.jpg",
+      "title": "Spacetoon Classics | Riddle Arabia"
+    },
+    "/backgammon": {
+      "image": "assets/share/backgammon.dd7ae135db5ab392.jpg",
+      "title": "Backgammon — Free Browser Game | Riddle Arabia"
+    },
+    "/biology": {
+      "image": "assets/share/biology.26ace6809ea694d2.jpg",
+      "title": "Biology | Riddle Arabia"
+    },
+    "/bonus-puzzles": {
+      "image": "assets/share/bonus-puzzles.809d1c3b20fe7089.jpg",
+      "title": "Bonus Puzzles: Three Extra Challenges | Riddle Arabia"
+    },
+    "/books-and-quotes": {
+      "image": "assets/share/books-and-quotes.19ad63cd1803e8d8.jpg",
+      "title": "Books & Quotes | Riddle Arabia"
+    },
+    "/brain-games": {
+      "image": "assets/share/brain-games.11c5fdf3cfe9aa28.jpg",
+      "title": "Play Free Brain Games: Crosswords, Sudoku & More | Riddle Arabia"
+    },
+    "/business-and-management": {
+      "image": "assets/share/business-and-management.dfe7aab5e7cb937d.jpg",
+      "title": "Business Management | Riddle Arabia"
+    },
+    "/chemistry": {
+      "image": "assets/share/chemistry.2eb3b40be85a22ab.jpg",
+      "title": "Chemistry | Riddle Arabia"
+    },
+    "/chess": {
+      "image": "assets/share/chess.6097a99a38056519.jpg",
+      "title": "Chess — Free Browser Game | Riddle Arabia"
+    },
+    "/cinema-and-film-history": {
+      "image": "assets/share/cinema-and-film-history.8d1ec9e34dc33948.jpg",
+      "title": "Cinema & Film | Riddle Arabia"
+    },
+    "/classic-riddles": {
+      "image": "assets/share/classic-riddles.da5c8d08867fe851.jpg",
+      "title": "Classic Riddles | Riddle Arabia"
+    },
+    "/code-breaker": {
+      "image": "assets/share/code-breaker.903cd74d880aa013.jpg",
+      "title": "Code Breaker Online — Free Browser Game | Riddle Arabia"
+    },
+    "/collections": {
+      "image": "assets/share/collections.012cb107df0cc55f.jpg",
+      "title": "Short Riddle & Quiz Collections | Riddle Arabia"
+    },
+    "/crossword": {
+      "image": "assets/share/crossword.6e4909ca9d7b48e5.jpg",
+      "title": "Big Crossword: A 13 × 13 Word Puzzle | Riddle Arabia"
+    },
+    "/currencies": {
+      "image": "assets/share/currencies.5bb3a1c343edbe2f.jpg",
+      "title": "World Currencies | Riddle Arabia"
+    },
+    "/daily": {
+      "image": "assets/share/daily.b500666a5a8192cf.jpg",
+      "title": "Shuffle Challenge | Riddle Arabia"
+    },
+    "/electrical-engineering": {
+      "image": "assets/share/electrical-engineering.ffacd4b960225d42.jpg",
+      "title": "Electrical Engineering | Riddle Arabia"
+    },
+    "/environment-and-ecology": {
+      "image": "assets/share/environment-and-ecology.928ba0c85bdc43c7.jpg",
+      "title": "Environment & Ecology | Riddle Arabia"
+    },
+    "/family-riddles": {
+      "image": "assets/share/family-riddles.4b50a25b6679ef5b.jpg",
+      "title": "24 Easy Riddles for Kids With Answers | Riddle Arabia"
+    },
+    "/fictional-worlds": {
+      "image": "assets/share/fictional-worlds.7297343be128544b.jpg",
+      "title": "Fictional Worlds | Riddle Arabia"
+    },
+    "/fireworks": {
+      "image": "assets/share/fireworks.2c32d08879345452.jpg",
+      "title": "Fireworks Online — Free Browser Game | Riddle Arabia"
+    },
+    "/five-letters": {
+      "image": "assets/share/five-letters.70cad1a2834793f5.jpg",
+      "title": "Five Letters: Guess the Hidden Word | Riddle Arabia"
+    },
+    "/flag-questions": {
+      "image": "assets/share/flag-questions.e7ea414d10e1bc57.jpg",
+      "title": "World Flags | Riddle Arabia"
+    },
+    "/flags-quiz": {
+      "image": "assets/share/flags-quiz.efa0916475876b4e.jpg",
+      "title": "30 Flag Quiz Questions & Answers (World Flags) | Riddle Arabia"
+    },
+    "/food-and-cuisines": {
+      "image": "assets/share/food-and-cuisines.466acb36235cd429.jpg",
+      "title": "Food & Cuisines | Riddle Arabia"
+    },
+    "/football": {
+      "image": "assets/share/football.eb1395189763e91a.jpg",
+      "title": "Football | Riddle Arabia"
+    },
+    "/football-quiz": {
+      "image": "assets/share/football-quiz.6f7e61ffbdd6e3f9.jpg",
+      "title": "30 Football Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/four-groups": {
+      "image": "assets/share/four-groups.061676cee884d058.jpg",
+      "title": "Four Groups: Sort Sixteen Words by Theme | Riddle Arabia"
+    },
+    "/friendship-court": {
+      "image": "assets/share/friendship-court.a3154c857e21795e.jpg",
+      "title": "Friendship Court | Riddle Arabia"
+    },
+    "/future-tech-and-energy": {
+      "image": "assets/share/future-tech-and-energy.5dc0664b606b90c7.jpg",
+      "title": "Future Tech & Energy | Riddle Arabia"
+    },
+    "/general-knowledge": {
+      "image": "assets/share/general-knowledge.4dbd93d7399e775c.jpg",
+      "title": "30 Arabic Trivia Questions & Answers | Riddle Arabia"
+    },
+    "/geography": {
+      "image": "assets/share/geography.bff8b8dea7626d37.jpg",
+      "title": "Geography | Riddle Arabia"
+    },
+    "/geography-quiz": {
+      "image": "assets/share/geography-quiz.a0d14a3f3dae0852.jpg",
+      "title": "30 Geography Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/geology": {
+      "image": "assets/share/geology.8d9207f6e9136a8c.jpg",
+      "title": "Geology | Riddle Arabia"
+    },
+    "/go": {
+      "image": "assets/share/go.40994b30e747c1a1.jpg",
+      "title": "Go Online — Free Browser Game | Riddle Arabia"
+    },
+    "/hard-riddles": {
+      "image": "assets/share/hard-riddles.80b3657e10124aa8.jpg",
+      "title": "50 Hard Riddles With Answers (Brain Teasers) | Riddle Arabia"
+    },
+    "/history": {
+      "image": "assets/share/history.e860d815b5c81c76.jpg",
+      "title": "History | Riddle Arabia"
+    },
+    "/history-quiz": {
+      "image": "assets/share/history-quiz.7eb52d025eb93b2c.jpg",
+      "title": "30 History Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/how-well-do-you-know-me": {
+      "image": "assets/share/how-well-do-you-know-me.b10541fc82ade00d.jpg",
+      "title": "How Well Do You Know Me? | Riddle Arabia"
+    },
+    "/infrastructure-systems": {
+      "image": "assets/share/infrastructure-systems.39b2c261f938e1e1.jpg",
+      "title": "Civil Engineering & Infrastructure | Riddle Arabia"
+    },
+    "/inventions-and-minds": {
+      "image": "assets/share/inventions-and-minds.d7c74557c720560b.jpg",
+      "title": "Inventions & Ideas | Riddle Arabia"
+    },
+    "/island-traders": {
+      "image": "assets/share/island-traders.04c39d3411cfbea9.jpg",
+      "title": "Island Traders Online — Free Browser Game | Riddle Arabia"
+    },
+    "/kids-riddles": {
+      "image": "assets/share/kids-riddles.dc2f594806f167c8.jpg",
+      "title": "Kids Riddles, Games & Activities for Ages 3–12 | Riddle Arabia"
+    },
+    "/kids-riddles/activities/": {
+      "image": "assets/share/kids-riddles-activities.7583d6e8f7e9f83a.jpg",
+      "title": "All kids activities | Riddle Arabia"
+    },
+    "/kids-riddles/ages/3-4/": {
+      "image": "assets/share/kids-riddles-ages-3-4.e36797da081d4d1e.jpg",
+      "title": "Little discoverers · Ages 3–4 | Riddle Arabia"
+    },
+    "/kids-riddles/ages/5-6/": {
+      "image": "assets/share/kids-riddles-ages-5-6.edb4100189633635.jpg",
+      "title": "Curious starters · Ages 5–6 | Riddle Arabia"
+    },
+    "/kids-riddles/ages/7-8/": {
+      "image": "assets/share/kids-riddles-ages-7-8.1a4e68294f02e0d0.jpg",
+      "title": "Growing thinkers · Ages 7–8 | Riddle Arabia"
+    },
+    "/kids-riddles/ages/9-12/": {
+      "image": "assets/share/kids-riddles-ages-9-12.a555534b04b1c8d9.jpg",
+      "title": "Independent explorers · Ages 9–12 | Riddle Arabia"
+    },
+    "/kids-riddles/areas/creativity/": {
+      "image": "assets/share/kids-riddles-areas-creativity.8dfc5e26293fa95f.jpg",
+      "title": "Creativity & making | Riddle Arabia"
+    },
+    "/kids-riddles/areas/language/": {
+      "image": "assets/share/kids-riddles-areas-language.41076a3751243211.jpg",
+      "title": "Language & stories | Riddle Arabia"
+    },
+    "/kids-riddles/areas/life/": {
+      "image": "assets/share/kids-riddles-areas-life.0945edde84f8165c.jpg",
+      "title": "Together & everyday skills | Riddle Arabia"
+    },
+    "/kids-riddles/areas/logic/": {
+      "image": "assets/share/kids-riddles-areas-logic.e09cd9e5cc7db554.jpg",
+      "title": "Logic & problem-solving | Riddle Arabia"
+    },
+    "/kids-riddles/areas/maths/": {
+      "image": "assets/share/kids-riddles-areas-maths.5f2a2f2eaf8b85f4.jpg",
+      "title": "Maths in everyday life | Riddle Arabia"
+    },
+    "/kids-riddles/areas/science/": {
+      "image": "assets/share/kids-riddles-areas-science.e431604acca1d840.jpg",
+      "title": "Science & nature | Riddle Arabia"
+    },
+    "/kids-riddles/parents/": {
+      "image": "assets/share/kids-riddles-parents.ee79ab8b674f39ee.jpg",
+      "title": "A helping hand for parents | Riddle Arabia"
+    },
+    "/kids-riddles/parents/adapt-the-activity/": {
+      "image": "assets/share/kids-riddles-parents-adapt-the-activity.9b89c0037dd97240.jpg",
+      "title": "Give every child a way to join | Riddle Arabia"
+    },
+    "/kids-riddles/parents/bilingual-play/": {
+      "image": "assets/share/kids-riddles-parents-bilingual-play.8fc2b8344d10c95c.jpg",
+      "title": "Make room for both languages | Riddle Arabia"
+    },
+    "/kids-riddles/parents/choose-a-starting-level/": {
+      "image": "assets/share/kids-riddles-parents-choose-a-starting-level.fb8e851f83415acf.jpg",
+      "title": "Find a comfortable starting point | Riddle Arabia"
+    },
+    "/kids-riddles/parents/help-without-giving-answers/": {
+      "image": "assets/share/kids-riddles-parents-help-without-giving-answers.d02c01ba205aeea7.jpg",
+      "title": "Help without giving the answer | Riddle Arabia"
+    },
+    "/kids-riddles/parents/learning-from-mistakes/": {
+      "image": "assets/share/kids-riddles-parents-learning-from-mistakes.54b0670ad34c0ad9.jpg",
+      "title": "Turn a mistake into a question | Riddle Arabia"
+    },
+    "/kids-riddles/parents/mixed-age-siblings/": {
+      "image": "assets/share/kids-riddles-parents-mixed-age-siblings.198da42df0ab9bc6.jpg",
+      "title": "Play together across ages | Riddle Arabia"
+    },
+    "/kids-riddles/parents/take-learning-offline/": {
+      "image": "assets/share/kids-riddles-parents-take-learning-offline.985e36da13f49838.jpg",
+      "title": "Take the idea away from the screen | Riddle Arabia"
+    },
+    "/kids-riddles/parents/ten-minute-routine/": {
+      "image": "assets/share/kids-riddles-parents-ten-minute-routine.0e8f43a14b084dd0.jpg",
+      "title": "Build a gentle ten-minute routine | Riddle Arabia"
+    },
+    "/kids-riddles/printables/": {
+      "image": "assets/share/kids-riddles-printables.623b88b03a81a455.jpg",
+      "title": "Printable activity packs | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-creativity/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-creativity.7f438f85f8091ea6.jpg",
+      "title": "Creativity & making · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-language/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-language.416a3a2ceb112ad4.jpg",
+      "title": "Language & stories · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-life/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-life.368aafc91d95d9f5.jpg",
+      "title": "Together & everyday skills · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-logic/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-logic.d0078e66e5df1599.jpg",
+      "title": "Logic & problem-solving · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-maths/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-maths.b12f862594ed4243.jpg",
+      "title": "Maths in everyday life · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-3-4-science/": {
+      "image": "assets/share/kids-riddles-printables-pack-3-4-science.deb20e19d50db7da.jpg",
+      "title": "Science & nature · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-creativity/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-creativity.d162feb1dbd1c31a.jpg",
+      "title": "Creativity & making · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-language/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-language.fdfd22ac9b8e031c.jpg",
+      "title": "Language & stories · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-life/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-life.d2ff5d6894516c0e.jpg",
+      "title": "Together & everyday skills · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-logic/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-logic.860f2e8a1aad94d4.jpg",
+      "title": "Logic & problem-solving · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-maths/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-maths.6a3f77a77513cc9d.jpg",
+      "title": "Maths in everyday life · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-5-6-science/": {
+      "image": "assets/share/kids-riddles-printables-pack-5-6-science.e68518ef2f02003b.jpg",
+      "title": "Science & nature · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-creativity/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-creativity.2dc943a68314fcaf.jpg",
+      "title": "Creativity & making · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-language/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-language.3f6bcf0548714bab.jpg",
+      "title": "Language & stories · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-life/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-life.8b7586bd16fa518c.jpg",
+      "title": "Together & everyday skills · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-logic/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-logic.13177a420ed330c3.jpg",
+      "title": "Logic & problem-solving · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-maths/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-maths.f1e7404b8693db53.jpg",
+      "title": "Maths in everyday life · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-7-8-science/": {
+      "image": "assets/share/kids-riddles-printables-pack-7-8-science.4a57f62cd51daa84.jpg",
+      "title": "Science & nature · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-creativity/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-creativity.1abe5002191a13dd.jpg",
+      "title": "Creativity & making · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-language/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-language.c739e8daaee44bc9.jpg",
+      "title": "Language & stories · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-life/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-life.355de5d5615fdef7.jpg",
+      "title": "Together & everyday skills · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-logic/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-logic.8ec8f70f549fa7f3.jpg",
+      "title": "Logic & problem-solving · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-maths/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-maths.c2384405c5341e5f.jpg",
+      "title": "Maths in everyday life · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/printables/pack-9-12-science/": {
+      "image": "assets/share/kids-riddles-printables-pack-9-12-science.dac464f254fbfbc0.jpg",
+      "title": "Science & nature · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/riddles/": {
+      "image": "assets/share/kids-riddles-riddles.5430d4895605b1e7.jpg",
+      "title": "Kids riddles with answers | Riddle Arabia"
+    },
+    "/kids-riddles/toolkit/": {
+      "image": "assets/share/kids-riddles-toolkit.cf9fcf29504c104e.jpg",
+      "title": "Our family toolkit | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/": {
+      "image": "assets/share/kids-riddles-weekly-plans.3b614a8c0e1d5cc8.jpg",
+      "title": "A playful week, ready to use | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-3-4-1/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-3-4-1.15b3e69307697cbf.jpg",
+      "title": "Notice & wonder · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-3-4-2/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-3-4-2.b298f0e0c9f1dd13.jpg",
+      "title": "Patterns & possibilities · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-3-4-3/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-3-4-3.1f501d00adb1e0f6.jpg",
+      "title": "Make & explain · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-3-4-4/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-3-4-4.6ceca133f2839ec0.jpg",
+      "title": "Try, share & discover · ages 3-4 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-5-6-1/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-5-6-1.4b33d74e21155274.jpg",
+      "title": "Notice & wonder · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-5-6-2/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-5-6-2.c73680727e53fd38.jpg",
+      "title": "Patterns & possibilities · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-5-6-3/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-5-6-3.99a440d6db9a8ba2.jpg",
+      "title": "Make & explain · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-5-6-4/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-5-6-4.ded4da03b95980ca.jpg",
+      "title": "Try, share & discover · ages 5-6 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-7-8-1/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-7-8-1.6f91600048dc2011.jpg",
+      "title": "Notice & wonder · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-7-8-2/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-7-8-2.194ad097c9a680c3.jpg",
+      "title": "Patterns & possibilities · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-7-8-3/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-7-8-3.ae24924ed91127b1.jpg",
+      "title": "Make & explain · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-7-8-4/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-7-8-4.1088b5718165b48c.jpg",
+      "title": "Try, share & discover · ages 7-8 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-9-12-1/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-9-12-1.4c05f7a27b076f80.jpg",
+      "title": "Notice & wonder · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-9-12-2/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-9-12-2.17d95b1e217fcc09.jpg",
+      "title": "Patterns & possibilities · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-9-12-3/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-9-12-3.d9c310b97ee3805e.jpg",
+      "title": "Make & explain · ages 9-12 | Riddle Arabia"
+    },
+    "/kids-riddles/weekly-plans/week-9-12-4/": {
+      "image": "assets/share/kids-riddles-weekly-plans-week-9-12-4.8f39f135747e49a3.jpg",
+      "title": "Try, share & discover · ages 9-12 | Riddle Arabia"
+    },
+    "/letter-square": {
+      "image": "assets/share/letter-square.07a07f3bc8d0c2ef.jpg",
+      "title": "Letter Square: Link Words around Twelve Letters | Riddle Arabia"
+    },
+    "/linguistics": {
+      "image": "assets/share/linguistics.023c73cd446abb2b.jpg",
+      "title": "Linguistics | Riddle Arabia"
+    },
+    "/logic-challenges": {
+      "image": "assets/share/logic-challenges.1324d91b3e62f909.jpg",
+      "title": "30 Logic Puzzles & Brain Teasers With Answers | Riddle Arabia"
+    },
+    "/logic-dominoes": {
+      "image": "assets/share/logic-dominoes.ec706c91ae76cd5e.jpg",
+      "title": "Logic Dominoes: Fit Every Region’s Rule | Riddle Arabia"
+    },
+    "/logic-puzzles": {
+      "image": "assets/share/logic-puzzles.b093a4706e621f0b.jpg",
+      "title": "Logic Puzzles | Riddle Arabia"
+    },
+    "/math": {
+      "image": "assets/share/math.24b21b42791915ca.jpg",
+      "title": "Math | Riddle Arabia"
+    },
+    "/math-riddles": {
+      "image": "assets/share/math-riddles.8ea22e6102acd3ae.jpg",
+      "title": "60 Math Riddles With Answers, Easy to Hard | Riddle Arabia"
+    },
+    "/mechanical-engineering": {
+      "image": "assets/share/mechanical-engineering.45c7b39778313291.jpg",
+      "title": "Mechanical Engineering | Riddle Arabia"
+    },
+    "/middle-east-history": {
+      "image": "assets/share/middle-east-history.02d0e0f011cbd647.jpg",
+      "title": "Middle East History | Riddle Arabia"
+    },
+    "/midi-crossword": {
+      "image": "assets/share/midi-crossword.fb0fbb407876c15f.jpg",
+      "title": "Medium Crossword: A 9 × 9 Word Puzzle | Riddle Arabia"
+    },
+    "/mind-lab": {
+      "image": "assets/share/mind-lab.b196ce4b9f3edf82.jpg",
+      "title": "Riddles, Trivia & Quizzes in Arabic & English | Riddle Arabia"
+    },
+    "/mini-crossword": {
+      "image": "assets/share/mini-crossword.36451f3310cd8947.jpg",
+      "title": "Quick Crossword: A 5 × 5 Word Puzzle | Riddle Arabia"
+    },
+    "/mosaic": {
+      "image": "assets/share/mosaic.1e8183f918f1fe09.jpg",
+      "title": "Mosaic: Match Layers and Clear the Board | Riddle Arabia"
+    },
+    "/most-likely-to": {
+      "image": "assets/share/most-likely-to.1314160a492c0a01.jpg",
+      "title": "Most Likely To: Chaos Vote | Riddle Arabia"
+    },
+    "/music-and-performing-arts": {
+      "image": "assets/share/music-and-performing-arts.2deb3c268c02c483.jpg",
+      "title": "Music & Performing Arts | Riddle Arabia"
+    },
+    "/mythology-legends": {
+      "image": "assets/share/mythology-legends.18094db819378fd9.jpg",
+      "title": "Mythology & Legends | Riddle Arabia"
+    },
+    "/panic-mode": {
+      "image": "assets/share/panic-mode.f2c9936761f16f80.jpg",
+      "title": "Panic Mode: 5 Seconds | Riddle Arabia"
+    },
+    "/philosophy": {
+      "image": "assets/share/philosophy.081aa6cf9f9300fa.jpg",
+      "title": "Philosophy | Riddle Arabia"
+    },
+    "/play": {
+      "image": "assets/share/play.b68833a167abf524.jpg",
+      "title": "Free Arabic & English Puzzle Games | Riddle Arabia"
+    },
+    "/pop-culture": {
+      "image": "assets/share/pop-culture.575619cb9636102f.jpg",
+      "title": "Pop Culture & Web | Riddle Arabia"
+    },
+    "/privacy": {
+      "image": "assets/share/privacy.b3c3fa90243b18d8.jpg",
+      "title": "Riddle Arabia Privacy Centre"
+    },
+    "/psychology": {
+      "image": "assets/share/psychology.dbe0394a7062c0ba.jpg",
+      "title": "Psychology | Riddle Arabia"
+    },
+    "/psychology-quiz": {
+      "image": "assets/share/psychology-quiz.b859342a8b3683c1.jpg",
+      "title": "30 Psychology Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/relationship-questions": {
+      "image": "assets/share/relationship-questions.8f027e6912391075.jpg",
+      "title": "Relationships | Riddle Arabia"
+    },
+    "/reversi": {
+      "image": "assets/share/reversi.62857007bf977248.jpg",
+      "title": "Reversi Online — Free Browser Game | Riddle Arabia"
+    },
+    "/riddles": {
+      "image": "assets/share/riddles.7d6177d014c95f90.jpg",
+      "title": "50 Riddles With Answers, Easy to Hard | Riddle Arabia"
+    },
+    "/science": {
+      "image": "assets/share/science.147c545550384041.jpg",
+      "title": "Science | Riddle Arabia"
+    },
+    "/science-trivia": {
+      "image": "assets/share/science-trivia.4ef2aa91fcf8e5ba.jpg",
+      "title": "30 Science Trivia Questions & Answers | Riddle Arabia"
+    },
+    "/secret-word-impostor": {
+      "image": "assets/share/secret-word-impostor.6484e48f98e76bd2.jpg",
+      "title": "Secret Word Impostor | Riddle Arabia"
+    },
+    "/social-sciences": {
+      "image": "assets/share/social-sciences.5178542033947cb8.jpg",
+      "title": "Social Sciences | Riddle Arabia"
+    },
+    "/software-and-computing": {
+      "image": "assets/share/software-and-computing.e5a6830eef7b89fa.jpg",
+      "title": "Software & Computing | Riddle Arabia"
+    },
+    "/space-and-astrology": {
+      "image": "assets/share/space-and-astrology.42380983eba91971.jpg",
+      "title": "Space & Astronomy | Riddle Arabia"
+    },
+    "/space-quiz": {
+      "image": "assets/share/space-quiz.fdbb217a2cfa4751.jpg",
+      "title": "30 Space Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/spacetoon-nostalgia": {
+      "image": "assets/share/spacetoon-nostalgia.c30f47a8c6b0809f.jpg",
+      "title": "Spacetoon Nostalgia Quiz: 8 Questions | Riddle Arabia"
+    },
+    "/spy-words": {
+      "image": "assets/share/spy-words.877a93fbb8fb6b83.jpg",
+      "title": "Spy Words Online — Free Browser Game | Riddle Arabia"
+    },
+    "/story-mysteries": {
+      "image": "assets/share/story-mysteries.6124a8f9d9730b58.jpg",
+      "title": "Story Mysteries | Riddle Arabia"
+    },
+    "/sudoku": {
+      "image": "assets/share/sudoku.d0529a509f32c6e3.jpg",
+      "title": "Sudoku: Free Puzzles in Three Difficulties | Riddle Arabia"
+    },
+    "/superheroes": {
+      "image": "assets/share/superheroes.d508ec83c46a7813.jpg",
+      "title": "Superhero Universe | Riddle Arabia"
+    },
+    "/tech-retro": {
+      "image": "assets/share/tech-retro.61c003781eff7b05.jpg",
+      "title": "Tech & Retro Gaming | Riddle Arabia"
+    },
+    "/triple-match": {
+      "image": "assets/share/triple-match.fbeafab1e6626ac6.jpg",
+      "title": "Triple Match Online — Free Browser Game | Riddle Arabia"
+    },
+    "/true-crime": {
+      "image": "assets/share/true-crime.2a3fc7d4f49c63d4.jpg",
+      "title": "True Crime & Mysteries | Riddle Arabia"
+    },
+    "/tv-quiz": {
+      "image": "assets/share/tv-quiz.650c791fbafd0fde.jpg",
+      "title": "30 TV Show Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/tv-shows-trivia": {
+      "image": "assets/share/tv-shows-trivia.72a0052bb3dc3eb2.jpg",
+      "title": "TV Shows | Riddle Arabia"
+    },
+    "/word-duel": {
+      "image": "assets/share/word-duel.544a99fb86de9cc5.jpg",
+      "title": "Word Duel: Play a Friend Online | Riddle Arabia"
+    },
+    "/word-hive": {
+      "image": "assets/share/word-hive.0b8536d185f0d794.jpg",
+      "title": "Word Hive: Make Words from Seven Letters | Riddle Arabia"
+    },
+    "/word-trails": {
+      "image": "assets/share/word-trails.e5a83c9c670e4bf1.jpg",
+      "title": "Word Trails: Follow the Theme through Letters | Riddle Arabia"
+    },
+    "/world-habits-and-etiquette": {
+      "image": "assets/share/world-habits-and-etiquette.4cf5a8b66a50cd4d.jpg",
+      "title": "World Habits & Etiquette | Riddle Arabia"
+    }
+  }
+}

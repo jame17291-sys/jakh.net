@@ -1,3 +1,4 @@
+import { applyShareImage } from './share-images.mjs';
 import { illustrationMarkup, gameIllustrationId } from '../site-illustrations.js';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -13,6 +14,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 
 export function renderPuzzlePage(id, lang = 'en') {
+  return applyShareImage(renderPuzzlePageBody(id, lang));
+}
+
+function renderPuzzlePageBody(id, lang) {
   const route = PUZZLE_ROUTES.find(item => item.id === id), game = PUZZLES.find(item => item.id === id), copy = PUZZLE_EDITORIAL[id];
   if (!route || !copy || !['en','ar'].includes(lang)) throw new Error('Unknown puzzle page');
   const ar = lang === 'ar', pick = pair => pair[ar ? 1 : 0], t = (en, arabic) => ar ? arabic : en;

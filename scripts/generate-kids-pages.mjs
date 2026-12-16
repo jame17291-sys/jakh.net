@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { applyShareImage } from "./share-images.mjs";
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -214,7 +215,7 @@ function legacyPage(content,lang) {
 }
 export function generateKidsPages({check=false}={}) {
   const content=loadKidsContent(), outputs=new Map(), stale=[];
-  const emit=(route,body)=>outputs.set(route==='/kids-riddles'?'kids-riddles.html':`${route.slice(1)}index.html`,body);
+  const emit=(route,body)=>outputs.set(route==='/kids-riddles'?'kids-riddles.html':`${route.slice(1)}index.html`,applyShareImage(body));
   for (const lang of ['en','ar']) {
     emit(kidsBase(lang),hub(content,lang));
     emit(kidsPath(lang,'activities'),hub(content,lang,{listing:true}));

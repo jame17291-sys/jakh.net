@@ -134,9 +134,36 @@ the saved site language). Crawlers use an English locale and are never
 redirected, so `/` and `/ar/` stay separately indexable with reciprocal
 `hreflang`; `x-default` remains `/`.
 
-The shared link preview is `assets/riddlearabia-og-image.png`, 1200×630.
-`validate-seo` checks every page's `og:image:width/height` against the
-real image.
+### Link preview images
+
+Each page has its own 1200×630 preview image in `assets/share/`, drawn
+from the page's own title, its section (Games, Riddles & Quizzes, Kids)
+and the first illustration on the page. Arabic pages are drawn right to
+left. The file name carries the image's digest, so the build caches it as
+immutable. `scripts/share-images.json` records, for each page path, its
+image and the `og:title` it was drawn for.
+
+Every page generator runs its output through `applyShareImage`
+(`scripts/share-images.mjs`), which writes `og:image`, its type and size,
+and `twitter:image`. A page uses its own image only while its `og:title`
+still matches the one in the manifest; otherwise it falls back to the
+shared `assets/riddlearabia-og-image.png`, so a renamed page never shows
+an out-of-date title. Kids activity pages use their learning area's
+image. Quarantined topics, and titles carrying topic or question totals
+that the build rewrites, keep the shared image.
+
+To draw new or changed pages, run (fonts are not committed; Noto Sans
+Arabic ExtraBold/Bold and Lora Bold/SemiBold from Google Fonts, and
+Python Pillow built with raqm for Arabic shaping):
+
+```
+node scripts/generate-share-images.mjs --fonts /path/to/fonts
+```
+
+`node scripts/generate-share-images.mjs --check` and
+`scripts/share-images.test.mjs` confirm every page points at the right
+image. `validate-seo` checks each page's `og:image` type and size against
+the real file.
 
 ## Functional topic routes
 

@@ -1,3 +1,4 @@
+import { pageIdentity, shareImageFor } from "./share-images.mjs";
 import { kidsRoutePairs } from './generate-kids-pages.mjs';
 import { TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import assert from "node:assert/strict";
@@ -158,7 +159,8 @@ test("the public SEO surface is twenty original bilingual Riddle Arabia experien
       }
       assert.match(source, /<a\b[^>]*data-site-profile[^>]*href="[^"]*\?profile=1"/u, `${relative}: usable Profile fallback`);
       assert.equal(meta(source, "property", "og:url"), canonical, `${relative}: social canonical`);
-      assert.equal(meta(source, "property", "og:image"), `${siteOrigin}/assets/riddlearabia-og-image.png`, `${relative}: social image`);
+      assert.equal(meta(source, "property", "og:image"), `${siteOrigin}/${shareImageFor(pageIdentity(source)).image}`, `${relative}: social image`);
+      assert.match(meta(source, "property", "og:image"), /\/assets\/share\/[a-z0-9-]+\.[a-f0-9]{16}\.jpg$/u, `${relative}: page-specific social image`);
       assert.equal(meta(source, "name", "twitter:card"), "summary_large_image", `${relative}: social card`);
       assert.doesNotMatch(source, /\bJAKH(?:\s+Riddles)?\b|(?:https?:\/\/)?(?:www\.)?jakh\.net/iu, `${relative}: retired public identity`);
       assert.doesNotMatch(source, /\/page\/|[?&]lang=(?:en|ar)(?:[&#"]|$)/iu, `${relative}: no legacy pagination or locale query`);

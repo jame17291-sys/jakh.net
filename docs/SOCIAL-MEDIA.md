@@ -1,8 +1,23 @@
 # Social media operation
 
-Riddle Arabia posts one bilingual question card reel a day, at 17:00 Gulf time, on Facebook and Instagram. The owner
-does not run this by hand: the content comes from the repository, the scheduling goes through
-Metricool, and a weekly task queues the next seven days.
+Riddle Arabia posts a bilingual question card reel at 17:00 Gulf time on Facebook and Instagram,
+on about 10 days a month (see "Posting limit"). The owner does not run this by hand: the content
+comes from the repository, the scheduling goes through Metricool, and a weekly task fills the
+posting days in the next seven days.
+
+## Posting limit (owner decision, 1 Dec 2026)
+
+- Metricool's free plan publishes at most **20 posts per calendar month**, and a post to two
+  networks counts twice. Posts over the limit fail with "You have reached your Metricool account
+  limit". Drafts don't count, and the limit resets on the 1st. Source:
+  [Metricool help](https://help.metricool.com/main-differences-between-free-and-paid-plans-bl0v9).
+- Daily posting on both networks (about 60 a month) hit the limit after 20 Nov 2026: the posts
+  for 25, 29 and 30 Nov failed, and Facebook never got them.
+- The owner chose to stay on the free plan and post on **at most 10 days a month, the same days
+  on Instagram and Facebook, about every 3 days** (20 posts). A paid Metricool plan is an owner
+  decision; don't re-propose it unless the owner raises it.
+- The plans stay one card per day. Only the posting days use their card; the cards on the other
+  days are left unused.
 
 ## Accounts and tools (state on 10 Nov 2026)
 
@@ -47,10 +62,12 @@ Metricool, and a weekly task queues the next seven days.
 
 - Instagram: a Reel from the day's mp4 with the Instagram caption.
 - Facebook: a Reel from the same mp4 with the Facebook caption (the answer is in the video).
-- Posting time: 17:00 Asia/Dubai every day, published automatically (never as a draft).
+- Posting time: 17:00 Asia/Dubai on the posting days (at most 10 a month, at least 2 days apart),
+  published automatically. A post set to draft is how a day is taken out without deleting it.
 - The question/answer images remain available as a fallback if a network rejects a video.
-- A weekly scheduled task queues the next seven days from the current plan and reports what it
-  queued in one line. The plan file is the source of truth; nothing is improvised at post time.
+- A weekly scheduled task fills the missing posting days in the next seven days from the current
+  plan, keeps each network at 10 posts or fewer in a month, skips a question already queued or
+  posted in the last 60 days, and reports what it queued in one line. The plan file is the source of truth; nothing is improvised at post time.
 - A new plan is needed before the last one ends: a PR with the plan, its images and its reels,
   merged like any other change (the release publishes the media). The test pins every plan to
   its generator and checks the plans run back to back with no gap and no repeated card.
@@ -61,9 +78,9 @@ All times Asia/Dubai. Each reports to the owner in one short phone message.
 
 | Task | When | What it does | Changes anything? |
 | --- | --- | --- | --- |
-| Riddle Arabia social week | Sundays 09:37 | Queues the next 7 days of Reels in Metricool from the plan files. | Creates Metricool posts only. |
+| Riddle Arabia social week | Sundays 09:37 | Fills the posting days in the next 7 days with Reels from the plan files, within the 10-days-a-month limit. | Creates Metricool posts only. |
 | Riddle Arabia plan renewal | 1st and 15th, 11:36 | When planned content ends within 28 days, writes the next plan, renders its images and reels, runs the checks and opens a PR. Stops (never relaxes rules) if the question pool runs out. | Opens a PR; the owner merges. |
-| Riddle Arabia social report | 1st, 09:35 | Last month's Metricool numbers, best and worst topics, missed posts, queue health. | Read-only. |
+| Riddle Arabia social report | 1st, 09:35 | Last month's Metricool numbers, best and worst topics, missed or failed posts against the 10-day target, queue health. | Read-only. |
 | Riddle Arabia Google check | 2nd, 14:36 | Checks every collection page loads, is indexable and in the sitemap; in Search Console reads coverage and performance and requests indexing for collection pages not yet on Google. Needs the owner's computer on with Chrome open. | Only "Request indexing". |
 
 Metricool publishes whatever is queued even when Claude is unavailable; the tasks only keep

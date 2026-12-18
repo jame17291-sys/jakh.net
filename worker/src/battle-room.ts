@@ -5,6 +5,7 @@ import { isQuarantinedCategory } from "./content-safety.js";
 import { WordDuelRoom, WORD_DUEL_STORAGE_KEY } from "./word-duel-room.js";
 import { KnowMeRoom } from "./know-me-room.js";
 import { KNOW_ME_STORAGE_KEY } from "./know-me-rules.js";
+import { MemberActivityLedger, MEMBER_ACTIVITY_STORAGE_KEY } from "./member-activity-ledger.js";
 
 const QUESTION_TIME_MS = 15_000;
 const REVEAL_TIME_MS = 4_000;
@@ -88,6 +89,20 @@ export class BattleRoom implements DurableObject {
 
   private async routeFetch(request: Request): Promise<Response> {
     const path = new URL(request.url).pathname;
+    if (path.startsWith("/member-activity/")) {
+      // Only the API Worker's fixed `member-activity:v1` object holds the
+      // sign-up follow-up counts; refuse any object that already holds a game.
+      if (await this.ctx.storage.get("room")) return new Response("Room type mismatch", { status: 409 });
+      const quiz = await this.ctx.storage.get<{ kind?: string }>(KNOW_ME_STORAGE_KEY);
+      if (quiz?.kind === "know-me") return new Response("Room type mismatch", { status: 409 });
+      const duel = await this.ctx.storage.get<{ kind?: string }>(WORD_DUEL_STORAGE_KEY);
+      if (duel?.kind === "word-duel") return new Response("Room type mismatch", { status: 409 });
+      const url = new URL(request.url);
+      url.pathname = path.slice("/member-activity".length);
+      return new MemberActivityLedger(this.ctx.storage).fetch(new Request(url, request));
+    }
+    const ledger = await this.ctx.storage.get<{ kind?: string }>(MEMBER_ACTIVITY_STORAGE_KEY);
+    if (ledger?.kind === "member-activity") return new Response("Room type mismatch", { status: 409 });
     if (path.startsWith("/know-me/")) {
       if (await this.ctx.storage.get("room")) return new Response("Room type mismatch", { status: 409 });
       const duel = await this.ctx.storage.get<{ kind?: string }>(WORD_DUEL_STORAGE_KEY);

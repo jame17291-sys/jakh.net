@@ -89,22 +89,24 @@ test('every public page that has the shared navigation also loads the gate', () 
   assert.ok(gated > 1_000, 'the gate covers kids, game, topic and collection pages');
 });
 
-test('the gate covers every kind of game and stores only a yes/no hint and the free-try page', () => {
+test('the gate covers every kind of game and stores only a yes/no hint, the free-try page and which activity reports went out today', () => {
   for (const selector of ['body[data-page="game"] main', '.mm-wrapper', '#puzzle-stage', '#party-app', '#ak-game', '#shuffleChallenge', '#tvTrivia', '.seo-qa-card.members-only']) {
     assert.ok(gate.includes(selector), `gate covers ${selector}`);
   }
   for (const kind of ['activity', 'pack', 'plan', 'riddles', 'toolkit']) assert.ok(gate.includes(`'${kind}'`), `kids ${kind} pages are gated`);
   const keys = [...gate.matchAll(/(?:local|session)Storage\.(?:get|set)Item\(([A-Z_]+)/gu)].map(match => match[1]);
-  assert.deepEqual([...new Set(keys)].sort(), ['CHECKED_KEY', 'HINT_KEY', 'STREAK_KEY', 'TRIAL_KEY', 'WELCOME_KEY']);
+  assert.deepEqual([...new Set(keys)].sort(), ['ACTIVITY_KEY', 'CHECKED_KEY', 'HINT_KEY', 'STREAK_KEY', 'TRIAL_KEY', 'WELCOME_KEY']);
   assert.doesNotMatch(gate, /username|email|password|recovery/iu, 'the gate never touches account details');
   assert.match(gate, /credentials: 'include'/u);
   assert.doesNotMatch(gate, /jakh\.net/u);
 });
 
-function runGate({ hint = null, kidsPage = false, lang = 'en', path = '/chess', search = '', authForm = false, noHeader = false, trial = null, storageBlocked = false, analytics = null, home = false, alternate = null, session = {}, streak = null } = {}) {
+function runGate({ hint = null, kidsPage = false, lang = 'en', path = '/chess', search = '', authForm = false, noHeader = false, trial = null, storageBlocked = false, analytics = null, home = false, alternate = null, session = {}, streak = null, activity = null, playArea = true } = {}) {
   const store = new Map(hint === null ? [] : [['ra-member', hint]]);
   if (trial !== null) store.set('ra-trial', trial);
   if (streak !== null) store.set('ra-shuffle-streak-v1', JSON.stringify(streak));
+  if (activity !== null) store.set('ra-activity', JSON.stringify(activity));
+  const reports = [];
   const sessionStore = new Map(Object.entries(session));
   const main = [];
   const homeNotes = [];
@@ -134,6 +136,7 @@ function runGate({ hint = null, kidsPage = false, lang = 'en', path = '/chess', 
       if (selector === '.language-route-link') return alternate ? { getAttribute: () => alternate } : null;
       if (selector === 'main') return { prepend: node => main.push(node) };
       if (selector === '.ra-illustrated-intro') return home ? { after: node => homeNotes.push(node) } : null;
+      if (!playArea && selector.includes('#party-app')) return null;
       return target;
     },
     querySelectorAll: selector => (selector === 'a.ra-signup' ? header.splice(0).map(() => ({ remove() {} })) : []),
@@ -147,8 +150,12 @@ function runGate({ hint = null, kidsPage = false, lang = 'en', path = '/chess', 
   }
   vm.runInNewContext(gate, { document, window, location: { pathname: path, search, hash: '', hostname: 'riddlearabia.com', origin: 'https://riddlearabia.com', replace: target => replaced.push(target), reload: () => { reloads += 1; } }, URL, URLSearchParams,
     localStorage: { getItem: key => store.get(key) ?? null, setItem: (key, value) => { if (storageBlocked) throw new Error('blocked'); store.set(key, value); } }, sessionStorage: { getItem: key => sessionStore.get(key) ?? null, setItem: (key, value) => sessionStore.set(key, value), removeItem: key => sessionStore.delete(key) },
-    Event: class {}, Date, Number, Object, String, JSON, Math, encodeURIComponent, fetch: () => { throw new Error('app pages confirm the session themselves'); } });
-  return { classes, inserted, header, replaced, store, sessionStore, main, homeNotes, created, events, listeners, reloads: () => reloads, api: window.raGate };
+    Event: class {}, Date, Number, Object, String, JSON, Math, encodeURIComponent, fetch: (url, init = {}) => {
+      if (!String(url).endsWith('/api/user/activity')) throw new Error('app pages confirm the session themselves');
+      reports.push({ url, init, kind: JSON.parse(init.body).kind });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({ counting: true }) });
+    } });
+  return { classes, inserted, header, replaced, store, sessionStore, main, homeNotes, created, events, listeners, reports, reloads: () => reloads, api: window.raGate };
 }
 
 test('a guest sees a registration panel in place of the game; a member sees the game', () => {
@@ -359,9 +366,34 @@ test('an already signed-in member returns to the page that asked; an open form i
 });
 
 test('only a guest facing a locked play area asks the API about the session', () => {
-  const guard = gate.slice(gate.indexOf('const hasApp'), gate.indexOf('fetch('));
+  const sessionFetch = gate.indexOf('fetch(`${api}/api/auth/session`');
+  const guard = gate.slice(gate.indexOf('const hasApp'), sessionFetch);
   assert.match(guard, /if \(hasApp \|\| member \|\| !document\.querySelector\('section\.ra-gate\[data-gate="play"\], section\.ra-gate\[data-gate="kids"\]'\)\) return;/u);
-  assert.equal(gate.match(/\bfetch\(/gu).length, 1);
+  assert.equal(gate.match(/\bfetch\(/gu).length, 2, 'the session check and the first-week activity report');
+  assert.ok(gate.indexOf('fetch(`${api}/api/user/activity`') > gate.indexOf('function reportActivity'), 'the second request is the activity report');
+});
+
+test('a member who allowed analytics reports a visit and an opened game once a day', async () => {
+  const pad = number => String(number);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+  assert.deepEqual(runGate({ hint: '1' }).reports, [], 'no analytics choice: nothing is sent');
+  assert.deepEqual(runGate({ hint: '1', analytics: false }).reports, [], 'analytics refused: nothing is sent');
+  assert.deepEqual(runGate({ analytics: true }).reports, [], 'guests never report');
+
+  const game = runGate({ hint: '1', analytics: true });
+  assert.deepEqual(game.reports.map(report => report.kind), ['visit', 'play']);
+  assert.equal(game.reports[0].url, 'https://api.riddlearabia.com/api/user/activity');
+  assert.equal(game.reports[0].init.method, 'POST');
+  assert.equal(game.reports[0].init.credentials, 'include');
+  assert.deepEqual(JSON.parse(game.store.get('ra-activity')), { day: today, sent: ['visit', 'play'] });
+
+  assert.deepEqual(runGate({ hint: '1', analytics: true, playArea: false }).reports.map(report => report.kind), ['visit'], 'a page without a game reports only the visit');
+  assert.deepEqual(runGate({ hint: '1', analytics: true, activity: { day: today, sent: ['visit'] } }).reports.map(report => report.kind), ['play']);
+  assert.deepEqual(runGate({ hint: '1', analytics: true, activity: { day: today, sent: ['visit', 'play'] } }).reports, []);
+  assert.deepEqual(runGate({ hint: '1', analytics: true, activity: { day: '2000-1-1', sent: ['visit', 'play'] } }).reports.map(report => report.kind), ['visit', 'play'], 'a new day reports again');
+  assert.deepEqual(runGate({ hint: '1', analytics: true, activity: { done: true } }).reports, [], 'after the first week the browser stops asking');
 });
 
 test('collection pages keep harder cards in the HTML and declare the registration wall', () => {

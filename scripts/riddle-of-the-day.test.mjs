@@ -81,7 +81,8 @@ test('both home pages carry the section and load the script; nothing loads elsew
 test('the script stores nothing, sends nothing but consented analytics, and copy is bilingual', () => {
   assert.doesNotMatch(source, /localStorage|sessionStorage|document\.cookie|innerHTML/u);
   assert.equal(source.match(/\bfetch\(/gu).length, 1);
-  assert.match(source, /fetch\(SOURCE, \{ credentials: 'same-origin' \}\)/u);
+  assert.match(source, /fetch\(SOURCE, \{ credentials: 'same-origin', priority: 'low' \}\)/u);
+  assert.match(source, /window\.addEventListener\('load', start, \{ once: true \}\)/u, 'the riddles load after the page');
   assert.match(source, /analyticsAllowed\?\.\(\) !== true\) return;/u);
   const api = load();
   assert.deepEqual(Object.keys(api.COPY.en).sort(), Object.keys(api.COPY.ar).sort());

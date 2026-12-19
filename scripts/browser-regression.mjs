@@ -642,8 +642,10 @@ async function main() {
               assertInsideViewport(rect, { width, height: 900 }, `${route} navigation link`);
               assert(rect.height >= 44, `${route} navigation target is shorter than 44px at ${width}px`);
             }
+            // The home pages read one topic for the riddle of the day, after the page has loaded.
+            const riddleOfTheDay = (url) => (route === '/' || route === '/ar/') && /^\/data\/classic-riddles(?:\.[a-f0-9]{16})?\.json$/u.test(url.pathname);
             const unrelated = requests.filter((url) => url.origin !== new URL(baseUrl).origin
-              || url.pathname.startsWith('/api/') || url.pathname.startsWith('/data/')
+              || url.pathname.startsWith('/api/') || (url.pathname.startsWith('/data/') && !riddleOfTheDay(url))
               || /^\/(?:app|auth-enhancements|battle-mode|search-leaderboard|speech-quality|akshifha(?:-engine|-cases|-copy|-study)?)\b.*\.(?:js|css)$/u.test(url.pathname));
             assert.deepEqual(unrelated.map((url) => url.href), [], `${route} downloaded a feature unrelated to its page`);
           }

@@ -178,11 +178,15 @@
   if (!section || typeof fetch !== 'function') return;
   const lang = (document.documentElement.lang || '').toLowerCase().startsWith('ar') ? 'ar' : 'en';
   const day = dayNumber();
-  fetch(SOURCE, { credentials: 'same-origin' })
+  // Read the riddles only after the page has finished loading, so the home
+  // page's own text and pictures always come first.
+  const start = () => fetch(SOURCE, { credentials: 'same-origin', priority: 'low' })
     .then(response => (response.ok ? response.json() : null))
     .then(cards => {
       const card = pick(cards, day);
       if (card) render(section, lang, card, riddleNumber(day));
     })
     .catch(() => {});
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
 })();

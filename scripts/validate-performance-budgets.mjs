@@ -16,6 +16,8 @@ export const ASSET_BUDGETS = Object.freeze({
   'battle-mode.css': Object.freeze({ raw: 12_000, gzip: 3_000, brotli: 2_500 }),
   // Includes exact Arabic speech tokens, sentence-preserving mobile chunks and
   // natural-voice ranking that never picks Apple's novelty voices.
+  // Home page only: picks the shared daily riddle and builds its WhatsApp share.
+  'riddle-of-the-day.js': Object.freeze({ raw: 9_000, gzip: 3_500, brotli: 3_000 }),
   'speech-quality.js': Object.freeze({ raw: 8_200, gzip: 3_500, brotli: 3_000 }),
   'party-games.js': Object.freeze({ raw: 35_000, gzip: 11_000, brotli: 9_500 }),
   'party-games-engine.js': Object.freeze({ raw: 9_000, gzip: 3_000, brotli: 2_600 }),

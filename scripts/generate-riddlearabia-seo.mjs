@@ -232,13 +232,15 @@ function loadPageCards(page) {
 // Piece of Cake cards are open to every visitor. Harder cards need a free
 // account: account-gate.js hides `.members-only` for guests, and the page says
 // so with schema.org's registration-wall markup so the text may stay in the HTML.
-function membersOnly(card) {
-  return card.difficulty !== "easy";
+// A page marked `openToAll` (the seasonal Ramadan riddles) shows every card to
+// every visitor.
+function membersOnly(card, page) {
+  return !page?.openToAll && card.difficulty !== "easy";
 }
 
 function quizStructuredData(page, cards, lang, canonical) {
   const subjects = page.subjects[lang].map((name) => ({ "@type": "Thing", name }));
-  const gated = cards.some(membersOnly);
+  const gated = cards.some((card) => membersOnly(card, page));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -314,7 +316,7 @@ function breadcrumbStructuredData(page, lang, canonical) {
 // Plain wa.me links: no script, no tracking, and the CSP is unchanged. A
 // shared question never includes its answer, so friends open the page to
 // check it. Riddle collections say "riddle"; quiz collections say "question".
-const RIDDLE_COLLECTION_KEYS = new Set(["riddles", "arabic-riddles", "logic-puzzles", "kids-riddles", "math-riddles", "hard-riddles"]);
+const RIDDLE_COLLECTION_KEYS = new Set(["riddles", "arabic-riddles", "logic-puzzles", "kids-riddles", "math-riddles", "hard-riddles", "ramadan-riddles"]);
 
 function whatsappHref(text) {
   // encodeURIComponent leaves ' unescaped; encode it so the attribute needs no entities.
@@ -340,7 +342,7 @@ function answerCardMarkup(card, index, lang, page, canonical) {
   const categoryName = card.sourceCategory.title[lang] || card.sourceCategory.title.en;
   const number = String(index + 1).padStart(2, "0");
   const noun = RIDDLE_COLLECTION_KEYS.has(page.key) ? (isAr ? "اللغز" : "riddle") : (isAr ? "السؤال" : "question");
-  return `<article class="seo-qa-card${membersOnly(card) ? " members-only" : ""}" id="${escapeHtml(card.id)}" data-card-id="${escapeHtml(card.id)}">
+  return `<article class="seo-qa-card${membersOnly(card, page) ? " members-only" : ""}" id="${escapeHtml(card.id)}" data-card-id="${escapeHtml(card.id)}">
           <details>
             <summary><span class="seo-question-number">${number}</span><span>${escapeHtml(card.question[lang])}</span></summary>
             <div class="seo-answer">

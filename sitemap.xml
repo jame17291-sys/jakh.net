@@ -470,6 +470,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://riddlearabia.com/psychology-quiz"/>
   </url>
   <url>
+    <loc>https://riddlearabia.com/ramadan-riddles</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://riddlearabia.com/ramadan-riddles"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://riddlearabia.com/ar/fawazir-ramadan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://riddlearabia.com/ramadan-riddles"/>
+  </url>
+  <url>
+    <loc>https://riddlearabia.com/ar/fawazir-ramadan/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.80</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://riddlearabia.com/ramadan-riddles"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://riddlearabia.com/ar/fawazir-ramadan/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://riddlearabia.com/ramadan-riddles"/>
+  </url>
+  <url>
     <loc>https://riddlearabia.com/brain-games</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>weekly</changefreq>

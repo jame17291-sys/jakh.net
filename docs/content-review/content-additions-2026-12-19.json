@@ -1,0 +1,903 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-19",
+  "baseCommit": "f363a505",
+  "scope": "Owner request of 19 Dec 2026: a Ramadan 2027 riddles page (فوازير رمضان) ready to be indexed well before Ramadan (expected to start around 8 February 2027). Classic Riddles gains 30 new riddles (108 to 138) in a new subtopic, Ramadan & Eid, appended to the topic file with the next free ids, classic-riddles-142 to -171. All thirty are featured on the new collection Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one riddle for each night. No existing card changes. Held categories are untouched.",
+  "ownerDecision": {
+    "date": "2026-12-19",
+    "request": "After research on making Riddle Arabia the leading Arabic riddle site, the owner asked for a bilingual Ramadan 2027 riddles page, live and ready for indexing by about 10 January 2027."
+  },
+  "reviewStatus": "pending editorial review; a passing validator or AI review is not factual or bilingual approval",
+  "reviewNote": "Claude (an AI) wrote every card in English and Modern Standard Arabic following docs/content-review/ARABIC-STYLE-GUIDE.md, worked every number riddle through, kept the riddles to Ramadan customs, food and family life (no religious rulings or texts), and checked each prompt against the existing riddle, logic, math, kids-riddle and story-mystery banks for repeats. No human editor or native-speaker reviewer has checked these cards; every card keeps review status pending.",
+  "counts": {
+    "addedCards": 30,
+    "changedCards": 0,
+    "publicCards": {
+      "before": 3398,
+      "after": 3428
+    },
+    "sourceCards": {
+      "before": 3676,
+      "after": 3706
+    }
+  },
+  "topics": [
+    {
+      "slug": "classic-riddles",
+      "before": {
+        "total": 108,
+        "levels": {
+          "easy": 39,
+          "medium": 32,
+          "hard": 19,
+          "very-advanced": 18
+        }
+      },
+      "after": {
+        "total": 138,
+        "levels": {
+          "easy": 51,
+          "medium": 42,
+          "hard": 27,
+          "very-advanced": 18
+        }
+      }
+    }
+  ],
+  "descriptionChanges": [
+    {
+      "slug": "classic-riddles",
+      "previous": {
+        "en": "Classic flip-card riddles with everyday objects, clever clues, and a balanced path from easy to very advanced.",
+        "ar": "يضم موضوع «ألغاز كلاسيكية» 108 أسئلة بالعربية والإنجليزية، ويتناول الأشياء والحياة اليومية، الأرقام والرموز، والطبيعة والعالم. اختر لغتك، واكشف الإجابات، وتابع نتيجتك."
+      },
+      "description": {
+        "en": "Classic flip-card riddles with everyday objects, clever clues, and a balanced path from easy to very advanced.",
+        "ar": "يضم موضوع «ألغاز كلاسيكية» 138 سؤالًا بالعربية والإنجليزية، ويتناول الأشياء والحياة اليومية، الأرقام والرموز، والطبيعة والعالم. اختر لغتك، واكشف الإجابات، وتابع نتيجتك."
+      }
+    }
+  ],
+  "changes": [],
+  "added": [
+    {
+      "id": "classic-riddles-142",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 108,
+      "afterHash": "e8d7c02ffc665007bcd2134365e1336d040cd70546ac45b2b04a66079b9b8ea8",
+      "card": {
+        "id": "classic-riddles-142",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am a small lamp that lights up balconies and streets when Ramadan arrives, and children carry me while they sing. What am I?",
+          "ar": "أنا مصباح صغير يضيء الشرفات والشوارع عند قدوم رمضان، ويحملني الأطفال وهم يغنّون. ما أنا؟"
+        },
+        "answer": {
+          "en": "A Ramadan lantern (fanous)",
+          "ar": "فانوس رمضان"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-143",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 109,
+      "afterHash": "5f68581fec6b7eb5fa6b7083a754a34c43415eb7dcc69e35993ff19c7385a784",
+      "card": {
+        "id": "classic-riddles-143",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am a sweet brown fruit that grows on palm trees, and many people break their fast with me first. What am I?",
+          "ar": "أنا ثمرة حلوة بنية اللون تنمو على النخيل، ويبدأ بي كثير من الناس إفطارهم. ما أنا؟"
+        },
+        "answer": {
+          "en": "Dates",
+          "ar": "التمر"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-144",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 110,
+      "afterHash": "3945a38f5aa3129f48f0d41947bc43ea23a84886d9ccf403cedf82b69c8af100",
+      "card": {
+        "id": "classic-riddles-144",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am thin and curved like a smile in the sky, and people look for me to know when a new month begins. What am I?",
+          "ar": "أنا رفيع ومقوّس كابتسامة في السماء، ويبحث عني الناس ليعرفوا بداية الشهر الجديد. ما أنا؟"
+        },
+        "answer": {
+          "en": "The crescent moon",
+          "ar": "الهلال"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-145",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 111,
+      "afterHash": "f937ce3ff592042a6d30d8e44f592e7cca3b786391e165aa4f95badd3f22e40a",
+      "card": {
+        "id": "classic-riddles-145",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am the meal eaten before dawn in Ramadan, so that the day of fasting is easier. What am I?",
+          "ar": "أنا الوجبة التي تُؤكل قبل الفجر في رمضان ليكون يوم الصيام أسهل. ما أنا؟"
+        },
+        "answer": {
+          "en": "Suhoor",
+          "ar": "السحور"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-146",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 112,
+      "afterHash": "d988e748feeac8a4f2a039b25b373d4fa9d925800d76b73c01fba7457bd91929",
+      "card": {
+        "id": "classic-riddles-146",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am the meal at sunset that ends the day's fast in Ramadan. What am I?",
+          "ar": "أنا الوجبة التي تُؤكل عند غروب الشمس لينتهي بها صيام اليوم في رمضان. ما أنا؟"
+        },
+        "answer": {
+          "en": "Iftar",
+          "ar": "الإفطار"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-147",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 113,
+      "afterHash": "606fa7182e1baaac142b0424b9e8a44a4c3b36d3227c68d98b51331f07738fac",
+      "card": {
+        "id": "classic-riddles-147",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Before dawn I walk the streets with a drum and call sleeping people to wake up for their meal. Who am I?",
+          "ar": "أمشي في الشوارع قبل الفجر ومعي طبلة، وأنادي النائمين ليستيقظوا لتناول السحور. من أنا؟"
+        },
+        "answer": {
+          "en": "The musaharati (the dawn drummer)",
+          "ar": "المسحّراتي"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-148",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 114,
+      "afterHash": "48ee059d44ddb8f99ea0d9727ddc7ea21a00ae5dc7741fd7770dea3d44c26cf1",
+      "card": {
+        "id": "classic-riddles-148",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am a small folded pancake filled with nuts or cream, and you often see me on Ramadan tables. What am I?",
+          "ar": "أنا فطيرة صغيرة مطويّة تُحشى بالمكسرات أو القشطة، وتراني كثيرًا على موائد رمضان. ما أنا؟"
+        },
+        "answer": {
+          "en": "Qatayef",
+          "ar": "القطايف"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-149",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 115,
+      "afterHash": "ef566c3c1f2f986b9138825560b0f2268c345ca7d20f0d5ed74243563fb1f4a6",
+      "card": {
+        "id": "classic-riddles-149",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "In some cities I boom once at sunset in Ramadan to tell everyone that it is time to break the fast. What am I?",
+          "ar": "في بعض المدن أدوّي مرة واحدة عند الغروب في رمضان لأعلن للجميع أن وقت الإفطار قد حان. ما أنا؟"
+        },
+        "answer": {
+          "en": "The iftar cannon",
+          "ar": "مدفع الإفطار"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-150",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 116,
+      "afterHash": "2c9c20540e1bb59d9a2047b6c18b037410b766abbc9c81d9eee6ff52d1fb71d2",
+      "card": {
+        "id": "classic-riddles-150",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I come right after the month of fasting. On my first morning, children wear new clothes and receive small gifts. What am I?",
+          "ar": "آتي مباشرة بعد شهر الصيام، وفي صباحي الأول يلبس الأطفال ملابس جديدة ويتلقّون هدايا صغيرة. ما أنا؟"
+        },
+        "answer": {
+          "en": "Eid al-Fitr",
+          "ar": "عيد الفطر"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-151",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 117,
+      "afterHash": "3f51c15762284bee293797f77fe0497dbc551a873189689450b2a0b5c6089a50",
+      "card": {
+        "id": "classic-riddles-151",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am the money that grown-ups give to children as a gift during Eid. What am I called?",
+          "ar": "أنا المال الذي يهديه الكبار إلى الأطفال في العيد. ما اسمي؟"
+        },
+        "answer": {
+          "en": "Eidiya",
+          "ar": "العيدية"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-152",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 118,
+      "afterHash": "f1295dd4873c6a374a9c2cd59625db46344604b053bee4d488def4584aa993ea",
+      "card": {
+        "id": "classic-riddles-152",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am made of fine threads of dough, baked until golden, filled with cheese or cream and soaked in syrup. Which sweet am I?",
+          "ar": "أنا حلوى من خيوط عجين رفيعة، أُخبز حتى أصير ذهبية اللون، وأُحشى بالجبن أو القشطة ثم أُسقى بالقطر. أيّ حلوى أنا؟"
+        },
+        "answer": {
+          "en": "Kunafa",
+          "ar": "الكنافة"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-153",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 119,
+      "afterHash": "a7d7d99c855d793a2d18f51da7e736df9711c51fdd28129cb4718dd9171aebbc",
+      "card": {
+        "id": "classic-riddles-153",
+        "difficulty": "easy",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am a triangle of thin dough, filled with meat or cheese and fried until crisp. You find me on almost every iftar table. What am I?",
+          "ar": "أنا مثلث من عجين رقيق، أُحشى باللحم أو الجبن وأُقلى حتى أصير مقرمشًا، وتجدني على معظم موائد الإفطار. ما أنا؟"
+        },
+        "answer": {
+          "en": "Sambousek (samosa)",
+          "ar": "السمبوسة"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-154",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 120,
+      "afterHash": "5d6561719885b89c1c61322017c8534147420e038a06d7453b00b54bc18b58b1",
+      "card": {
+        "id": "classic-riddles-154",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I start as sheets of dried apricot, then I am soaked in water to become a thick orange drink served at iftar. What am I?",
+          "ar": "أبدأ رقائق من المشمش المجفف، ثم أُنقع في الماء لأصير شرابًا برتقاليًا كثيفًا يُقدَّم على الإفطار. ما أنا؟"
+        },
+        "answer": {
+          "en": "Qamar al-din (apricot drink)",
+          "ar": "قمر الدين"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-155",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 121,
+      "afterHash": "ddc94bc022ec6345de19718167e7956c9ed33571c6a6d274e225cf21bed291a2",
+      "card": {
+        "id": "classic-riddles-155",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am wheat cooked slowly with meat and beaten until smooth. In the Emirates and across the Gulf I am a Ramadan favourite. What am I?",
+          "ar": "أنا قمح يُطهى ببطء مع اللحم ويُضرب حتى يصير ناعمًا، وأنا من أطباق رمضان المحبوبة في الإمارات والخليج. ما أنا؟"
+        },
+        "answer": {
+          "en": "Harees",
+          "ar": "الهريس"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-156",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 122,
+      "afterHash": "7d4e4ed58dcf3290930e45ae23590217fd9afb41ab17ed2d51aec585cff747c2",
+      "card": {
+        "id": "classic-riddles-156",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am small round balls of fried dough, crisp outside and soft inside, drizzled with date syrup, and I am famous in Gulf kitchens. What am I?",
+          "ar": "أنا كرات صغيرة من العجين المقلي، مقرمشة من الخارج وطريّة من الداخل، ويُسكب عليّ دبس التمر، وأشتهر في مطابخ الخليج. ما أنا؟"
+        },
+        "answer": {
+          "en": "Luqaimat",
+          "ar": "اللقيمات"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-157",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 123,
+      "afterHash": "d18ecfba0684631ce46c7c636f7cb87d16b29cc8655e3b1f1ece37a39ef72847",
+      "card": {
+        "id": "classic-riddles-157",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "I am a small cookie filled with dates or nuts, pressed into a carved wooden mould and baked for Eid. What am I?",
+          "ar": "أنا كعكة صغيرة محشوّة بالتمر أو المكسرات، أُضغط في قالب خشبي منقوش وأُخبز للعيد. ما أنا؟"
+        },
+        "answer": {
+          "en": "Maamoul",
+          "ar": "المعمول"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-158",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 124,
+      "afterHash": "0e0127bc83c3715f243969d64357e147d37b99ec3fefcd68b1675aea3d34340e",
+      "card": {
+        "id": "classic-riddles-158",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Iftar is at 6:00 PM. Ali starts setting the table 45 minutes before iftar, and the job takes him 20 minutes. At what time does he finish?",
+          "ar": "موعد الإفطار 6:00 مساءً. بدأ علي تجهيز المائدة قبل الإفطار بخمس وأربعين دقيقة، واستغرق ذلك عشرين دقيقة. متى انتهى؟"
+        },
+        "answer": {
+          "en": "5:35 PM",
+          "ar": "5:35 مساءً"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-159",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 125,
+      "afterHash": "44772c31d51aad4ea478a7ecff055d2581decf05cd4c795850898ffac1e3819c",
+      "card": {
+        "id": "classic-riddles-159",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Five people each eat 3 dates at every iftar. A box holds 60 dates. For how many iftars does one box last?",
+          "ar": "يأكل خمسة أشخاص ثلاث تمرات لكلّ منهم في كل إفطار، وفي العلبة ستون تمرة. لكم إفطارًا تكفي العلبة؟"
+        },
+        "answer": {
+          "en": "4 iftars",
+          "ar": "أربعة إفطارات"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-160",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 126,
+      "afterHash": "170f56ac04d1af50cb6778458aef5f7b2e3c53328cf73c9b1348cea06013baa6",
+      "card": {
+        "id": "classic-riddles-160",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "On each night of Ramadan, Sara lights as many lanterns as the night's number: one on the first night, two on the second, and so on. How many lanterns has she lit in total after five nights?",
+          "ar": "تُضيء سارة في كل ليلة من رمضان عددًا من الفوانيس يساوي رقم الليلة: فانوسًا في الليلة الأولى، وفانوسين في الثانية، وهكذا. كم فانوسًا أضاءت في المجموع بعد خمس ليالٍ؟"
+        },
+        "answer": {
+          "en": "15 lanterns",
+          "ar": "15 فانوسًا"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-161",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 127,
+      "afterHash": "35b50b48253e0e342c5eddc334993d80c7ac423c0f0913c06bb238167c93a2e9",
+      "card": {
+        "id": "classic-riddles-161",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "If Ramadan starts on a Monday and lasts 30 days, on which day of the week is its last day?",
+          "ar": "إذا بدأ رمضان يوم الاثنين واستمر ثلاثين يومًا، فأيّ أيام الأسبوع يوافق آخر يوم فيه؟"
+        },
+        "answer": {
+          "en": "Tuesday",
+          "ar": "الثلاثاء"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-162",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 128,
+      "afterHash": "de8d4b9edaaf18bacea1348b896b558e0885e41853a8884146c8acb5e6c159b6",
+      "card": {
+        "id": "classic-riddles-162",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Khalid's suhoor alarm rings at 3:50 AM. He presses snooze three times, and each snooze lasts 7 minutes. At what time does he finally get up?",
+          "ar": "يرنّ منبّه السحور عند خالد الساعة 3:50 فجرًا، فيؤجّله ثلاث مرات، وكل تأجيل مدته 7 دقائق. متى يستيقظ أخيرًا؟"
+        },
+        "answer": {
+          "en": "4:11 AM",
+          "ar": "4:11 فجرًا"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-163",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 129,
+      "afterHash": "42750744a76d144d61058ed52178faf7193f0fccd4ffd789bcb6ff921511af1d",
+      "card": {
+        "id": "classic-riddles-163",
+        "difficulty": "medium",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Huda sets the table faster than Lina, Lina is faster than Maha, and Nour is faster than Huda. Who is the slowest?",
+          "ar": "هدى تجهّز المائدة أسرع من لينا، ولينا أسرع من مها، ونور أسرع من هدى. من الأبطأ بينهن؟"
+        },
+        "answer": {
+          "en": "Maha",
+          "ar": "مها"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-164",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 130,
+      "afterHash": "1ce51e3baed795753a685e20515052371e7c40619c827120f4d3286019e5d894",
+      "card": {
+        "id": "classic-riddles-164",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "If you add 30 minutes to the time of iftar, you get 6:47 PM. If you subtract 30 minutes from the time suhoor ends, you get 4:05 AM. How long is it from iftar until suhoor ends?",
+          "ar": "إذا أضفت ثلاثين دقيقة إلى موعد الإفطار حصلت على 6:47 مساءً، وإذا طرحت ثلاثين دقيقة من موعد انتهاء السحور حصلت على 4:05 فجرًا. كم من الوقت يمضي بين الإفطار وانتهاء السحور؟"
+        },
+        "answer": {
+          "en": "10 hours and 18 minutes (iftar is at 6:17 PM and suhoor ends at 4:35 AM)",
+          "ar": "10 ساعات و18 دقيقة (الإفطار 6:17 مساءً، وينتهي السحور 4:35 فجرًا)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-165",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 131,
+      "afterHash": "3e54e4e92db0d71bc28ce20f85959db69f2595e07534d1ded43eb47444d64922",
+      "card": {
+        "id": "classic-riddles-165",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Three lanterns, one red, one green and one gold, hang in a row. The gold one is not first. The red one hangs right after the gold one. The green one is not last. What is their order from first to last?",
+          "ar": "ثلاثة فوانيس معلّقة في صف واحد: أحمر وأخضر وذهبي. الذهبي ليس الأول، والأحمر معلّق بعد الذهبي مباشرة، والأخضر ليس الأخير. ما ترتيبها من الأول إلى الأخير؟"
+        },
+        "answer": {
+          "en": "Green, gold, red",
+          "ar": "الأخضر، ثم الذهبي، ثم الأحمر"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-166",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 132,
+      "afterHash": "ab07b7c973b7afd8d12d5ba59b144302df2b0bbdeeb4c518daefccedd4015725",
+      "card": {
+        "id": "classic-riddles-166",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "A grandmother gives Eid money to her four grandchildren. Each one gets 10 dirhams more than the next youngest, and together they get 100 dirhams. How much does the youngest get?",
+          "ar": "وزّعت جدّة العيدية على أحفادها الأربعة، فأخذ كل حفيد عشرة دراهم أكثر ممّن يصغره مباشرة، وكان مجموع ما أخذوه مئة درهم. كم أخذ أصغرهم؟"
+        },
+        "answer": {
+          "en": "10 dirhams (10 + 20 + 30 + 40 = 100)",
+          "ar": "10 دراهم (10 + 20 + 30 + 40 = 100)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-167",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 133,
+      "afterHash": "3099550559b21413686fda4c722db76e9d00c83388f445b1ce5f1f4744d2c999",
+      "card": {
+        "id": "classic-riddles-167",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Omar eats half of the qatayef on a plate. His sister eats half of what is left. Then their father eats 3, and 2 are left. How many qatayef were on the plate at first?",
+          "ar": "أكل عمر نصف القطايف التي في الطبق، ثم أكلت أخته نصف الباقي، ثم أكل أبوهما ثلاث قطع، فبقيت قطعتان. كم قطعة كانت في الطبق في البداية؟"
+        },
+        "answer": {
+          "en": "20 (20, then 10, then 5, then 2)",
+          "ar": "20 قطعة (20 ثم 10 ثم 5 ثم 2)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-168",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 134,
+      "afterHash": "889f0f425c2a120eb9f924d5d2b25077db1d19071724e77d0f41d5c50de111f1",
+      "card": {
+        "id": "classic-riddles-168",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "The iftar cannon is fired 1,020 metres from Ahmed's house. Sound travels about 340 metres per second. About how many seconds after the shot does Ahmed hear it?",
+          "ar": "يُطلق مدفع الإفطار على بُعد 1020 مترًا من بيت أحمد، والصوت يقطع نحو 340 مترًا في الثانية. بعد كم ثانية تقريبًا من الإطلاق يسمعه أحمد؟"
+        },
+        "answer": {
+          "en": "About 3 seconds",
+          "ar": "بعد 3 ثوانٍ تقريبًا"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-169",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 135,
+      "afterHash": "57994716e313eac3c9982a3cb182e769a43c3e707b4af0e03b1e29e2cfacc8ec",
+      "card": {
+        "id": "classic-riddles-169",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "Lanterns hang 5 metres apart along a street 50 metres long, with one lantern at each end. How many lanterns are there?",
+          "ar": "عُلّقت فوانيس في شارع طوله 50 مترًا، والمسافة بين كل فانوسين متجاورين 5 أمتار، وفي كل طرف من الشارع فانوس. كم فانوسًا في الشارع؟"
+        },
+        "answer": {
+          "en": "11 (10 gaps need 11 lanterns)",
+          "ar": "11 فانوسًا (عشر مسافات تحتاج إلى أحد عشر فانوسًا)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-170",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 136,
+      "afterHash": "728e783ca8df747b44065a6ca9564170e17177323ac467000f688dc1f88f81be",
+      "card": {
+        "id": "classic-riddles-170",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "In the morning, a lantern seller sells half of his lanterns plus one more. In the afternoon, he sells half of what is left plus one more. Now he has 5 lanterns. How many did he start with?",
+          "ar": "باع بائع فوانيس في الصباح نصف فوانيسه وفانوسًا زيادة، وبعد الظهر باع نصف ما بقي وفانوسًا زيادة، فبقي معه 5 فوانيس. كم فانوسًا كان معه في البداية؟"
+        },
+        "answer": {
+          "en": "26 (26, then 12, then 5)",
+          "ar": "26 فانوسًا (26 ثم 12 ثم 5)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "classic-riddles-171",
+      "category": "classic-riddles",
+      "featuredOn": "ramadan-riddles",
+      "reason": "New Ramadan & Eid riddle for Ramadan riddles with answers (/ramadan-riddles, /ar/fawazir-ramadan/), one for each night of the month.",
+      "sources": [],
+      "position": 137,
+      "afterHash": "daae199302f973bd5afd0d8584c7174b848fae0e74385d811c118abdf68a0cfe",
+      "card": {
+        "id": "classic-riddles-171",
+        "difficulty": "hard",
+        "subcategory": {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد"
+        },
+        "question": {
+          "en": "In this puzzle, the fast on the first day of Ramadan lasts 13 hours and grows 1 minute longer every day. How long is the fast on the 30th day?",
+          "ar": "في هذا اللغز يستمر الصيام في اليوم الأول من رمضان 13 ساعة، ثم يزيد دقيقة واحدة كل يوم. كم يستمر الصيام في اليوم الثلاثين؟"
+        },
+        "answer": {
+          "en": "13 hours and 29 minutes (29 extra minutes)",
+          "ar": "13 ساعة و29 دقيقة (تسع وعشرون دقيقة إضافية)"
+        },
+        "review": {
+          "status": "pending"
+        }
+      }
+    }
+  ]
+}

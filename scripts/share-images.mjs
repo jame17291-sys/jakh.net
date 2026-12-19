@@ -65,7 +65,8 @@ export function pageIdentity(html) {
 // four-digit total is never drawn into an image: the picture would keep the
 // unrewritten number.
 export function titleCarriesPublishedTotals(title) {
-  return /\d+\s+(?:(?:clear|quiz)\s+)?(?:topics|categories)\b|\d+-topic\b|\d+\s+(?:موضوع|فئة)|\d{1,3},\d{3}|\d{4,}/iu.test(String(title));
+  // A year such as "Ramadan 2027" is not a published total.
+  return /\d+\s+(?:(?:clear|quiz)\s+)?(?:topics|categories)\b|\d+-topic\b|\d+\s+(?:موضوع|فئة)|\d{1,3},\d{3}|\b(?!20[2-3]\d\b)\d{4,}/iu.test(String(title));
 }
 
 export function shareImageFor({ path: pagePath, title }) {

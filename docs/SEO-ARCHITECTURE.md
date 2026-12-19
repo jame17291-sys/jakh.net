@@ -103,6 +103,20 @@ and descriptions changed only in their counts. To judge the change, compare
 Search Console positions and clicks for those queries and pages about four weeks
 after Google has re-crawled the pages, against the figures above.
 
+## Ramadan riddles (2026-12-19)
+
+A seasonal pair, Ramadan riddles with answers (`/ramadan-riddles`,
+`/ar/fawazir-ramadan/`), holds 30 new Classic Riddles cards in the subtopic
+Ramadan & Eid (classic-riddles-142 to -171; Classic Riddles grows from 108 to
+138), one for each night, easy to hard. The Arabic title leads with «فوازير رمضان
+2027 مع الحل». Ramadan 2027 is expected to start around 8 February 2027, so the
+pages should be released and submitted in Search Console by about 10 January.
+The page is marked `openToAll`, so every riddle on it is open to guests whatever
+its level, and it declares `isAccessibleForFree: true`. The cards are recorded in
+`docs/content-review/content-additions-2026-12-19.json`, stay pending review and
+were written and checked by AI only. A year in a page title (2020 to 2039) is
+not a published total, so such a page keeps its own link preview image.
+
 ## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026)
 
 Guests see Piece of Cake cards; harder cards need a free account

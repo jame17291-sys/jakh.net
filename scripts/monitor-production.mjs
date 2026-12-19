@@ -38,7 +38,8 @@ const RENAMED_GAME_REDIRECT_QUERY = "renamed_game_redirect_probe=riddlearabia";
 // the 2026-10-25 card audit (PR #175) and 3,798 cards after it, then 48 topics
 // with 3,704 cards after the topic merges (PR #177) and 3,286 cards after the
 // phase-2 content pass (PR #179), then 3,360 cards after the Spacetoon and
-// kids-riddles additions (PR #184), before the 2026-11-27 riddle additions.
+// kids-riddles additions (PR #184), then 3,398 cards after the 2026-11-27
+// riddle additions (PR #224), before the 2026-12-19 Ramadan riddles.
 // Only the exact-version release baseline may still serve one of these
 // inventories, and only as a coherent pair.
 const PREDECESSOR_INVENTORIES = Object.freeze([
@@ -47,6 +48,7 @@ const PREDECESSOR_INVENTORIES = Object.freeze([
   Object.freeze({ publicQuestions: 3_704, publicCategories: 48 }),
   Object.freeze({ publicQuestions: 3_286, publicCategories: 48 }),
   Object.freeze({ publicQuestions: 3_360, publicCategories: 48 }),
+  Object.freeze({ publicQuestions: 3_398, publicCategories: 48 }),
 ]);
 export const PUBLIC_CATEGORY_TOTAL = 48;
 const FRIENDSHIP_ARCADE_SLUGS = new Set(["secret-word-impostor", "panic-mode", "friendship-court"]);
@@ -61,7 +63,7 @@ export const CONTENT_PUBLICATION_CONTRACT = Object.freeze({
   state: "safety-quarantine-active",
   quarantinedCategories: Object.freeze([...checkedPublicationQuarantine.categorySlugs]),
   quarantinedQuestions: checkedPublicationQuarantine.manifest.totalCards,
-  publicQuestions: 3_398,
+  publicQuestions: 3_428,
   manifestSha256: checkedPublicationQuarantine.policySha256,
 });
 
@@ -212,7 +214,7 @@ export const PRE_COLLECTION_EXPANSION_SITEMAP_PATHS = Object.freeze([
 // Collection pages are added in generations. Each generation's inventory is an
 // accepted exact-version release baseline, so a release introducing the next
 // generation proves the previous one before the new URLs can be deployed.
-export const COLLECTION_GENERATIONS = Object.freeze(["collections-2026-11", "collections-2026-11b", "collections-2026-11c", "collections-2026-11d"]);
+export const COLLECTION_GENERATIONS = Object.freeze(["collections-2026-11", "collections-2026-11b", "collections-2026-11c", "collections-2026-11d", "collections-2026-12"]);
 
 const collectionPathsFor = (generation) => RIDDLE_ARABIA_SEO_PAGES
   .filter((page) => page.sitemapGeneration === generation).flatMap((page) => [page.paths.en, page.paths.ar]);

@@ -14,6 +14,7 @@ export const COLLECTION_ILLUSTRATIONS = Object.freeze({
   'science-trivia': 'topic-science', 'geography-quiz': 'topic-geography', 'football-quiz': 'topic-football', 'flags-quiz': 'topic-flag-questions',
   'history-quiz': 'topic-history', 'animal-quiz': 'topic-animal-kingdom', 'space-quiz': 'topic-space-and-astrology', 'anime-quiz': 'topic-anime',
   'tv-quiz': 'topic-tv-shows-trivia', 'psychology-quiz': 'topic-psychology',
+  'ramadan-riddles': 'topic-classic-riddles',
 });
 
 export const TOPIC_ILLUSTRATIONS = Object.freeze({

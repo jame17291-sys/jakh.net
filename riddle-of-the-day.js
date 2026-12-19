@@ -2,7 +2,8 @@
    Everyone gets the same riddle on the same day, so friends can compare.
    The day turns at midnight Mecca time (UTC+3), because most visitors are in
    Saudi Arabia. Riddles come from the public Classic Riddles topic, skipping
-   the expert level so a daily riddle stays a short puzzle. The WhatsApp share
+   the expert level so a daily riddle stays a short puzzle, and skipping the
+   seasonal Ramadan & Eid riddles, which have their own page. The WhatsApp share
    sends the question and a link back, never the answer. Nothing is stored and
    nothing is sent anywhere except the optional analytics the visitor allowed. */
 (() => {
@@ -13,6 +14,7 @@
   // Riddle #1 is 19 December 2026 in Mecca.
   const FIRST_DAY = Date.UTC(2026, 11, 19) / DAY_MS;
   const LEVELS = new Set(['easy', 'medium', 'hard']);
+  const SEASONAL = 'Ramadan & Eid';
   const ORIGIN = 'https://riddlearabia.com';
 
   const COPY = {
@@ -66,6 +68,7 @@
 
   function playable(cards) {
     return (Array.isArray(cards) ? cards : []).filter(card => card && typeof card.id === 'string' && LEVELS.has(card.difficulty)
+      && card.subcategory?.en !== SEASONAL
       && typeof card.question?.en === 'string' && typeof card.question?.ar === 'string'
       && typeof card.answer?.en === 'string' && typeof card.answer?.ar === 'string')
       .sort((left, right) => (hash(`riddle-of-the-day:${left.id}`) - hash(`riddle-of-the-day:${right.id}`)) || left.id.localeCompare(right.id, 'en'));

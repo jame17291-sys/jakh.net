@@ -46,6 +46,8 @@ test('everyone gets the same riddle, it changes every day and skips the expert l
   }
   assert.equal(seen.size, playable.length, 'no riddle repeats until every riddle has had its day');
   assert.notEqual(api.pick(cards, first).id, api.pick(cards, first + 1).id);
+  const seasonal = { id: 'classic-riddles-999', difficulty: 'easy', subcategory: { en: 'Ramadan & Eid', ar: 'رمضان والعيد' }, question: { en: 'q', ar: 'q' }, answer: { en: 'a', ar: 'a' } };
+  assert.equal(api.pick([seasonal], first), null, 'seasonal Ramadan riddles stay on their own page');
   assert.equal(api.pick([], first), null);
   assert.equal(api.pick(null, first), null);
 });

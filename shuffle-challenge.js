@@ -367,6 +367,8 @@ export function createShuffleChallenge(api) {
     announceTrophies();
     view = 'summary';
     focusSoon('#shuffleSummaryTitle');
+    // A guest who finishes a round may get a skippable note offering a free account.
+    globalThis.raGate?.offerSave?.();
   }
 
   // Friends land on the public Shuffle page in the same language; the ref

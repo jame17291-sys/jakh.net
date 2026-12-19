@@ -117,17 +117,16 @@ its level, and it declares `isAccessibleForFree: true`. The cards are recorded i
 were written and checked by AI only. A year in a page title (2020 to 2039) is
 not a published total, so such a page keeps its own link preview image.
 
-## Registration wall (since 17 Nov 2026)
+## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026)
 
-Guests see Piece of Cake cards; harder cards and all games need a free account
+Guests see Piece of Cake cards; harder cards need a free account
 (`docs/ACCOUNT-GATE.md`). Harder cards on the collection pages keep their text in
 the HTML with class `members-only`, and each such page carries a `WebPage` node
 with `isAccessibleForFree: false` and a `hasPart` `WebPageElement` whose
 `cssSelector` is `.members-only`. That is the markup Google documents for content
-behind a registration wall, so serving the text to crawlers is not cloaking. Kids
-activity, pack, plan and riddle pages declare the same for their main content.
-Party and friendship game pages need an account to play, so their `VideoGame`
-node makes no `isAccessibleForFree` claim.
+behind a registration wall, so serving the text to crawlers is not cloaking.
+Since 19 Dec 2026 every game and the kids area are open to guests: kids pages and
+the party and friendship `VideoGame` nodes declare `isAccessibleForFree: true`.
 Never hide gated text from the HTML while showing it to crawlers by another route,
 and never drop the markup while the gate is on.
 

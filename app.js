@@ -456,7 +456,7 @@ const UI = {
     openPage: 'Open page',
     savedProgress: 'Saved progress',
     guestTitle: 'A free account unlocks everything',
-    guestText: 'A free account unlocks every level and game and syncs your progress.',
+    guestText: 'A free account unlocks harder levels and syncs your progress.',
     createLocalProfile: 'Sync across devices',
     signedInAs: 'Signed in as',
     score: 'Practice points',
@@ -875,7 +875,7 @@ const UI = {
     openPage: 'استكشف الموضوع',
     savedProgress: 'تقدّم محفوظ',
     guestTitle: 'الحساب المجاني يفتح كل شيء',
-    guestText: 'الحساب المجاني يفتح كل المستويات والألعاب ويزامن تقدمك.',
+    guestText: 'الحساب المجاني يفتح كل المستويات ويزامن تقدمك.',
     createLocalProfile: 'مزامنة عبر الأجهزة',
     signedInAs: 'مسجّل الدخول باسم',
     score: 'نقاط التدريب',
@@ -4558,7 +4558,6 @@ function createTimedQuizModal() {
 }
 
 function startTimedQuiz() {
-  if (isGuest()) return void window.raGate?.prompt();
   if (tvTrivia) { tvTrivia.startTimed(); return; }
   if (!state.categoryData?.cards?.length) return;
   const seen = new Set();
@@ -5419,7 +5418,6 @@ function loadBattleMode() {
 }
 
 async function openBattleModal(slug, tab = 'create', initialCode = '') {
-  if (isGuest()) return void window.raGate?.prompt();
   createBattleModal();
   const overlay = document.getElementById('battleOverlay');
   if (!overlay) return;

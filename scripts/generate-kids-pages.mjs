@@ -67,20 +67,17 @@ function art(name, cls = '', eager = false) {
 }
 // The first candidate that fits a search snippet; the last one is the fallback.
 const fitDescription = (...candidates) => candidates.find(text => text.length <= 160) || candidates.at(-1);
-// Pages whose main content needs a free account (account-gate.js hides it for
-// guests). The text stays in the HTML, declared with schema.org's
-// registration-wall markup.
-const MEMBERS_ONLY_SELECTOR = Object.freeze({ activity: '.kids-detail-layout', pack: '.kids-section', plan: '.kids-section', riddles: '.kids-section' });
+// Kids Learning & Play needs no account (owner decision, 19 Dec 2026), so every
+// kids page is declared free to use.
 function layout({lang, suffix = '', title: visibleTitle, seoTitle, description: visibleDescription, seoDescription, content, type = 'hub', activity, schema}) {
   const canonical = kidsPath(lang, suffix), alternate = kidsPath(lang === 'ar' ? 'en' : 'ar', suffix);
   const title = plainText(visibleTitle, lang), description = plainText(visibleDescription, lang);
   // seoDescription gives search results a fuller, page-specific summary than the short visible lead.
   const metaDescription = seoDescription ? plainText(seoDescription, lang) : description;
-  const gated = MEMBERS_ONLY_SELECTOR[type];
   // seoTitle lets the hub's search result name search phrases (riddles, games, ages) while the visible H1 stays short.
   const name = `${seoTitle ? plainText(seoTitle, lang) : title} | ${ui(lang, 'Riddle Arabia', 'ريدل أرابيا')}`;
   const structured = plainStructuredData(schema || { '@type': 'CollectionPage', name: title, description }, lang);
-  const json = JSON.stringify({ '@context': 'https://schema.org', ...structured, url: origin + canonical, inLanguage: lang, isPartOf: { '@id': origin + '/#website' }, ...(gated ? { isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: gated } } : { isAccessibleForFree: true }) }).replaceAll('<', '\\u003c');
+  const json = JSON.stringify({ '@context': 'https://schema.org', ...structured, url: origin + canonical, inLanguage: lang, isPartOf: { '@id': origin + '/#website' }, isAccessibleForFree: true }).replaceAll('<', '\\u003c');
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
@@ -122,7 +119,7 @@ function plainStructuredData(value, lang) {
   return value;
 }
 function hero(lang, title, description, {eyebrow = '', image = 'topic-kids-riddles', action = true} = {}) {
-  return `<section class="kids-hero"><div class="kids-hero-copy"><p class="kids-eyebrow">${e(eyebrow || ui(lang, 'A little curiosity, a world of discovery', 'فضول صغير، وعالم من الاكتشاف'))}</p><h1>${e(title)}</h1><p class="kids-lead">${e(description)}</p>${action ? `<div class="kids-actions"><a class="kids-button" href="#find">${ui(lang, 'Find an activity', 'ابحث عن نشاط')}</a><a class="kids-button secondary" href="${kidsPath(lang, 'weekly-plans')}">${ui(lang, 'Plan a playful week', 'خطّط لأسبوع مرح')}</a></div><p class="kids-note">${ui(lang, 'Ages 3–12 · Arabic & English · Free with an account', 'الأعمار 3–12 · العربية والإنجليزية · مجانًا للأعضاء')}</p>` : ''}</div>${art(image, 'kids-hero-art', true)}</section>`;
+  return `<section class="kids-hero"><div class="kids-hero-copy"><p class="kids-eyebrow">${e(eyebrow || ui(lang, 'A little curiosity, a world of discovery', 'فضول صغير، وعالم من الاكتشاف'))}</p><h1>${e(title)}</h1><p class="kids-lead">${e(description)}</p>${action ? `<div class="kids-actions"><a class="kids-button" href="#find">${ui(lang, 'Find an activity', 'ابحث عن نشاط')}</a><a class="kids-button secondary" href="${kidsPath(lang, 'weekly-plans')}">${ui(lang, 'Plan a playful week', 'خطّط لأسبوع مرح')}</a></div><p class="kids-note">${ui(lang, 'Ages 3–12 · Arabic & English · Free, with no account', 'الأعمار 3–12 · العربية والإنجليزية · مجانًا ومن دون حساب')}</p>` : ''}</div>${art(image, 'kids-hero-art', true)}</section>`;
 }
 function ageCards(lang) { return `<div class="kids-age-grid">${KIDS_AGES.map(a => `<a class="kids-age-card" data-age="${a.id}" href="${kidsPath(lang, `ages/${a.id}`)}"><span class="kids-eyebrow">${ageText(a.id, lang)}</span><h3>${e(loc(a.title, lang))}</h3><p>${e(loc(a.description, lang))}</p><span>${ui(lang, `Explore ${KIDS_INVENTORY.activitiesPerAgeAndArea * KIDS_AREAS.length} activities`, `استكشف ${arabicCount(KIDS_INVENTORY.activitiesPerAgeAndArea * KIDS_AREAS.length, AR_COUNT.activity)}`)} <span aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></span></a>`).join('')}</div>`; }
 function areaCards(lang) { return `<div class="kids-area-grid">${KIDS_AREAS.map(a => `<a class="kids-area-card" data-area="${a.id}" href="${kidsPath(lang, `areas/${a.id}`)}">${art(a.image, 'kids-card-icon')}<h3>${e(loc(a.title, lang))}</h3><p>${e(loc(a.description, lang))}</p><span>${ui(lang, `${KIDS_INVENTORY.activitiesPerAgeAndArea * KIDS_AGES.length} activities`, `${KIDS_INVENTORY.activitiesPerAgeAndArea * KIDS_AGES.length} نشاطًا`)}</span></a>`).join('')}</div>`; }

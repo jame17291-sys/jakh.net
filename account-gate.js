@@ -1,21 +1,22 @@
-/* Account gate: games and every level above Piece of Cake need a free account.
+/* Account gate. Since 19 Dec 2026 (owner decision) every game, the Shuffle
+   Challenge and Kids Learning & Play are open to guests. Levels above Piece of
+   Cake stay for members. After a guest has played a while, a small skippable
+   note offers a free account. Kids pages never ask for an account.
    This is a browser-side membership prompt, not a security boundary: the
    question bank stays public data. It never reads or stores account details,
-   only a yes/no hint so returning members are not shown the prompt, and the
-   page a guest chose as today's one free game or activity. */
+   only a yes/no hint so returning members are not shown prompts, and the day
+   the sign-up note was last shown. */
 (() => {
   'use strict';
   const HINT_KEY = 'ra-member';
   const CHECKED_KEY = 'ra-member-checked';
-  const TRIAL_KEY = 'ra-trial';
+  const NUDGE_KEY = 'ra-save-nudge';
   const WELCOME_KEY = 'ra-welcome';
   const STREAK_KEY = 'ra-shuffle-streak-v1';
   const root = document.documentElement;
 
-  // Whole play areas that guests may not use. The surrounding page (title,
-  // rules, how-to-play text) stays readable.
-  const KIDS_LOCKED = ['activity', 'pack', 'plan', 'riddles', 'toolkit']
-    .map(kind => `body[data-kids-page="${kind}"] .kids-shell > :not(nav):not(header):not(h1):not(.kids-hero):not(.ra-gate)`);
+  // Play areas of every kind of game. Guests play them freely; they only tell
+  // the gate that this page is a game, so the sign-up note can follow play.
   const PLAY_AREAS = [
     'body[data-page="game"] main > :not(.hero):not(.mm-wrapper):not(.ra-gate)',
     '.mm-wrapper > :not(.mm-hero):not(.ra-gate)',
@@ -24,29 +25,26 @@
     '#ak-loading', '#ak-game', '#ak-casebook',
     '#shuffleChallenge',
     '#tvTrivia > :not(.tv-hero):not(.ra-gate)',
-    ...KIDS_LOCKED,
   ];
-  // Start buttons that sit inside a heading block which otherwise stays visible.
-  const PLAY_CONTROLS = ['#tvTrivia .tv-hero .tv-actions', '#puzzle-reset'];
+  // The note waits until a guest has really played: this many taps or key
+  // presses on the page, and this long since it opened.
+  const NUDGE_ACTIONS = 8;
+  const NUDGE_DELAY_MS = 45_000;
+  // Once shown, it stays away on this browser for this many days.
+  const NUDGE_QUIET_DAYS = 3;
   const LOCKED_CARDS = '.seo-qa-card.members-only';
 
   const COPY = {
     en: {
-      playTitle: 'Create a free account to play',
-      playBody: 'Games on Riddle Arabia are for members. Signing up is free.',
-      kidsTitle: 'Ask a grown-up to create a free account',
-      kidsBody: 'Kids activities are for member families. Signing up is free.',
+      saveTitle: 'Enjoying the game?',
+      saveBody: 'Create a free account to save your progress and favourites on any device and join the leaderboard.',
       levelsTitle: 'Harder levels are for members',
       levelsBody: count => `Piece of Cake questions are open to everyone. Create a free account to unlock Brain Tickler, Head Scratcher and Brick Wall${count ? ` (${count} more here)` : ''}.`,
       register: 'Create free account',
       signIn: 'Sign in',
       signUp: 'Sign up',
       signUpMore: ' free',
-      playTrial: 'Try one free game today',
-      kidsTrial: 'Try one free activity today',
-      trialUsed: 'You have used today\u2019s free try.',
-      trialNote: 'This is your free try for today.',
-      welcome: 'Welcome! Every game and every level is now open to you.',
+      welcome: 'Welcome! Every level is now open to you.',
       dismiss: 'Close',
       homeBack: 'Welcome back.',
       homeStreak: days => `Your Shuffle Challenge streak: ${days} ${days === 1 ? 'day' : 'days'}.`,
@@ -55,21 +53,15 @@
       close: 'Not now',
     },
     ar: {
-      playTitle: 'أنشئ حسابًا مجانيًا لتلعب',
-      playBody: 'ألعاب ريدل أرابيا متاحة للأعضاء. التسجيل مجاني.',
-      kidsTitle: 'اطلب من شخص بالغ إنشاء حساب مجاني',
-      kidsBody: 'أنشطة الأطفال متاحة للعائلات الأعضاء. التسجيل مجاني.',
+      saveTitle: 'هل تستمتع باللعب؟',
+      saveBody: 'أنشئ حسابًا مجانيًا لتحفظ تقدّمك ومفضلتك على أي جهاز وتنضم إلى لوحة الصدارة.',
       levelsTitle: 'المستويات الأصعب للأعضاء',
       levelsBody: count => `أسئلة المستوى السهل متاحة للجميع. أنشئ حسابًا مجانيًا لفتح المستويات: متوسط، صعب، صعب جدًا${count ? ` (عدد الأسئلة المقفلة هنا: ${count})` : ''}.`,
       register: 'أنشئ حسابًا مجانيًا',
       signIn: 'تسجيل الدخول',
       signUp: 'سجّل',
       signUpMore: ' مجانًا',
-      playTrial: 'جرّب لعبة واحدة مجانًا اليوم',
-      kidsTrial: 'جرّب نشاطًا واحدًا مجانًا اليوم',
-      trialUsed: 'استخدمت تجربتك المجانية لهذا اليوم.',
-      trialNote: 'هذه تجربتك المجانية لهذا اليوم.',
-      welcome: 'أهلًا بك! كل الألعاب وكل المستويات متاحة لك الآن.',
+      welcome: 'أهلًا بك! كل المستويات متاحة لك الآن.',
       dismiss: 'إغلاق',
       homeBack: 'مرحبًا بعودتك.',
       homeStreak: days => `عدد أيام سلسلتك في تحدي الخلطة: ${days}.`,
@@ -80,7 +72,6 @@
   };
 
   const STYLE = `
-html.ra-guest:not(.ra-trial) ${[...PLAY_AREAS, ...PLAY_CONTROLS].join(',\nhtml.ra-guest:not(.ra-trial) ')},
 html.ra-guest ${LOCKED_CARDS} { display: none !important; }
 .ra-gate { box-sizing: border-box; width: min(100% - 2rem, 640px); margin: 1.5rem auto; padding: 1.5rem 1.25rem; text-align: center;
   background: var(--panel, #fffdf8); color: var(--text, #322016); border: 1px solid var(--line-strong, rgba(72,42,23,.24));
@@ -109,9 +100,11 @@ html.ra-guest ${LOCKED_CARDS} { display: none !important; }
   html.ra-guest .site-utilities a { padding-inline: .4rem; }
   .site-utilities a.ra-signup { font-size: .8125rem; }
 }
-.ra-gate[data-gate="trial"] { padding: .7rem 1rem; margin: .75rem auto; }
-.ra-gate[data-gate="trial"] p { margin: 0; }
-.ra-gate[data-gate="trial"] a { color: var(--accent-ink, #733217); font-weight: 700; text-decoration: underline; }
+aside.ra-gate[data-gate="save"] { position: fixed; inset-inline: 0; bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; margin: 0 auto;
+  padding: 1rem 1.1rem; max-height: calc(100dvh - 2rem); overflow: auto; }
+aside.ra-gate[data-gate="save"] h2 { font-size: 1.15rem; }
+aside.ra-gate[data-gate="save"] p { margin-bottom: .75rem; }
+@media print { aside.ra-gate[data-gate="save"] { display: none; } }
 .ra-welcome, .ra-home-member { box-sizing: border-box; width: min(100% - 2rem, 640px); margin: .75rem auto; padding: .7rem 1rem; text-align: center;
   background: var(--panel-strong, #f5e4c9); color: var(--text, #322016); border: 1px solid var(--line-strong, rgba(72,42,23,.24)); border-radius: 16px; line-height: 1.6; }
 .ra-welcome { display: flex; gap: .75rem; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -129,37 +122,27 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
   }
   let member = readHint();
 
-  // One free game or activity a day: the guest picks a page and it stays open
-  // on this browser until the local date changes. The same game in the other
-  // language is the same free try.
-  const pagePath = pathname => pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
-  const here = () => pagePath(location.pathname);
-  function otherLanguage() {
+  const kidsPage = () => document.body?.classList?.contains('kids-page') === true;
+
+  // The sign-up note is shown at most once every few days on this browser.
+  // Only the day it was last shown is stored.
+  const dayNumber = date => Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
+  function nudgeResting() {
     try {
-      const href = document.querySelector('.language-route-link')?.getAttribute('href');
-      return href ? pagePath(new URL(href, location.origin).pathname) : '';
-    } catch (_) { return ''; }
+      const last = Number(localStorage.getItem(NUDGE_KEY));
+      return Number.isInteger(last) && last > 0 && dayNumber(new Date()) - last < NUDGE_QUIET_DAYS;
+    } catch (_) { return false; }
   }
-  function today() {
-    const now = new Date();
-    return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-  }
-  function readTrial() {
-    try {
-      const [day, ...pages] = (localStorage.getItem(TRIAL_KEY) || '').split('|');
-      return day === today() ? pages.filter(Boolean) : [];
-    } catch (_) { return []; }
-  }
-  let trial = readTrial();
 
   const lang = () => (root.lang || '').toLowerCase().startsWith('ar') || /^\/ar(?:\/|$)/.test(location.pathname) ? 'ar' : 'en';
 
-  // Funnel counts for the owner: panel seen, free try started, sign-up or
-  // sign-in chosen. Sent only after the visitor allowed analytics, and only
-  // the kind of panel, where it was shown and the page language.
+  // Funnel counts for the owner: note or panel seen, sign-up or sign-in
+  // chosen. Sent only after the visitor allowed analytics, and only the kind
+  // of panel, where it was shown and the page language. Never on kids pages.
   const counted = new Set();
   function track(name, gate, surface, once = false) {
     try {
+      if (kidsPage()) return;
       if (window.JakhPrivacy?.analyticsAllowed?.() !== true) return;
       const key = `${name}|${gate}|${surface}`;
       if (once && counted.has(key)) return;
@@ -176,8 +159,7 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
   function panelMarkup(kind, count, id) {
     const copy = COPY[lang()];
     const body = kind === 'levels' ? copy.levelsBody(count) : copy[`${kind}Body`];
-    return `<span class="ra-gate-lock">${LOCK_ICON}</span>
-<h2 id="${id}">${copy[`${kind}Title`]}</h2>
+    return `${kind === 'save' ? '' : `<span class="ra-gate-lock">${LOCK_ICON}</span>\n`}<h2 id="${id}">${copy[`${kind}Title`]}</h2>
 <p>${body}</p>
 <div class="ra-gate-actions"><a class="ra-gate-primary" href="${accountHref(true)}">${copy.register}</a><a class="ra-gate-secondary" href="${accountHref(false)}">${copy.signIn}</a></div>`;
   }
@@ -194,10 +176,11 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
   // Guests get a clear way in from every page header. On phones it takes the
   // place of the Profile link; the form it opens also has a Sign in tab.
   // The label is "Sign up free", shortened to "Sign up" on small phones.
+  // Kids pages never ask for an account.
   function headerButton() {
     document.querySelectorAll('a.ra-signup').forEach(node => node.remove());
     const profile = document.querySelector('.site-utilities [data-site-profile]');
-    if (member || !profile) return;
+    if (member || !profile || kidsPage()) return;
     const link = document.createElement('a');
     link.className = 'ra-signup';
     link.href = accountHref(true);
@@ -263,37 +246,9 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
     root.classList.toggle('ra-guest', !member);
     homeNote();
     document.querySelectorAll('section.ra-gate[data-auto]').forEach(node => node.remove());
+    if (member) document.getElementById('raSaveNote')?.remove();
     headerButton();
-    const playArea = member ? null : document.querySelector(PLAY_AREAS.join(','));
-    const onTrial = !!playArea && trial.includes(here());
-    root.classList.toggle('ra-trial', onTrial);
     if (member) return;
-    if (playArea) {
-      const kind = document.body.classList.contains('kids-page') ? 'kids' : 'play';
-      const copy = COPY[lang()];
-      const section = panel(onTrial ? 'trial' : kind);
-      section.dataset.auto = '';
-      if (onTrial) {
-        section.innerHTML = `<p id="raGateTitle">${copy.trialNote} <a href="${accountHref(true)}">${copy.register}</a></p>`;
-      } else if (trial.length) {
-        const used = document.createElement('p');
-        used.className = 'ra-trial-used';
-        used.textContent = copy.trialUsed;
-        section.append(used);
-      } else {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'ra-gate-secondary ra-trial-btn';
-        button.textContent = copy[`${kind}Trial`];
-        button.addEventListener('click', startTrial);
-        section.querySelector('.ra-gate-actions').append(button);
-      }
-      track('gate_view', section.dataset.gate, 'panel', true);
-      // TV trivia redraws its own container, so the panel sits after it.
-      const redrawn = playArea.closest('#tvTrivia');
-      if (redrawn) redrawn.after(section);
-      else playArea.before(section);
-    }
     const lockedCards = document.querySelectorAll(LOCKED_CARDS);
     if (lockedCards.length) {
       const section = panel('levels', lockedCards.length, 'raLevelsGateTitle');
@@ -303,17 +258,44 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
     }
   }
 
-  // Games set themselves up while the page loads, so the chosen page is loaded
-  // again with its play area open. Without storage the try lasts for this visit.
-  function startTrial() {
-    track('gate_trial_start', document.body.classList.contains('kids-page') ? 'kids' : 'play', 'panel');
-    trial = [here(), otherLanguage()].filter(Boolean);
-    try {
-      localStorage.setItem(TRIAL_KEY, `${today()}|${trial.join('|')}`);
-      location.reload();
-    } catch (_) {
-      apply();
-    }
+  // After a guest has played a while, a small note offers a free account.
+  // It can be closed, it does not take focus, and once shown it stays away
+  // for a few days.
+  function saveNote() {
+    if (member || kidsPage() || nudgeResting() || document.getElementById('raSaveNote')) return;
+    const note = document.createElement('aside');
+    note.id = 'raSaveNote';
+    note.className = 'ra-gate';
+    note.dataset.gate = 'save';
+    note.setAttribute('aria-labelledby', 'raSaveNoteTitle');
+    note.innerHTML = panelMarkup('save', 0, 'raSaveNoteTitle');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'ra-gate-secondary';
+    close.textContent = COPY[lang()].close;
+    close.addEventListener('click', () => note.remove());
+    note.querySelector('.ra-gate-actions').append(close);
+    try { localStorage.setItem(NUDGE_KEY, String(dayNumber(new Date()))); } catch (_) {}
+    track('gate_view', 'save', 'note', true);
+    document.body.append(note);
+  }
+
+  let watching = false;
+  function watchPlay() {
+    if (watching || member || kidsPage() || nudgeResting() || !document.querySelector(PLAY_AREAS.join(','))) return;
+    watching = true;
+    const opened = Date.now();
+    let actions = 0;
+    const onAction = event => {
+      if (event?.target?.closest?.('.ra-gate, .site-header')) return;
+      actions += 1;
+      if (actions < NUDGE_ACTIONS || Date.now() - opened < NUDGE_DELAY_MS) return;
+      document.removeEventListener('pointerdown', onAction, true);
+      document.removeEventListener('keydown', onAction, true);
+      saveNote();
+    };
+    document.addEventListener('pointerdown', onAction, true);
+    document.addEventListener('keydown', onAction, true);
   }
 
   // Topic pages render their own cards; app.js passes the grid and the full
@@ -376,17 +358,21 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
     if (member) { try { sessionStorage.setItem(WELCOME_KEY, '1'); } catch (_) {} }
     if (member && returnToSender()) return;
     apply();
+    watchPlay();
     document.getElementById('raGateDialog')?.remove();
     document.getElementById('raLevelsGate')?.remove();
   }
 
-  window.raGate = Object.freeze({ member: () => member, prompt, levels, sync });
+  // Games may call offerSave() when a guest finishes a round, so the note
+  // follows a real finish rather than only a count of taps.
+  window.raGate = Object.freeze({ member: () => member, prompt, levels, sync, offerSave: saveNote });
 
   const style = document.createElement('style');
   style.textContent = STYLE;
   document.head.append(style);
   apply();
   welcome();
+  watchPlay();
 
   // A guest choosing a harder level on a topic page gets the prompt instead of an empty list.
   document.addEventListener('change', event => {
@@ -410,10 +396,11 @@ dialog.ra-gate::backdrop { background: rgba(50, 32, 22, .55); }
   });
 
   // Pages running the main app confirm the session themselves and call sync().
-  // Other pages ask only when a guest is looking at a locked play area, so
-  // hubs, collections and members' pages make no account request at all.
+  // Other pages ask only when a guest is on a game page, so a signed-in
+  // member whose browser has no hint is not offered an account there. Hubs,
+  // collections, kids pages and members' pages make no account request.
   const hasApp = [...document.scripts].some(script => /(?:^|\/)app\.(?:[a-f0-9]{16}\.)?js(?:\?|$)/.test(script.getAttribute('src') || ''));
-  if (hasApp || member || !document.querySelector('section.ra-gate[data-gate="play"], section.ra-gate[data-gate="kids"]')) return;
+  if (hasApp || member || kidsPage() || !document.querySelector(PLAY_AREAS.join(','))) return;
   let lastCheck = 0;
   try { lastCheck = Number(sessionStorage.getItem(CHECKED_KEY)) || 0; } catch (_) {}
   if (Date.now() - lastCheck < 60_000) return;

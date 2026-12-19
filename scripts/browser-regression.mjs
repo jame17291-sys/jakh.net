@@ -1168,7 +1168,7 @@ async function main() {
       }
     });
 
-    await runTest("guests are asked to register for games and for levels above Piece of Cake", async () => {
+    await runTest("guests play every game and are asked to register only for levels above Piece of Cake", async () => {
       const context = await createContext(browser, {
         viewport: { width: 390, height: 844 },
         serviceWorkers: "block",
@@ -1177,30 +1177,23 @@ async function main() {
       const page = await context.newPage();
       const assertNoPageErrors = trackPageErrors(page);
       try {
-        // Every kind of game shows the registration panel in place of the play area.
-        for (const [route, hidden, title] of [
-          ["/chess", "#chessBoard", "Create a free account to play"],
-          ["/sudoku", "#puzzle-mount", "Create a free account to play"],
-          ["/most-likely-to", "#party-app", "Create a free account to play"],
-          ["/daily", "#shuffleChallenge", "Create a free account to play"],
-          ["/ar/games/akshifha/", "#ak-game", "أنشئ حسابًا مجانيًا لتلعب"],
-          ["/kids-riddles/riddles/", ".kids-card-grid", "Ask a grown-up to create a free account"],
+        // Every kind of game is open to a guest, with no registration panel.
+        for (const [route, area] of [
+          ["/chess", "#chessBoard"],
+          ["/most-likely-to", "#party-app"],
+          ["/ar/games/akshifha/", "#ak-game"],
+          ["/kids-riddles/riddles/", ".kids-card-grid"],
         ]) {
           await page.goto(`${baseUrl}${route}`, { waitUntil: NAVIGATION_READY_EVENT });
-          const gate = page.locator("section.ra-gate");
-          await gate.waitFor({ state: "visible" });
-          assert.equal(await gate.locator("h2").textContent(), title, `${route}: gate title`);
-          await assertHiddenFromGuest(page, hidden, `${route}: play area is hidden for a guest`);
-          assert.equal(await page.locator("h1").first().isVisible(), true, `${route}: the page title stays readable`);
-          const box = await gate.boundingBox();
-          assert.ok(box && box.x >= -0.5 && box.x + box.width <= 390.5, `${route}: the panel fits a phone screen`);
+          await page.locator(area).first().waitFor({ state: "visible" });
+          assert.equal(await page.locator("section.ra-gate").count(), 0, `${route}: no registration panel`);
         }
-        assert.match(await page.locator("section.ra-gate a.ra-gate-primary").getAttribute("href"), /^\/mind-lab\?profile=1&signup=1&next=%2Fkids-riddles%2Friddles%2F$/u);
 
-        // The panel opens the registration form, not the sign-in form.
+        // The levels panel opens the registration form, not the sign-in form.
+        await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
         await page.locator("section.ra-gate a.ra-gate-primary").click();
         await page.locator('#tabRegister[aria-selected="true"]').waitFor({ state: "visible" });
-        assert.equal(new URL(page.url()).searchParams.get("next"), "/kids-riddles/riddles/");
+        assert.equal(new URL(page.url()).searchParams.get("next"), "/riddles");
 
         // Collection pages keep Piece of Cake open and lock the rest behind one panel.
         await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
@@ -1249,7 +1242,7 @@ async function main() {
         assert.equal(collection.visibleLocked, 0, "no harder card is shown to a guest");
         assert.ok(collection.open >= 5 && collection.visibleOpen === collection.open, "every Piece of Cake card stays open");
 
-        // Topic pages show Piece of Cake only, and a harder level or Quick Fire opens the prompt.
+        // Topic pages show Piece of Cake only, and a harder level opens the prompt.
         await page.goto(`${baseUrl}/math`, { waitUntil: NAVIGATION_READY_EVENT });
         await page.locator("#cardGrid .badge-difficulty").first().waitFor({ state: "visible" });
         await page.locator("#raLevelsGate").waitFor({ state: "visible" });
@@ -1264,37 +1257,30 @@ async function main() {
         assert.equal(await page.locator("#difficultySelect").inputValue(), "all");
         await dialog.locator("button.ra-gate-secondary").click();
         await dialog.waitFor({ state: "detached" });
-        await page.goto(`${baseUrl}/math?mode=quick-fire`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("dialog#raGateDialog").waitFor({ state: "visible" });
-        assert.equal(await page.locator("#timedQuizOverlay").evaluate(node => node.classList.contains("hidden")), true, "Quick Fire does not start for a guest");
 
-        // One free game a day: the chosen game opens, every other game stays locked.
-        await page.goto(`${baseUrl}/chess`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("section.ra-gate button.ra-trial-btn").click();
-        await page.locator("#chessBoard").waitFor({ state: "visible" });
-        assert.match(await page.locator('section.ra-gate[data-gate="trial"]').textContent(), /This is your free try for today/u);
-        assert.equal(await page.locator('section.ra-gate[data-gate="trial"] a').getAttribute("href"), "/mind-lab?profile=1&signup=1&next=%2Fchess");
-        await page.reload({ waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("#chessBoard").waitFor({ state: "visible" });
-        await page.goto(`${baseUrl}/sudoku`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator('section.ra-gate[data-gate="play"]').waitFor({ state: "visible" });
-        await assertHiddenFromGuest(page, "#puzzle-mount", "a second game stays locked");
-        assert.equal(await page.locator("section.ra-gate button.ra-trial-btn").count(), 0);
-        assert.equal(await page.locator("section.ra-gate .ra-trial-used").textContent(), "You have used today\u2019s free try.");
+        // Since 19 Dec 2026 guests play every game, Quick Fire, the Shuffle Challenge and the kids area.
+        await page.goto(`${baseUrl}/math?mode=quick-fire`, { waitUntil: NAVIGATION_READY_EVENT });
+        await page.locator("#timedQuizOverlay:not(.hidden)").waitFor({ state: "visible" });
+        assert.equal(await page.locator("dialog#raGateDialog").count(), 0, "Quick Fire starts for a guest");
+        for (const [path, selector] of [["/chess", "#chessBoard"], ["/sudoku", "#puzzle-mount"], ["/daily", "#shuffleChallenge"], ["/ar/games/chess/", "#chessBoard"]]) {
+          await page.goto(`${baseUrl}${path}`, { waitUntil: NAVIGATION_READY_EVENT });
+          await page.locator(selector).waitFor({ state: "visible" });
+          assert.equal(await page.locator('section.ra-gate[data-gate="play"], section.ra-gate[data-gate="kids"], section.ra-gate[data-gate="trial"]').count(), 0, `${path}: no registration wall`);
+        }
+        await page.goto(`${baseUrl}/kids-riddles/activities/kids-3-4-logic-01/`, { waitUntil: NAVIGATION_READY_EVENT });
+        await page.locator(".kids-detail-layout").waitFor({ state: "visible" });
+        assert.equal(await page.locator(".ra-gate").count(), 0, "the kids area asks for no account");
+        assert.equal(await page.locator(".site-utilities a.ra-signup").count(), 0, "kids pages carry no sign-up button");
         await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
         // Some engines report navigation before deferred scripts have run.
         await page.locator("section.ra-gate").waitFor({ state: "visible" });
-        await assertHiddenFromGuest(page, ".seo-qa-card.members-only", "the free try never opens harder levels");
-        // The Arabic page of the same game is the same free try.
-        await page.goto(`${baseUrl}/ar/games/chess/`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("#chessBoard").waitFor({ state: "visible" });
-        assert.match(await page.locator('section.ra-gate[data-gate="trial"]').textContent(), /هذه تجربتك المجانية لهذا اليوم/u);
+        await assertHiddenFromGuest(page, ".seo-qa-card.members-only", "harder levels stay for members");
 
         // Signing in is acknowledged once, on the next page; the home page greets a member.
         await page.evaluate(() => { localStorage.setItem("ra-member", "1"); sessionStorage.setItem("ra-welcome", "1"); localStorage.setItem("ra-shuffle-streak-v1", JSON.stringify({ v: 1, last: new Date().toLocaleDateString("en-CA"), count: 3, best: 3 })); });
         await page.goto(`${baseUrl}/`, { waitUntil: NAVIGATION_READY_EVENT });
         const welcomeNote = page.locator("main > .ra-welcome");
-        assert.equal(await welcomeNote.locator("span").textContent(), "Welcome! Every game and every level is now open to you.");
+        assert.equal(await welcomeNote.locator("span").textContent(), "Welcome! Every level is now open to you.");
         assert.equal(await page.locator(".ra-home-member").innerText(), "Welcome back. Your Shuffle Challenge streak: 3 days. Keep it going");
         assert.equal(await page.locator(".ra-home-member a").getAttribute("href"), "/daily");
         assert.equal(await page.locator(".site-utilities a.ra-signup").count(), 0);

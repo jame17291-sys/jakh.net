@@ -176,20 +176,19 @@ const ROUTES = [
   ["offline fallback", "/offline"],
 ];
 
-// Views that only a guest, a guest on the day's free try, or a member who has
+// Views that only a guest, a guest shown the sign-up note, or a member who has
 // just signed in can see. The main route list is audited as a returning member.
 const GATE_STATES = [
-  ["guest game panel", "/chess", { guest: true }, 'section.ra-gate[data-gate="play"] .ra-trial-btn'],
-  ["guest Arabic party game panel", "/ar/games/most-likely-to/", { guest: true }, 'section.ra-gate[data-gate="play"] .ra-trial-btn'],
-  ["guest kids activity panel", "/kids-riddles/activities/kids-3-4-logic-01/", { guest: true }, 'section.ra-gate[data-gate="kids"] .ra-trial-btn'],
+  ["guest open game", "/chess", { guest: true }, "#chessBoard"],
+  ["guest Arabic party game", "/ar/games/most-likely-to/", { guest: true }, "#party-app"],
+  ["guest kids activity", "/kids-riddles/activities/kids-3-4-logic-01/", { guest: true }, ".kids-detail-layout"],
+  ["guest sign-up note", "/chess", { guest: true, saveNote: true }, 'aside#raSaveNote[data-gate="save"]'],
+  ["guest Arabic sign-up note", "/ar/games/chess/", { guest: true, saveNote: true }, 'aside#raSaveNote[data-gate="save"]'],
   ["guest locked levels", "/riddles", { guest: true }, 'section.ra-gate[data-gate="levels"]'],
   ["guest Arabic locked levels", "/ar/alghaz/", { guest: true }, 'section.ra-gate[data-gate="levels"]'],
   ["guest topic levels", "/science", { guest: true }, "#raLevelsGate"],
   ["guest level prompt", "/science", { guest: true, pickLevel: "hard" }, "dialog#raGateDialog[open]"],
   ["guest Arabic level prompt", "/ar/topics/science/", { guest: true, pickLevel: "hard" }, "dialog#raGateDialog[open]"],
-  ["guest free try", "/chess", { guest: true, trial: ["/chess"] }, 'html.ra-trial section.ra-gate[data-gate="trial"]'],
-  ["guest Arabic free try", "/ar/games/most-likely-to/", { guest: true, trial: ["/ar/games/most-likely-to"] }, 'html.ra-trial section.ra-gate[data-gate="trial"]'],
-  ["guest free try used", "/reversi", { guest: true, trial: ["/chess"] }, "section.ra-gate .ra-trial-used"],
   ["member welcome and home streak", "/", { welcome: true, streak: 4 }, ".ra-welcome"],
   ["member Arabic welcome and home streak", "/ar/", { welcome: true, streak: 4 }, ".ra-welcome"],
 ];
@@ -199,10 +198,9 @@ const GATE_VIEWPORTS = [
   ["forced colors", { viewport: { width: 1280, height: 800 }, forcedColors: "active", reducedMotion: "reduce" }],
 ];
 
-async function configureContext(context, { shuffleState = "", ownerAdmin = false, guest = false, trial = null, welcome = false, streak = 0 } = {}) {
-  await context.addInitScript(({ shuffleRound, guest, trial, welcome, streak }) => {
+async function configureContext(context, { shuffleState = "", ownerAdmin = false, guest = false, welcome = false, streak = 0 } = {}) {
+  await context.addInitScript(({ shuffleRound, guest, welcome, streak }) => {
     const now = new Date();
-    if (trial) localStorage.setItem("ra-trial", [`${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`, ...trial].join("|"));
     if (welcome) sessionStorage.setItem("ra-welcome", "1");
     if (streak) {
       const pad = (value) => String(value).padStart(2, "0");
@@ -217,7 +215,7 @@ async function configureContext(context, { shuffleState = "", ownerAdmin = false
     }));
     localStorage.setItem("ra-member", guest ? "0" : "1");
     if (shuffleRound) localStorage.setItem("ra-shuffle-round-v1", JSON.stringify(shuffleRound));
-  }, { shuffleRound: SHUFFLE_STATES[shuffleState] || null, guest, trial, welcome, streak });
+  }, { shuffleRound: SHUFFLE_STATES[shuffleState] || null, guest, welcome, streak });
   if (ownerAdmin) {
     await context.route(/\/data\/catalog(?:\.[a-f0-9]{16})?\.json(?:\?.*)?$/u, async (route) => {
       await route.fulfill({
@@ -399,7 +397,7 @@ function formatViolations(label, violations) {
   }).join("\n");
 }
 
-async function auditRoute(context, baseUrl, label, route, { readySelector = "", pickLevel = "", alsoVisible = "" } = {}) {
+async function auditRoute(context, baseUrl, label, route, { readySelector = "", pickLevel = "", alsoVisible = "", saveNote = false } = {}) {
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -414,6 +412,11 @@ async function auditRoute(context, baseUrl, label, route, { readySelector = "", 
         select.value = level;
         select.dispatchEvent(new Event("change", { bubbles: true }));
       }, pickLevel);
+    }
+    if (saveNote) {
+      // The note normally follows a while of play; open it directly for the audit.
+      await page.waitForFunction(() => typeof window.raGate?.offerSave === "function");
+      await page.evaluate(() => window.raGate.offerSave());
     }
     if (readySelector) await page.locator(readySelector).first().waitFor({ state: "visible" });
     else if (/\/(?:ar\/)?daily\/?$/u.test(route)) await page.locator('.shuffle-setup [data-shuffle="start"]').waitFor({ state: 'visible' });
@@ -623,9 +626,10 @@ async function main() {
         await configureContext(gateContext, state);
         const label = `${stateLabel} (${viewportLabel})`;
         // The header sign-up button (guests) or the home welcome-back line (members) must be in the audited view.
-        const alsoVisible = state.guest ? "a.ra-signup" : ".ra-home-member";
-        rulesPassed += await auditRoute(gateContext, baseUrl, label, route, { readySelector, pickLevel: state.pickLevel, alsoVisible });
-        if (viewportLabel === "phone" && !state.pickLevel) await verifyReflow(gateContext, baseUrl, label, route, { readySelector });
+        // Kids pages never offer an account, so they carry no sign-up button.
+        const alsoVisible = state.guest ? (route.includes("/kids-riddles/") ? "" : "a.ra-signup") : ".ra-home-member";
+        rulesPassed += await auditRoute(gateContext, baseUrl, label, route, { readySelector, pickLevel: state.pickLevel, alsoVisible, saveNote: state.saveNote });
+        if (viewportLabel === "phone" && !state.pickLevel && !state.saveNote) await verifyReflow(gateContext, baseUrl, label, route, { readySelector });
         console.log(`PASS axe state: ${label}`);
         await gateContext.close();
       }

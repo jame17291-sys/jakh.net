@@ -8,7 +8,7 @@
       "en": "A mobile-first bilingual riddle and quiz website with curated categories, clear levels, and premium-ready challenge pages.",
       "ar": "منصة ألغاز واختبارات ثنائية اللغة مصممة للهاتف أولاً، مع تصنيفات منسقة ومستويات واضحة وصفحات جاهزة للتجربة المميزة."
     },
-    "totalQuestions": 3676
+    "totalQuestions": 3706
   },
   "sections": [
     {
@@ -1224,7 +1224,7 @@
       },
       "description": {
         "en": "Classic flip-card riddles with everyday objects, clever clues, and a balanced path from easy to very advanced.",
-        "ar": "يضم موضوع «ألغاز كلاسيكية» 108 أسئلة بالعربية والإنجليزية، ويتناول الأشياء والحياة اليومية، الأرقام والرموز، والطبيعة والعالم. اختر لغتك، واكشف الإجابات، وتابع نتيجتك."
+        "ar": "يضم موضوع «ألغاز كلاسيكية» 138 سؤالًا بالعربية والإنجليزية، ويتناول الأشياء والحياة اليومية، الأرقام والرموز، والطبيعة والعالم. اختر لغتك، واكشف الإجابات، وتابع نتيجتك."
       },
       "cluster": {
         "en": "Mind & Puzzles",
@@ -1233,11 +1233,11 @@
       "cluster_key": "mind",
       "emoji": "❓",
       "mode": "riddle",
-      "count": 108,
+      "count": 138,
       "difficultyCounts": {
-        "easy": 39,
-        "medium": 32,
-        "hard": 19,
+        "easy": 51,
+        "medium": 42,
+        "hard": 27,
         "very-advanced": 18
       },
       "href": "/classic-riddles",
@@ -1246,6 +1246,11 @@
         {
           "en": "Objects & Everyday Life",
           "ar": "الأشياء والحياة اليومية",
+          "count": 30
+        },
+        {
+          "en": "Ramadan & Eid",
+          "ar": "رمضان والعيد",
           "count": 30
         },
         {
@@ -1280,7 +1285,7 @@
         "story-mysteries",
         "true-crime"
       ],
-      "scorableQuestionCount": 85,
+      "scorableQuestionCount": 114,
       "reviewedQuestionCount": 0,
       "quickFireQuestionCount": 10
     },

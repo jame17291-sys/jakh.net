@@ -17,6 +17,7 @@ export const CONTENT_ADDITIONS_LEDGER = 'docs/content-review/content-additions-2
 export const LATER_CONTENT_ADDITIONS_LEDGERS = Object.freeze([
   'docs/content-review/content-additions-2026-11-27.json',
   'docs/content-review/content-corrections-2026-12-15.json',
+  'docs/content-review/content-additions-2026-12-19.json',
 ]);
 
 const repositoryFile = relative => new URL(`../${relative}`, import.meta.url);

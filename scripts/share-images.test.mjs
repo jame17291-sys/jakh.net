@@ -51,6 +51,8 @@ test("titles that the static build may rewrite are never drawn into an image", (
   assert.equal(titleCarriesPublishedTotals("أسئلة في 48 موضوعاً"), true);
   assert.equal(titleCarriesPublishedTotals("3,512 questions"), true);
   assert.equal(titleCarriesPublishedTotals("30 Flag Questions With Answers"), false);
+  assert.equal(titleCarriesPublishedTotals("Ramadan Riddles 2027 With Answers"), false, "a year is not a total");
+  assert.equal(titleCarriesPublishedTotals("3428 questions"), true);
   for (const entry of Object.values(manifest.pages)) assert.equal(titleCarriesPublishedTotals(entry.title), false, entry.title);
 });
 

@@ -125,6 +125,10 @@
       "image": "assets/share/ar-daily.4d45a0994905139e.jpg",
       "title": "تحدي الخلطة | ريدل أرابيا"
     },
+    "/ar/fawazir-ramadan/": {
+      "image": "assets/share/ar-fawazir-ramadan.4ed6d4c1cdc62fc5.jpg",
+      "title": "فوازير رمضان 2027 مع الحل: 30 لغزاً رمضانياً | ريدل أرابيا"
+    },
     "/ar/games/akshifha/": {
       "image": "assets/share/ar-games-akshifha.c70dd3412823ef68.jpg",
       "title": "اكشفها: اربط الأدلة واكتشف الحل | ريدل أرابيا"
@@ -1252,6 +1256,10 @@
     "/psychology-quiz": {
       "image": "assets/share/psychology-quiz.b859342a8b3683c1.jpg",
       "title": "30 Psychology Quiz Questions & Answers | Riddle Arabia"
+    },
+    "/ramadan-riddles": {
+      "image": "assets/share/ramadan-riddles.53048132f4d23e44.jpg",
+      "title": "Ramadan Riddles 2027 With Answers: 30 Fawazir | Riddle Arabia"
     },
     "/relationship-questions": {
       "image": "assets/share/relationship-questions.8f027e6912391075.jpg",

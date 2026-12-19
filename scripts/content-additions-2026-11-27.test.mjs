@@ -26,7 +26,11 @@ const catalog = read('data/catalog.json');
 const index = read('data/card-index.json');
 const held = new Set(read('docs/content-review/production-quarantine.json').categories.map(category => category.slug));
 const slugs = catalog.categories.map(category => category.slug);
-const current = readCurrentTopicFile(CATEGORY);
+// Cards that later ledgers appended (the 2026-12-19 Ramadan riddles) are taken
+// out, so this checks the topic as these additions left it.
+const laterLedgers = readLaterContentAdditionsLedgers().slice(LATER_CONTENT_ADDITIONS_LEDGERS.indexOf(LEDGER) + 1);
+const laterAdded = new Set(laterLedgers.flatMap(later => later.added.filter(entry => entry.category === CATEGORY).map(entry => entry.id)));
+const current = readCurrentTopicFile(CATEGORY).filter(card => !laterAdded.has(card.id));
 const before = readTopicFile(CATEGORY);
 const addedIds = new Set(ledger.added.map(entry => entry.id));
 
@@ -64,6 +68,7 @@ test('the 2026-11-27 riddle additions are recorded, pending review, and only app
   // topic files as these additions left them.
   const laterCorrections = readLaterContentAdditionsLedgers().slice(LATER_CONTENT_ADDITIONS_LEDGERS.indexOf(LEDGER) + 1).reverse();
   const asLeftByThisLedger = slug => laterCorrections.reduce((cards, later) => {
+    cards = cards.filter(card => !later.added.some(entry => entry.id === card.id));
     const changes = new Map((later.changes || []).filter(entry => entry.category === slug).map(entry => [entry.id, entry]));
     return cards.map(card => (changes.has(card.id) ? beforeAdditionsChange(card, changes.get(card.id)) : card));
   }, readCurrentTopicFile(slug));
@@ -119,7 +124,7 @@ test('card totals, the topic size and its catalog description follow the additio
   let publicCards = 0;
   let sourceCards = 0;
   for (const slug of slugs) {
-    const size = readCurrentTopicFile(slug).length;
+    const size = readCurrentTopicFile(slug).filter(card => !laterAdded.has(card.id)).length;
     sourceCards += size;
     if (!held.has(slug)) publicCards += size;
   }
@@ -130,12 +135,14 @@ test('card totals, the topic size and its catalog description follow the additio
   assert.deepEqual(ledger.topics, [{ slug: CATEGORY, before: counts(before), after: counts(current) }]);
   assert.equal(current.length, 108);
   const meta = catalog.categories.find(category => category.slug === CATEGORY);
-  assert.equal(meta.count, 108);
+  assert.equal(meta.count, 108 + laterAdded.size);
   const [change] = ledger.descriptionChanges;
   assert.equal(change.slug, CATEGORY);
-  assert.deepEqual(meta.description, change.description, 'the recorded description is live');
+  // A later ledger may change the description again; it records this one as its previous value.
+  const laterChange = laterLedgers.flatMap(later => later.descriptionChanges || []).find(entry => entry.slug === CATEGORY);
+  assert.deepEqual(laterChange ? laterChange.previous : meta.description, change.description, 'the recorded description was live');
   assert.match(change.previous.ar, / 70 سؤالًا /u);
-  assert.match(meta.description.ar, / 108 أسئلة /u, 'the Arabic description states the new size');
+  assert.match(change.description.ar, / 108 أسئلة /u, 'the Arabic description stated the new size');
 });
 
 test('every new card is featured exactly once, on the collection the ledger names', () => {

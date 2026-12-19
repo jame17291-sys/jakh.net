@@ -1,9 +1,10 @@
 # Riddle Arabia: free-first launch and growth
 
-> **Partly superseded on 2026-11-17.** The owner decided that playing any game and seeing
-> questions above Piece of Cake needs a free account (`docs/ACCOUNT-GATE.md`). Everything
-> here about guests having every level and game without an account is historical. The site
-> remains free of charge; no paid tier was introduced.
+> **Partly superseded on 2026-11-17 and 2026-12-19.** Since 17 Nov 2026 questions above
+> Piece of Cake need a free account. Since 19 Dec 2026 every game, Quick Fire, Battle, the
+> Shuffle Challenge and Kids Learning & Play are open to guests again, and a skippable note
+> offers an account after play (`docs/ACCOUNT-GATE.md`). The site remains free of charge;
+> no paid tier was introduced.
 
 Decision date: 2026-09-16. This supersedes suggestions to introduce paid packs,
 subscriptions, or paid hosting. The owner wants a free site, audience growth,

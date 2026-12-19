@@ -3,6 +3,10 @@
 The kids hub is a dedicated static learning experience at `/kids-riddles` and
 `/ar/topics/kids-riddles/`. It does not load the generic quiz application.
 
+Since 19 Dec 2026 (owner decision) the kids area needs no account: no sign-up panel,
+note or header button, no account request, and optional analytics never loads on kids
+pages. See `docs/ACCOUNT-GATE.md`.
+
 ## Authoring and generation
 
 - The five activity sources listed in `data/kids/inventory.json` contain 480

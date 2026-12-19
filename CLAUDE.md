@@ -43,13 +43,14 @@ Riddle Arabia is unrelated to the owner's JAKH ERP/Odoo project.
   cards and interface copy use clear Modern Standard Arabic (the owner reversed the
   everyday-dialect style on 25 Oct 2026). See `docs/content-review/ARABIC-STYLE-GUIDE.md`. Keep the
   cream / terracotta / hourglass identity unless the owner asks otherwise.
-- Since 17 Nov 2026 (owner decision) a free account is required to play any game, Kids
-  Learning & Play included, and to see questions above Piece of Cake. Guests still see every
-  Piece of Cake card and all page text, and may open one game or kids activity a day as a
-  free try. `account-gate.js` (loaded on every page after
-  `site-navigation.js`) hides play areas and `.members-only` cards and shows a registration
-  panel; `app.js` filters topic cards with `isGuest()`. It is a browser-side prompt, not a
-  security boundary: the question bank stays public data. See `docs/ACCOUNT-GATE.md`. Do not
+- Play first, sign up later (owner decision, 19 Dec 2026, replacing the 17 Nov game wall):
+  guests play every game, Quick Fire, Battle, the Shuffle Challenge and Kids Learning & Play
+  without an account. Questions above Piece of Cake still need a free account (since 17 Nov
+  2026). After a guest has played a while, or finishes a Shuffle round, `account-gate.js`
+  shows one skippable note offering a free account. Kids pages never ask for an account,
+  show no sign-up button and never load analytics. `app.js` filters topic cards with
+  `isGuest()`. It is a browser-side prompt, not a security boundary: the question bank stays
+  public data. See `docs/ACCOUNT-GATE.md`. Do not
   add paid services, paid tiers or external speech APIs without an owner decision. Hosting
   stays zero-cost.
 - Already built (do not re-propose as new): 48 public topics (merged from 51 on 25 Oct 2026), Quick Fire, server-checked

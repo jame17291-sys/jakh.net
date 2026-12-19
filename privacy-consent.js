@@ -146,9 +146,10 @@
 
   function loadAnalytics() {
     // Friendship quizzes contain nicknames, scores and private invitation
-    // URLs, and an invite link carries a room code. A saved analytics choice
+    // URLs, and an invite link carries a room code. Kids Learning & Play is
+    // for children, so it collects nothing at all. A saved analytics choice
     // still applies to other site pages.
-    if (document.body?.dataset?.partyGame === 'knowMe' || carriesRoomInvite()) {
+    if (document.body?.dataset?.partyGame === 'knowMe' || document.body?.classList?.contains('kids-page') || carriesRoomInvite()) {
       window[ANALYTICS_DISABLE_KEY] = true;
       return;
     }

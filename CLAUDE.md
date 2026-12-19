@@ -56,6 +56,9 @@ Riddle Arabia is unrelated to the owner's JAKH ERP/Odoo project.
   scoring, leaderboard, Battle rooms, Kids Learning & Play (480 activities), Akshifha, puzzle and
   word games, board games, Most Likely To, How Well Do You Know Me, Friendship Court, Panic Mode,
   Secret Word Impostor, accounts/privacy, admin workspace with Content Studio and Autopilot.
+- Riddle of the day (`riddle-of-the-day.js`, home pages only, since 19 Dec 2026): one Classic
+  Riddles card a day for everyone (easy to hard), turning at midnight Mecca time, with a
+  WhatsApp share that sends the question and a link, never the answer. Nothing is stored.
 - Shuffle Challenge (at `/daily` and `/ar/daily/`) replaced the old one-question Daily Challenge:
   10 random cards from 10 different public topics at a chosen level. Logic in
   `shuffle-challenge-engine.js`, page module `shuffle-challenge.js`, styles `shuffle-challenge.css`.

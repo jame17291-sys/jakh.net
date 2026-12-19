@@ -113,7 +113,7 @@ export const FINGERPRINT_SOURCE_PATHS = Object.freeze([
   ...PUZZLE_ASSETS,
   ...PARTY_ASSETS,
   "/app.js",
-  "/site-navigation.js", "/account-gate.js",
+  "/site-navigation.js", "/account-gate.js", "/riddle-of-the-day.js",
   "/akshifha.js",
   "/akshifha-engine.js",
   "/akshifha-cases.js",
@@ -145,7 +145,7 @@ const HTML_FINGERPRINT_SOURCE_PATHS = new Set([
   "/puzzle-room.js",
   "/puzzle-room.css",
   "/app.js",
-  "/site-navigation.js", "/account-gate.js",
+  "/site-navigation.js", "/account-gate.js", "/riddle-of-the-day.js",
   "/akshifha.js",
   "/akshifha.css",
   "/styles.css",
@@ -1249,6 +1249,16 @@ export async function buildStaticSite({
       rewritten = replaceQuotedUrl(rewritten, dependency, fingerprints[dependency]).value;
     }
     addFingerprint("/kids-learning.js", Buffer.from(rewritten, "utf8"));
+  }
+
+  // The home page's riddle of the day reads the published Classic Riddles
+  // payload, so pin it to this release's copy.
+  const riddleDaySource = sourceBytes.get("riddle-of-the-day.js");
+  if (riddleDaySource) {
+    const dependency = "/data/classic-riddles.json";
+    invariant(fingerprints[dependency], `Riddle of the day requires ${dependency}`);
+    const rewritten = replaceQuotedUrl(riddleDaySource.toString("utf8"), dependency, fingerprints[dependency]).value;
+    addFingerprint("/riddle-of-the-day.js", Buffer.from(rewritten, "utf8"));
   }
 
   const searchSource = sourceBytes.get("search-leaderboard.js");

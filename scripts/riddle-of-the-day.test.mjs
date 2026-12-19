@@ -35,12 +35,13 @@ test('the day turns at midnight Mecca time and riddle #1 is 19 December 2026', (
 test('everyone gets the same riddle, it changes every day and skips the expert level', () => {
   const api = load();
   const first = api.dayNumber(Date.UTC(2026, 11, 19, 12));
-  const playable = cards.filter(card => card.difficulty !== 'very-advanced');
+  const playable = cards.filter(card => card.difficulty !== 'very-advanced' && card.subcategory?.en !== 'Ramadan & Eid');
   const seen = new Set();
   for (let day = first; day < first + playable.length; day += 1) {
     const card = api.pick(cards, day);
     assert.ok(card, `day ${day} has a riddle`);
     assert.notEqual(card.difficulty, 'very-advanced');
+    assert.notEqual(card.subcategory?.en, 'Ramadan & Eid', 'Ramadan riddles stay on their own page');
     assert.equal(api.pick(JSON.parse(JSON.stringify(cards)).reverse(), day).id, card.id, 'the pick does not depend on file order');
     seen.add(card.id);
   }

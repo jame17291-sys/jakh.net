@@ -55,6 +55,13 @@
         "tv-shows-trivia-821"
       ],
       "reason": "Reviewed in the 2026-10-25 phase-2 pass: each asks when its own show traditionally aired (Bab Al-Hara and Maraya). Different shows in separate TV banks; the shared answer, Ramadan, is not a repeated fact."
+    },
+    {
+      "ids": [
+        "classic-riddles-146",
+        "classic-riddles-149"
+      ],
+      "reason": "Reviewed in the 2026-12-19 Ramadan riddles: one asks for the sunset meal (iftar), the other for the cannon that announces it. Different answers; the shared words are the Ramadan setting."
     }
   ]
 }

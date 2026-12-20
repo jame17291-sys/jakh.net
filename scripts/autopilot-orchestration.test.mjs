@@ -573,7 +573,7 @@ test('automatic API release requires the exact live maintenance predecessor and 
     ok: true, service: 'jakh-api', workerVersionId: version, schema: '11', targetSchema: '11', compatibleSchemas: ['8', '9', '10', '11'],
     features: { registration: true, accountRecovery: true, accountDeletion: true, contentStudio: true, adminMfa: true, agentKeys: true, timedSuspensions: true },
     contentPublication: { state: 'safety-quarantine-active', quarantinedCategories: [...quarantine.categorySlugs],
-      quarantinedQuestions: quarantine.manifest.totalCards, publicQuestions: 3398, manifestSha256: quarantine.policySha256 },
+      quarantinedQuestions: quarantine.manifest.totalCards, publicQuestions: 3428, manifestSha256: quarantine.policySha256 },
   };
   const receipt = { authorized: true, stage: 'api', run: { sourceSha: NEXT } };
   const calls = [];

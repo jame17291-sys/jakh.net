@@ -27,8 +27,8 @@ function manifest() {
     publication: {
       state: "safety-quarantine-active",
       policySha256: API_RELEASE_CONTRACT.contentPublication.manifestSha256,
-      fullQuestions: 3_676,
-      publicQuestions: 3_398,
+      fullQuestions: 3_706,
+      publicQuestions: 3_428,
       quarantinedQuestions: 278,
       publicCategories: 48,
       quarantinedCategories: [...API_RELEASE_CONTRACT.contentPublication.quarantinedCategories],

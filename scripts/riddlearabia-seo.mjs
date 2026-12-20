@@ -1293,6 +1293,69 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     ],
   },
   {
+    key: "ramadan-riddles",
+    // New seasonal collection on 2026-12-19 (owner request): thirty new Classic Riddles cards
+    // (classic-riddles-142 to -171, subtopic Ramadan & Eid), one for each night of the month,
+    // easy to hard. Ramadan 2027 is expected to start around 8 February 2027; the page should be
+    // indexed well before then.
+    sitemapGeneration: "collections-2026-12",
+    lastModified: "2026-12-19",
+    paths: { en: "/ramadan-riddles", ar: "/ar/fawazir-ramadan/" },
+    // A seasonal page (2026-12-19): every Ramadan riddle is open to guests, whatever its level.
+    openToAll: true,
+    titles: {
+      en: "Ramadan Riddles 2027 With Answers: 30 Fawazir | Riddle Arabia",
+      ar: "فوازير رمضان 2027 مع الحل: 30 لغزاً رمضانياً | ريدل أرابيا",
+    },
+    descriptions: {
+      en: "30 Ramadan riddles with answers in English and Arabic, one for every night: lanterns, dates, qatayef, the dawn drummer and Eid, from easy to hard.",
+      ar: "فوازير رمضان 2027 مع الحل بالعربية والإنجليزية: 30 لغزاً عن الفانوس والتمر والقطايف والمسحّراتي والعيد، من السهل إلى الصعب. لغز لكل ليلة من ليالي الشهر.",
+    },
+    eyebrow: { en: "One riddle for every night", ar: "لغز لكل ليلة" },
+    headings: { en: "Ramadan riddles with answers", ar: "فوازير رمضان مع الحل" },
+    introductions: {
+      en: "Fawazir, the riddles families share during Ramadan, are part of the month for many homes. Here are thirty of them, one for every night. They start with easy ones about the lantern, dates and the iftar table, then move to number and logic riddles about suhoor alarms, Eid money and lantern sellers. Read each one in English or Arabic, guess, then open the answer.",
+      ar: "الفوازير، أي الألغاز التي تتبادلها العائلات في رمضان، جزء من أجواء الشهر في بيوت كثيرة. إليك ثلاثين فزّورة، واحدة لكل ليلة. تبدأ بألغاز سهلة عن الفانوس والتمر ومائدة الإفطار، ثم تنتقل إلى ألغاز أرقام ومنطق عن منبّه السحور والعيدية وبائع الفوانيس. اقرأ كل لغز بالعربية أو الإنجليزية، وخمّن الحل، ثم اكشف الإجابة.",
+    },
+    guidance: {
+      en: "Try one riddle after iftar each night and let everyone at the table guess before anyone opens the answer. Keep a pencil nearby for the number riddles near the end. Ramadan 2027 is expected to begin around 8 February 2027, depending on the sighting of the new moon.",
+      ar: "جرّبوا لغزاً واحداً بعد الإفطار كل ليلة، ودعوا كل من على المائدة يخمّن قبل أن يكشف أحد الحل. أبقوا قلماً قريباً لألغاز الأرقام في آخر القائمة. ومن المتوقّع أن يبدأ رمضان 2027 نحو 8 فبراير 2027، بحسب رؤية الهلال.",
+    },
+    subjects: { en: ["Ramadan riddles", "Fawazir", "Riddles", "Logic"], ar: ["فوازير رمضان", "ألغاز رمضان", "ألغاز", "منطق"] },
+    cards: [
+      ["classic-riddles", "classic-riddles-142"],
+      ["classic-riddles", "classic-riddles-143"],
+      ["classic-riddles", "classic-riddles-144"],
+      ["classic-riddles", "classic-riddles-145"],
+      ["classic-riddles", "classic-riddles-146"],
+      ["classic-riddles", "classic-riddles-147"],
+      ["classic-riddles", "classic-riddles-148"],
+      ["classic-riddles", "classic-riddles-149"],
+      ["classic-riddles", "classic-riddles-150"],
+      ["classic-riddles", "classic-riddles-151"],
+      ["classic-riddles", "classic-riddles-152"],
+      ["classic-riddles", "classic-riddles-153"],
+      ["classic-riddles", "classic-riddles-154"],
+      ["classic-riddles", "classic-riddles-155"],
+      ["classic-riddles", "classic-riddles-156"],
+      ["classic-riddles", "classic-riddles-157"],
+      ["classic-riddles", "classic-riddles-158"],
+      ["classic-riddles", "classic-riddles-159"],
+      ["classic-riddles", "classic-riddles-160"],
+      ["classic-riddles", "classic-riddles-161"],
+      ["classic-riddles", "classic-riddles-162"],
+      ["classic-riddles", "classic-riddles-163"],
+      ["classic-riddles", "classic-riddles-164"],
+      ["classic-riddles", "classic-riddles-165"],
+      ["classic-riddles", "classic-riddles-166"],
+      ["classic-riddles", "classic-riddles-167"],
+      ["classic-riddles", "classic-riddles-168"],
+      ["classic-riddles", "classic-riddles-169"],
+      ["classic-riddles", "classic-riddles-170"],
+      ["classic-riddles", "classic-riddles-171"],
+    ],
+  },
+  {
     key: "brain-games",
     // Game names changed on 2026-10-25 (see site-worker/src/seo-route-migrations.js).
     // Search title and description rewritten for click-through on 2026-11-08.

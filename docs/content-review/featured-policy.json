@@ -5,7 +5,7 @@
     "riddles": { "cardCount": 50, "sourceCategories": ["classic-riddles"], "minSubcategories": 3 },
     "arabic-riddles": { "cardCount": 30, "sourceCategories": ["classic-riddles"], "minSubcategories": 3 },
     "logic-puzzles": { "cardCount": 30, "sourceCategories": ["logic-puzzles"], "minSubcategories": 2 },
-    "kids-riddles": { "cardCount": 24, "sourceCategories": ["kids-riddles"], "minSubcategories": 2 },
+    "kids-riddles": { "cardCount": 40, "sourceCategories": ["kids-riddles"], "minSubcategories": 2 },
     "general-knowledge": { "cardCount": 30, "minSourceCategories": 6 },
     "arabia-quiz": { "cardCount": 30, "sourceCategories": ["middle-east-history"], "minSubcategories": 3 },
     "spacetoon-nostalgia": { "cardCount": 8, "sourceCategories": ["ayam-tayebeen"], "minSubcategories": 1 },
@@ -21,7 +21,8 @@
     "anime-quiz": { "cardCount": 30, "sourceCategories": ["anime"], "minSubcategories": 3 },
     "tv-quiz": { "cardCount": 30, "sourceCategories": ["tv-shows-trivia"], "minSubcategories": 3 },
     "psychology-quiz": { "cardCount": 30, "sourceCategories": ["psychology"], "minSubcategories": 3 },
-    "ramadan-riddles": { "cardCount": 30, "sourceCategories": ["classic-riddles"], "minSubcategories": 1 }
+    "ramadan-riddles": { "cardCount": 30, "sourceCategories": ["classic-riddles"], "minSubcategories": 1 },
+    "story-riddles": { "cardCount": 40, "sourceCategories": ["story-mysteries"], "minSubcategories": 3 }
   },
   "holds": [
     {

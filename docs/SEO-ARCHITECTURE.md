@@ -5,7 +5,7 @@ catalogue dump and it does not publish pagination pages for every topic.
 
 ## Indexable pages
 
-The source of truth is `scripts/riddlearabia-seo.mjs`. It defines twenty original
+The source of truth is `scripts/riddlearabia-seo.mjs`. It defines twenty-two original
 bilingual experiences:
 
 - Riddles
@@ -20,6 +20,8 @@ bilingual experiences:
 - Science trivia, Geography quiz, Football quiz, Flags quiz (added 2026-11-09)
 - History quiz, Animal quiz, Space quiz, Anime quiz (added 2026-11-09, round three)
 - TV quiz, Psychology quiz (added 2026-11-18, round four)
+- Ramadan riddles (added 2026-12-19)
+- Story riddles (added 2026-12-21)
 - Brain games
 
 Each experience has its own bilingual copy, purpose, canonical pair, reciprocal
@@ -29,7 +31,7 @@ ordered from easy to hard: `/riddles` with `/ar/alghaz/` has 50 and
 `/arabic-riddles` with `/ar/alghaz-arabiya/` has 30. Hard riddles features 50 and
 Math riddles 60 (both grew on 2026-11-27, see below). Logic puzzles, general
 knowledge, Arabia history, Science, Geography, Football, Flags, History,
-Animals, Space, Anime, TV shows and Psychology feature 30, kids riddles 24, and the Spacetoon quiz eight. Math riddles draws on the Math topic; Hard riddles draws on
+Animals, Space, Anime, TV shows and Psychology feature 30, kids riddles 40, story riddles 40, and the Spacetoon quiz eight. Math riddles draws on the Math topic; Hard riddles draws on
 the Classic Riddles and Logic Puzzles cards that the two riddle pairs and the
 logic collection do not already feature. Each collection's "Keep exploring"
 section links the next three collections in list order, so every collection is
@@ -47,7 +49,7 @@ pages the sitemap lists 1,200 canonical URLs (112 core pages plus 1,088 kids
 pages); `sitemap.xml` contains only indexable canonicals. Pages added after a
 release carry a `sitemapGeneration` tag listed in `COLLECTION_GENERATIONS` in
 `scripts/monitor-production.mjs` (`collections-2026-11`, `collections-2026-11b`,
-`collections-2026-11c`, `collections-2026-11d`).
+`collections-2026-11c`, `collections-2026-11d`, `collections-2026-12`, `collections-2026-12b`).
 Each generation's inventory is an accepted exact-version release baseline, so a
 release that adds the next generation proves the previous one while the candidate
 must publish the full inventory. To add pages: tag them with a new generation and
@@ -116,6 +118,26 @@ its level, and it declares `isAccessibleForFree: true`. The cards are recorded i
 `docs/content-review/content-additions-2026-12-19.json`, stay pending review and
 were written and checked by AI only. A year in a page title (2020 to 2039) is
 not a published total, so such a page keeps its own link preview image.
+
+## Riddle hubs (2026-12-21)
+
+The research plan of 19 Dec 2026 asked for Arabic riddle hub pages, one per search family, each
+with 30 to 100 riddles, answers in the HTML, a visible update date and heavy links between hubs.
+Seven riddle hubs already existed (riddles, Arabic, logic, kids, maths, hard, Ramadan), so this
+change built on them instead of adding near-duplicates:
+
+- Story riddles (`/story-riddles`, `/ar/alghaz-qissiya/`): a new hub with 40 of the 48 Story
+  Mysteries cards, which no collection featured before. No new cards were written.
+- Kids riddles (`/family-riddles`, `/ar/alghaz-atfal/`): 24 to all 40 Kids Riddles cards, and
+  marked `openToAll`, because kids pages never ask for an account. Titles changed only in counts.
+- Every riddle collection (the eight in `RIDDLE_COLLECTION_KEYS`) now shows "آخر تحديث / Updated"
+  with its `lastModified` date, carries the same date as `dateModified` in its structured data, and
+  ends with a "More riddles with answers" block that links every other riddle collection. Bump
+  `lastModified` whenever such a page's text, links or counts change, since the date is visible.
+
+Families such as funny or religious riddles would need new cards, because the Classic Riddles
+topic has no unfeatured cards left; they are not part of this change. Compare Search Console
+indexing and positions for these pages about four weeks after Google re-crawls them.
 
 ## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026)
 

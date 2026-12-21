@@ -22,7 +22,7 @@ const seoPairs = [
   ['science-trivia', 'asila-ilmiya'], ['geography-quiz', 'asila-jughrafiya'], ['football-quiz', 'asila-kurat-alqadam'], ['flags-quiz', 'alam-alduwal'],
   ['history-quiz', 'asila-tarikhiya'], ['animal-quiz', 'asila-an-alhayawanat'], ['space-quiz', 'asila-an-alfadaa'], ['anime-quiz', 'asila-anime'],
   ['tv-quiz', 'asila-musalsalat'], ['psychology-quiz', 'asila-ilm-alnafs'],
-  ['ramadan-riddles', 'fawazir-ramadan'],
+  ['ramadan-riddles', 'fawazir-ramadan'], ['story-riddles', 'alghaz-qissiya'],
 ];
 export const GENERATED_OUTPUTS = Object.freeze([
   'data/catalog.json', 'data/search-index.json', 'data/search-index.en.json', 'data/search-index.ar.json',

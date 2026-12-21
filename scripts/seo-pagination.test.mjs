@@ -125,13 +125,14 @@ function sitemapEntries() {
   });
 }
 
-test("the public SEO surface is twenty-one original bilingual Riddle Arabia experiences", () => {
+test("the public SEO surface is twenty-two original bilingual Riddle Arabia experiences", () => {
   // Eight editorial experiences, plus Math riddles and Hard riddles (2026-11-08, #186), plus
   // Science, Geography, Football and Flags (2026-11-09, roadmap phase 3, #200), plus History,
   // Animals, Space and Anime (2026-11-09, round three), plus TV shows and Psychology
-  // (2026-11-18, round four), plus the seasonal Ramadan riddles (2026-12-19). Every further
+  // (2026-11-18, round four), plus the seasonal Ramadan riddles (2026-12-19), plus Story
+  // riddles (2026-12-21, riddle hubs). Every further
   // page is a deliberate addition here.
-  assert.equal(RIDDLE_ARABIA_SEO_PAGES.length, 21, "the experience architecture must stay compact and intentional");
+  assert.equal(RIDDLE_ARABIA_SEO_PAGES.length, 22, "the experience architecture must stay compact and intentional");
   const titles = { en: new Set(), ar: new Set() };
 
   for (const experience of RIDDLE_ARABIA_SEO_PAGES) {

@@ -52,7 +52,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // for its main Arabic searches. The topic had no unfeatured riddles left.
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
-    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/riddles", ar: "/ar/alghaz/" },
     titles: {
       en: "50 Riddles With Answers, Easy to Hard | Riddle Arabia",
@@ -135,7 +136,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; source-link counts on 2026-11-27.
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
-    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/arabic-riddles", ar: "/ar/alghaz-arabiya/" },
     titles: {
       en: "30 Arabic Riddles With Answers (English Too) | Riddle Arabia",
@@ -196,7 +198,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/logic-challenges", ar: "/ar/alghaz-mantiq/" },
     titles: {
       en: "30 Logic Puzzles & Brain Teasers With Answers | Riddle Arabia",
@@ -259,21 +262,25 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
-    lastModified: { en: "2026-11-18", ar: "2026-12-08" },
+    // Expanded from 24 to all 40 Kids Riddles cards on 2026-12-21 (riddle hubs), easy to hard, and
+    // opened to every visitor whatever the level, because kids pages never ask for an account.
+    // Titles and descriptions changed only in their counts; the introduction gained the animal riddles.
+    lastModified: "2026-12-21",
     paths: { en: "/family-riddles", ar: "/ar/alghaz-atfal/" },
+    openToAll: true,
     titles: {
-      en: "24 Easy Riddles for Kids With Answers | Riddle Arabia",
-      ar: "ألغاز للأطفال مع الحل: 24 لغزاً سهلاً | ريدل أرابيا",
+      en: "40 Easy Riddles for Kids With Answers | Riddle Arabia",
+      ar: "ألغاز للأطفال مع الحل: 40 لغزاً سهلاً | ريدل أرابيا",
     },
     descriptions: {
-      en: "24 easy riddles for kids with answers in Arabic and English: a crayon, a lamp, a pair of socks, then simple counting puzzles. Free for families and classrooms.",
-      ar: "ألغاز للأطفال مع الحل، سهلة وممتعة: قلم شمع ومصباح وزوج من الجوارب، ثم ألغاز عدّ بسيطة. 24 لغزاً يقرؤها الكبار ويتسابق الصغار إلى حلّها في البيت أو الصف.",
+      en: "40 easy riddles for kids with answers in Arabic and English: a crayon, a lamp, a pair of socks, then simple counting puzzles. Free for families and classrooms.",
+      ar: "ألغاز للأطفال مع الحل، سهلة وممتعة: قلم شمع ومصباح وزوج من الجوارب، ثم ألغاز عدّ بسيطة. 40 لغزاً يقرؤها الكبار ويتسابق الصغار إلى حلّها في البيت أو الصف.",
     },
     eyebrow: { en: "Share the guess", ar: "شارك التخمين" },
     headings: { en: "Riddles for kids", ar: "ألغاز للأطفال مع الحل" },
     introductions: {
-      en: "These clues invite children to look closely at the world they already know: a crayon, a lamp, a calendar, or a pair of socks. Later clues add simple counting and number puzzles for older children. Adults can read the clue while everyone races to a guess.",
-      ar: "تدعو هذه التلميحات الأطفال إلى النظر جيداً في عالمهم المألوف: قلم شمع أو مصباح أو تقويم أو زوج من الجوارب، ثم تأتي ألغاز عدّ وأرقام بسيطة للأطفال الأكبر سناً. يمكن للكبار قراءة التلميح بينما يتسابق الجميع إلى التخمين.",
+      en: "These clues invite children to look closely at the world they already know: a crayon, a lamp, a calendar, or a pair of socks, then animals of the desert and the sea. Later clues add simple counting and number puzzles for older children. Adults can read the clue while everyone races to a guess.",
+      ar: "تدعو هذه التلميحات الأطفال إلى النظر جيداً في عالمهم المألوف: قلم شمع أو مصباح أو تقويم أو زوج من الجوارب، ثم حيوانات الصحراء والبحر، ثم تأتي ألغاز عدّ وأرقام بسيطة للأطفال الأكبر سناً. يمكن للكبار قراءة التلميح بينما يتسابق الجميع إلى التخمين.",
     },
     guidance: {
       en: "Give everyone time to answer, celebrate unusual guesses, and reveal the answer together rather than treating it like a test.",
@@ -287,16 +294,28 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
       ["kids-riddles", "kids-riddles-004"],
       ["kids-riddles", "kids-riddles-005"],
       ["kids-riddles", "kids-riddles-006"],
+      ["kids-riddles", "kids-riddles-007"],
       ["kids-riddles", "kids-riddles-008"],
       ["kids-riddles", "kids-riddles-009"],
       ["kids-riddles", "kids-riddles-010"],
+      ["kids-riddles", "kids-riddles-015"],
+      ["kids-riddles", "kids-riddles-020"],
+      ["kids-riddles", "kids-riddles-030"],
+      ["kids-riddles", "kids-riddles-031"],
+      ["kids-riddles", "kids-riddles-011"],
       ["kids-riddles", "kids-riddles-012"],
       ["kids-riddles", "kids-riddles-013"],
       ["kids-riddles", "kids-riddles-014"],
-      ["kids-riddles", "kids-riddles-015"],
+      ["kids-riddles", "kids-riddles-016"],
       ["kids-riddles", "kids-riddles-017"],
-      ["kids-riddles", "kids-riddles-019"],
+      ["kids-riddles", "kids-riddles-018"],
       ["kids-riddles", "kids-riddles-021"],
+      ["kids-riddles", "kids-riddles-032"],
+      ["kids-riddles", "kids-riddles-033"],
+      ["kids-riddles", "kids-riddles-034"],
+      ["kids-riddles", "kids-riddles-035"],
+      ["kids-riddles", "kids-riddles-036"],
+      ["kids-riddles", "kids-riddles-019"],
       ["kids-riddles", "kids-riddles-022"],
       ["kids-riddles", "kids-riddles-023"],
       ["kids-riddles", "kids-riddles-024"],
@@ -305,6 +324,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
       ["kids-riddles", "kids-riddles-027"],
       ["kids-riddles", "kids-riddles-028"],
       ["kids-riddles", "kids-riddles-029"],
+      ["kids-riddles", "kids-riddles-037"],
+      ["kids-riddles", "kids-riddles-038"],
+      ["kids-riddles", "kids-riddles-039"],
+      ["kids-riddles", "kids-riddles-040"],
     ],
   },
   {
@@ -488,7 +511,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     sitemapGeneration: "collections-2026-11",
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
-    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/math-riddles", ar: "/ar/alghaz-riyadiyat/" },
     titles: {
       en: "60 Math Riddles With Answers, Easy to Hard | Riddle Arabia",
@@ -585,7 +609,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     sitemapGeneration: "collections-2026-11",
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
-    lastModified: { en: "2026-11-27", ar: "2026-12-08" },
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/hard-riddles", ar: "/ar/alghaz-saaba/" },
     titles: {
       en: "50 Hard Riddles With Answers (Brain Teasers) | Riddle Arabia",
@@ -1171,7 +1196,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-18 (round four): 30 TV questions across the nine series in the TV Shows topic, easy to expert.
     sitemapGeneration: "collections-2026-11d",
     // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // "Keep exploring" links changed on 2026-12-21 when Story riddles joined the list.
+    lastModified: "2026-12-21",
     paths: { en: "/tv-quiz", ar: "/ar/asila-musalsalat/" },
     titles: {
       en: "30 TV Show Quiz Questions & Answers | Riddle Arabia",
@@ -1234,7 +1260,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-18 (round four): 30 psychology questions from the Psychology topic, easy to expert.
     sitemapGeneration: "collections-2026-11d",
     // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // "Keep exploring" links changed on 2026-12-21 when Story riddles joined the list.
+    lastModified: "2026-12-21",
     paths: { en: "/psychology-quiz", ar: "/ar/asila-ilm-alnafs/" },
     titles: {
       en: "30 Psychology Quiz Questions & Answers | Riddle Arabia",
@@ -1299,7 +1326,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // easy to hard. Ramadan 2027 is expected to start around 8 February 2027; the page should be
     // indexed well before then.
     sitemapGeneration: "collections-2026-12",
-    lastModified: "2026-12-19",
+    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
+    lastModified: "2026-12-21",
     paths: { en: "/ramadan-riddles", ar: "/ar/fawazir-ramadan/" },
     // A seasonal page (2026-12-19): every Ramadan riddle is open to guests, whatever its level.
     openToAll: true,
@@ -1353,6 +1381,76 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
       ["classic-riddles", "classic-riddles-169"],
       ["classic-riddles", "classic-riddles-170"],
       ["classic-riddles", "classic-riddles-171"],
+    ],
+  },
+  {
+    key: "story-riddles",
+    // New collection on 2026-12-21 (riddle hubs, owner request): 40 of the 48 Story Mysteries cards,
+    // which no collection featured before, easy to very advanced. No new cards were written. Eight were
+    // left out: a grim opener (-004) and seven weaker or more technical stories.
+    sitemapGeneration: "collections-2026-12b",
+    lastModified: "2026-12-21",
+    paths: { en: "/story-riddles", ar: "/ar/alghaz-qissiya/" },
+    titles: {
+      en: "40 Story Riddles With Answers: Lateral Thinking | Riddle Arabia",
+      ar: "ألغاز قصصية مع الحل: 40 لغز ذكاء وتفكير | ريدل أرابيا",
+    },
+    descriptions: {
+      en: "40 story riddles with answers in English and Arabic: short mysteries about everyday life, detectives and logic, from easy to very hard. Think sideways, then reveal what happened.",
+      ar: "ألغاز قصصية مع الحل بالعربية والإنجليزية: 40 قصة غامضة قصيرة عن الحياة اليومية والتحقيق والمنطق، من السهل إلى الصعب جداً. فكّر خارج الصندوق، ثم اكشف ما حدث فعلاً.",
+    },
+    eyebrow: { en: "Think sideways", ar: "فكّر خارج الصندوق" },
+    headings: { en: "Story riddles with answers", ar: "ألغاز قصصية مع الحل" },
+    introductions: {
+      en: "Each riddle is a short story that sounds strange or impossible: a man thanks a waiter for water he never drinks, a sculpture vanishes during a blackout, and twins celebrate their birthdays on different days. The list starts with easy everyday stories, moves on to detective and logic riddles, and ends with tales from Arab tradition such as the seventeen camels and the sons of Nizar. Read each story in English or Arabic, look for the explanation, then reveal the answer.",
+      ar: "في كل لغز قصة قصيرة تبدو غريبة أو مستحيلة: رجل يشكر النادل على ماء لم يشربه، وتمثال يختفي في أثناء انقطاع الكهرباء، وتوأمان يحتفلان بعيدَي ميلاد في يومين مختلفين. تبدأ القائمة بقصص سهلة من الحياة اليومية، ثم تنتقل إلى ألغاز التحقيق والمنطق، وتنتهي بحكايات من التراث العربي مثل الجمال السبعة عشر وأبناء نزار. اقرأ القصة بالعربية أو الإنجليزية، وابحث عن التفسير، ثم اكشف الحل.",
+    },
+    guidance: {
+      en: "Play in a group: one person reads the story and keeps the answer, and everyone else asks yes-or-no questions until someone works it out. Some stories fit more than one explanation, so a different answer that fits every clue also counts. The full Story Mysteries topic has 48 stories.",
+      ar: "العبوها في مجموعة: يقرأ أحدكم القصة ويحتفظ بالحل، ويطرح الآخرون أسئلة جوابها نعم أو لا حتى يكتشف أحدهم ما حدث. تحتمل بعض القصص أكثر من تفسير، فإذا وجدتم تفسيراً آخر يلائم كل التفاصيل فهو مقبول أيضاً. يضم موضوع ألغاز القصص الكامل 48 لغزاً.",
+    },
+    subjects: { en: ["Story riddles", "Lateral thinking", "Detective riddles", "Logic"], ar: ["ألغاز قصصية", "ألغاز ذكاء", "ألغاز بوليسية", "منطق"] },
+    cards: [
+      ["story-mysteries", "story-mysteries-001"],
+      ["story-mysteries", "story-mysteries-005"],
+      ["story-mysteries", "story-mysteries-006"],
+      ["story-mysteries", "story-mysteries-008"],
+      ["story-mysteries", "story-mysteries-009"],
+      ["story-mysteries", "story-mysteries-012"],
+      ["story-mysteries", "story-mysteries-013"],
+      ["story-mysteries", "story-mysteries-017"],
+      ["story-mysteries", "story-mysteries-032"],
+      ["story-mysteries", "story-mysteries-037"],
+      ["story-mysteries", "story-mysteries-044"],
+      ["story-mysteries", "story-mysteries-047"],
+      ["story-mysteries", "story-mysteries-007"],
+      ["story-mysteries", "story-mysteries-019"],
+      ["story-mysteries", "story-mysteries-020"],
+      ["story-mysteries", "story-mysteries-022"],
+      ["story-mysteries", "story-mysteries-025"],
+      ["story-mysteries", "story-mysteries-030"],
+      ["story-mysteries", "story-mysteries-033"],
+      ["story-mysteries", "story-mysteries-034"],
+      ["story-mysteries", "story-mysteries-035"],
+      ["story-mysteries", "story-mysteries-046"],
+      ["story-mysteries", "story-mysteries-014"],
+      ["story-mysteries", "story-mysteries-021"],
+      ["story-mysteries", "story-mysteries-023"],
+      ["story-mysteries", "story-mysteries-027"],
+      ["story-mysteries", "story-mysteries-051"],
+      ["story-mysteries", "story-mysteries-052"],
+      ["story-mysteries", "story-mysteries-053"],
+      ["story-mysteries", "story-mysteries-054"],
+      ["story-mysteries", "story-mysteries-045"],
+      ["story-mysteries", "story-mysteries-049"],
+      ["story-mysteries", "story-mysteries-055"],
+      ["story-mysteries", "story-mysteries-056"],
+      ["story-mysteries", "story-mysteries-057"],
+      ["story-mysteries", "story-mysteries-058"],
+      ["story-mysteries", "story-mysteries-059"],
+      ["story-mysteries", "story-mysteries-060"],
+      ["story-mysteries", "story-mysteries-061"],
+      ["story-mysteries", "story-mysteries-062"],
     ],
   },
   {

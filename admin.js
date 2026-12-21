@@ -757,7 +757,7 @@
     auditMfaVerified: "verified their authenticator", auditMfaRecovery: "used an authenticator recovery code",
     auditMfaFailed: "entered an incorrect authenticator code", auditMfaLocked: "had authenticator sign-in paused after too many incorrect codes",
     auditMfaUnlocked: "cleared an authenticator lockout",
-    autopilotPolicy: "Schedule and limits", autopilotSchedule: "Scheduled check", autopilotDailySchedule: "Daily at 07:23 Dubai time",
+    autopilotPolicy: "Schedule and limits", autopilotSchedule: "Scheduled check", autopilotWeeklySchedule: "Every Monday at 07:23 Dubai time",
     autopilotRunLimit: "Runs per day", autopilotReleaseLimit: "Releases per day", autopilotAiBudget: "AI budget (USD)",
     autopilotNoAi: "No paid AI calls are allowed by this policy.", autopilotPolicyUnavailable: "Schedule and limits are unavailable until the service responds.",
     autopilotScope: "Automatic repair scope", autopilotScopeDescription: "Checks for routine problems and repairs generated search indexes and site pages. A release must pass its checks before deployment.",
@@ -791,7 +791,7 @@
     auditMfaVerified: "أكّد رمز تطبيق المصادقة", auditMfaRecovery: "استخدم رمز استرداد المصادقة",
     auditMfaFailed: "أدخل رمز مصادقة غير صحيح", auditMfaLocked: "أُوقف تحققه مؤقتًا بعد رموز مصادقة غير صحيحة كثيرة",
     auditMfaUnlocked: "رفع إيقاف مصادقة",
-    autopilotPolicy: "المواعيد والحدود", autopilotSchedule: "موعد الفحص", autopilotDailySchedule: "يوميًا الساعة 07:23 بتوقيت دبي",
+    autopilotPolicy: "المواعيد والحدود", autopilotSchedule: "موعد الفحص", autopilotWeeklySchedule: "كل يوم اثنين الساعة 07:23 بتوقيت دبي",
     autopilotRunLimit: "عمليات التشغيل يوميًا", autopilotReleaseLimit: "الإصدارات يوميًا", autopilotAiBudget: "ميزانية الذكاء الاصطناعي (دولار)",
     autopilotNoAi: "لا تسمح هذه السياسة بأي استدعاءات مدفوعة لخدمات الذكاء الاصطناعي.", autopilotPolicyUnavailable: "تتوفر المواعيد والحدود بعد استجابة الخدمة.",
     autopilotScope: "نطاق الإصلاح التلقائي", autopilotScopeDescription: "يفحص المشكلات المعتادة ويصلح فهارس البحث وصفحات الموقع المولّدة. يجب أن يجتاز الإصدار فحوصه قبل النشر.",
@@ -2455,7 +2455,7 @@
 
     const policy = data?.policy;
     els.autopilotPolicy.innerHTML = policy ? [
-      ["autopilotSchedule", policy.schedule === "Daily at 07:23 Dubai" ? t("autopilotDailySchedule") : String(policy.schedule || "—")],
+      ["autopilotSchedule", policy.schedule === "Weekly on Monday at 07:23 Dubai" ? t("autopilotWeeklySchedule") : String(policy.schedule || "—")],
       ["autopilotRunLimit", autopilotCount(policy.maxRunsPerDay)], ["autopilotReleaseLimit", autopilotCount(policy.maxReleasesPerDay)], ["autopilotAiBudget", autopilotCount(policy.aiBudgetUsd)],
       ["autopilotReleaseMode", t({ inspection_only: "autopilotInspectionOnly", automatic: "autopilotAutomatic" }[data?.execution?.releaseMode] || "autopilotReleaseUnknown")],
     ].map(([label, value]) => `<div><dt>${escapeHtml(t(label))}</dt><dd dir="auto">${escapeHtml(value)}</dd></div>`).join("") : `<div><dt class="sr-only">${escapeHtml(t("autopilotPolicy"))}</dt><dd>${escapeHtml(t("autopilotPolicyUnavailable"))}</dd></div>`;

@@ -340,9 +340,9 @@ test('bounded issue scan fails instead of creating potentially duplicated findin
   assert.equal(requests, 10);
 });
 
-test('daily workflow remains free, bounded, pinned and independent of a desktop conversation', async () => {
+test('weekly workflow remains free, bounded, pinned and independent of a desktop conversation', async () => {
   const source = await fs.readFile(path.join(ROOT, '.github/workflows/site-autopilot.yml'), 'utf8');
-  assert.match(source, /cron: "23 3 \* \* \*"/u);
+  assert.match(source, /cron: "23 3 \* \* 1"/u);
   assert.match(source, /github\.event\.repository\.private == false/u);
   assert.match(source, /github\.ref_protected/u);
   assert.match(source, /cancel-in-progress: false/u);
@@ -987,7 +987,7 @@ test('publication records findings under the daily claim, files the issue and ke
     assert.deepEqual(reportedStatuses(calls), ['inspecting', 'inspecting', 'testing', 'needs_attention']);
     const claim = calls.findIndex(call => call.target.endsWith('/autopilot/claim'));
     assert.ok(claim > calls.findIndex(call => call.target.endsWith('/branches/main')), 'protected main is checked before the claim');
-    assert.deepEqual(issueWrites(calls).map(call => [call.method, call.body.title]), [['POST', '[Autopilot] Daily maintenance findings']]);
+    assert.deepEqual(issueWrites(calls).map(call => [call.method, call.body.title]), [['POST', '[Autopilot] Maintenance findings']]);
     assert.match(issueWrites(calls)[0].body.body, /- Accessibility/u);
     const receipt = JSON.parse(await fs.readFile(path.join(runner, 'autopilot-12345', 'daily-report.json'), 'utf8'));
     assert.equal(receipt.status, 'needs_attention');
@@ -1163,20 +1163,28 @@ test('only a recent, explained release gap stays green; every other finding stil
   assert.match(lines.at(-5), /for 8 days since .*more than the 7-day limit/u);
 });
 
-test('publication files the release gap as an informational finding and keeps the run green', async () => {
+test('publication notes a recent release gap without a finding and keeps the panel green', async () => {
   const history = { runs: [staticRelease()], commits: [[commit(BASE, '2026-10-23T09:00:00Z'), commit(LIVE_SHA, '2026-10-20T09:50:00Z')]] };
   await withPublicationFixture({ inspection: handoff({ failedChecks: [BASELINE_FINDING] }), history }, async ({ calls, runner, run }) => {
     const report = await run();
-    assert.equal(report.status, 'needs_attention');
-    assert.deepEqual(report.failedChecks, [BASELINE_FINDING]);
+    assert.equal(report.status, 'no_changes');
+    assert.equal(report.releasePending, true);
+    assert.deepEqual(report.failedChecks, []);
+    assert.equal(report.checksFailed, 0);
     assert.equal(report.releaseLag.informational, true);
-    assert.deepEqual(reportedStatuses(calls), ['inspecting', 'inspecting', 'testing', 'needs_attention']);
-    const [created] = issueWrites(calls);
-    assert.match(created.body.body, /- Current source is not the verified live build release needs attention/u);
-    assert.match(created.body.body, /Informational: main is 1 unreleased commit\(s\) ahead of the last verified static release \(run 900\), unreleased for 0.8 days since 2026-10-23T09:00:00.000Z/u);
+    assert.deepEqual(reportedStatuses(calls), ['inspecting', 'inspecting', 'testing', 'no_changes']);
+    assert.deepEqual(issueWrites(calls), []);
+    assert.match(report.notes[0], /Informational: main is 1 unreleased commit\(s\) ahead of the last verified static release \(run 900\), unreleased for 0.8 days since 2026-10-23T09:00:00.000Z/u);
     const receipt = JSON.parse(await fs.readFile(path.join(runner, 'autopilot-12345', 'daily-report.json'), 'utf8'));
     assert.equal(receipt.releaseLag.state, 'unreleased_merges');
-    assert.equal(publicationExitCode(report, () => {}), 0);
+    const lines = [];
+    assert.equal(publicationExitCode(report, text => lines.push(text)), 0);
+    assert.match(lines[0], /^::notice title=Maintenance: release pending::Informational: main is 1 unreleased commit/u);
+  });
+  await withPublicationFixture({ inspection: handoff({ failedChecks: [BASELINE_FINDING], changedFiles: [CHANGE] }), history }, async ({ run }) => {
+    const report = await run();
+    assert.equal(report.status, 'needs_attention', 'a pending release never hides generated repairs');
+    assert.equal(report.releasePending, undefined);
   });
   const staleHistory = { runs: [staticRelease({ updated_at: '2026-10-10T00:00:00Z' })], commits: [[commit(BASE, '2026-10-12T00:00:00Z'), commit(LIVE_SHA, '2026-10-09T00:00:00Z')]] };
   await withPublicationFixture({ inspection: handoff({ failedChecks: [BASELINE_FINDING] }), history: staleHistory }, async ({ calls, run }) => {

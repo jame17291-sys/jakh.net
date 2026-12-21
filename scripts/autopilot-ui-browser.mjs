@@ -15,7 +15,7 @@ const failures = [];
 let passed = 0;
 
 function initialData() {
-  return { enabled: false, execution: { status: 'paused', releaseMode: 'inspection_only' }, policy: { schedule: "Daily at 07:23 Dubai", maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 }, runs: [], lastRun: null };
+  return { enabled: false, execution: { status: 'paused', releaseMode: 'inspection_only' }, policy: { schedule: "Weekly on Monday at 07:23 Dubai", maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 }, runs: [], lastRun: null };
 }
 
 function runReceipt(status = "deployed") {

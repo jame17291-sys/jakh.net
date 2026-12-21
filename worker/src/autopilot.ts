@@ -13,7 +13,7 @@ const RUN_PREFIX = "autopilot:v1:run:";
 const WORKFLOW_PREFIX = `${REPOSITORY}/.github/workflows/`;
 const SHA = /^[a-f0-9]{40}$/u;
 const RUN_ID = /^[1-9][0-9]{0,19}$/u;
-const POLICY = Object.freeze({ schedule: "Daily at 07:23 Dubai", maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 });
+const POLICY = Object.freeze({ schedule: "Weekly on Monday at 07:23 Dubai", maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 });
 const STATUSES = new Set(["inspecting", "no_changes", "needs_attention", "fixing", "testing", "release_reserved", "deployed", "failed", "rolled_back", "paused"]);
 const TERMINAL = new Set(["no_changes", "needs_attention", "deployed", "failed", "rolled_back", "paused"]);
 const FINDING_KEYS = ["brokenLinks", "accessibility", "performance", "dependencies", "content", "total"] as const;
@@ -154,6 +154,9 @@ async function replaceRun(env: Env, run: Run, previous: string, allowPaused = fa
     failure(409, "AUTOPILOT_RUN_CHANGED");
   }
 }
+// Maintenance runs weekly, and GitHub often starts a scheduled run hours late,
+// so a finished run counts as current for eight days.
+const OVERDUE_AFTER_HOURS = 8 * 24;
 export function executionHealth(enabled: boolean, lastRun: Run | null, now = Date.now()) {
   const lastHeartbeatAt = lastRun?.updatedAt || lastRun?.startedAt || null;
   const heartbeat = lastHeartbeatAt ? Date.parse(lastHeartbeatAt) : NaN;
@@ -162,13 +165,13 @@ export function executionHealth(enabled: boolean, lastRun: Run | null, now = Dat
   if (enabled) {
     if (!lastRun) status = "awaiting_first_run";
     else if (!Number.isFinite(heartbeat) || heartbeat > now + 60_000
-      || now - heartbeat > (TERMINAL.has(lastRun.status) ? 36 : 2) * 3_600_000) status = "stale";
+      || now - heartbeat > (TERMINAL.has(lastRun.status) ? OVERDUE_AFTER_HOURS : 2) * 3_600_000) status = "stale";
     else if (["failed", "needs_attention", "rolled_back", "paused"].includes(lastRun.status)) status = "needs_attention";
     else if (["no_changes", "deployed"].includes(lastRun.status)) status = "healthy";
     else if (STATUSES.has(lastRun.status)) status = "running";
     else status = "needs_attention";
   }
-  return { status, lastHeartbeatAt, overdueAfterHours: 36, releaseMode };
+  return { status, lastHeartbeatAt, overdueAfterHours: OVERDUE_AFTER_HOURS, releaseMode };
 }
 
 export async function adminAutopilot(request: Request, env: Env): Promise<Response> {

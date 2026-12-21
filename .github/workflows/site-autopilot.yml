@@ -1,10 +1,12 @@
-name: Daily website maintenance
-run-name: Daily maintenance · ${{ github.sha }}
+name: Weekly website maintenance
+run-name: Weekly maintenance · ${{ github.sha }}
 
 on:
   schedule:
-    # 07:23 Dubai. Off the hour to reduce scheduler contention.
-    - cron: "23 3 * * *"
+    # Mondays 07:23 Dubai. Off the hour to reduce scheduler contention.
+    # Pull request checks and the half-hourly production monitor cover the
+    # days in between, so a weekly sweep is enough.
+    - cron: "23 3 * * 1"
   workflow_dispatch:
     inputs:
       identity_check_only:

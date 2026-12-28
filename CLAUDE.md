@@ -45,8 +45,9 @@ Riddle Arabia is unrelated to the owner's JAKH ERP/Odoo project.
   cream / terracotta / hourglass identity unless the owner asks otherwise.
 - Play first, sign up later (owner decision, 19 Dec 2026, replacing the 17 Nov game wall):
   guests play every game, Quick Fire, Battle, the Shuffle Challenge and Kids Learning & Play
-  without an account. Questions above Piece of Cake still need a free account (since 17 Nov
-  2026). After a guest has played a while, or finishes a Shuffle round, `account-gate.js`
+  without an account. On topic pages and in search, questions above Piece of Cake still need a
+  free account (since 17 Nov 2026); the collection pages people reach from Google (`/riddles`,
+  `/ar/alghaz-saaba/` and the rest) show every card to everyone since 28 Dec 2026. After a guest has played a while, or finishes a Shuffle round, `account-gate.js`
   shows one skippable note offering a free account. Kids pages never ask for an account,
   show no sign-up button and never load analytics. `app.js` filters topic cards with
   `isGuest()`. It is a browser-side prompt, not a security boundary: the question bank stays

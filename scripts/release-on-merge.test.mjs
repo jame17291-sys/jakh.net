@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { existingReleaseRun, isDispatchServerError, isTransientReadError, mergeContext, releaseMergedMain, RELEASE_STAGES, STATIC_CONFIRMATION, waitForRun, withReadRetries } from "./release-on-merge.mjs";
+import { readFileSync } from "node:fs";
+import { AFTER_RELEASE_WORKFLOWS, existingReleaseRun, isDispatchServerError, isTransientReadError, mergeContext, releaseMergedMain, RELEASE_STAGES, startAfterReleaseWorkflows, STATIC_CONFIRMATION, waitForRun, withReadRetries } from "./release-on-merge.mjs";
 import { REPOSITORY, REPOSITORY_ID } from "./autopilot-client.mjs";
 
 const SHA = "a".repeat(40);
@@ -223,4 +224,57 @@ test("waitForRun follows one adopted run to completion and refuses an identity c
   await assert.rejects(waitForRun(async () => releaseRun({ id: 5, conclusion: "failure" }), { runId: 5, sha: SHA, timeoutMs: 60_000, wait: async () => {} }), /ended with failure/u);
   let t = 0;
   await assert.rejects(waitForRun(async () => releaseRun({ id: 5, status: "in_progress", conclusion: null }), { runId: 5, sha: SHA, timeoutMs: 25_000, now: () => (t += 10_000), wait: async () => {} }), /did not finish/u);
+});
+
+test("a finished automatic release starts the search submission and the production monitor", async () => {
+  const released = { status: "released", sha: SHA, runs: [{ workflow: "api-deploy.yml", id: 1 }, { workflow: "static-site.yml", id: 2 }] };
+  const client = ({ tip = SHA, fail = "" } = {}) => {
+    const posts = [];
+    const gh = async (path, options = {}) => {
+      if (path === `${PREFIX}/branches/main`) return { commit: { sha: tip } };
+      posts.push({ path, method: options.method, body: options.body });
+      if (fail && path.includes(fail)) throw new Error("HTTP 403");
+      return null;
+    };
+    return { gh, posts };
+  };
+
+  const normal = client();
+  assert.deepEqual(await startAfterReleaseWorkflows(normal.gh, released), ["search-submit.yml", "production-monitor.yml"]);
+  assert.deepEqual(normal.posts, [
+    { path: `${PREFIX}/actions/workflows/search-submit.yml/dispatches`, method: "POST", body: { ref: "main", inputs: { scope: "recent" } } },
+    { path: `${PREFIX}/actions/workflows/production-monitor.yml/dispatches`, method: "POST", body: { ref: "main", inputs: {} } },
+  ]);
+
+  // Nothing new went live, or a hand-started release already triggers them.
+  for (const result of [
+    { status: "superseded", sha: SHA }, { status: "in-progress-elsewhere", sha: SHA, runs: [] },
+    { status: "already-released", sha: SHA, runs: [{ workflow: "static-site.yml", id: 2, reused: true }] },
+    { status: "released", sha: SHA, runs: [{ workflow: "api-deploy.yml", id: 1 }, { workflow: "static-site.yml", id: 2, reused: true }] },
+  ]) {
+    const idle = client();
+    assert.deepEqual(await startAfterReleaseWorkflows(idle.gh, result), []);
+    assert.deepEqual(idle.posts, []);
+  }
+
+  const moved = client({ tip: NEWER });
+  assert.deepEqual(await startAfterReleaseWorkflows(moved.gh, released), []);
+  assert.deepEqual(moved.posts, []);
+
+  // The release is already live, so a refused start is a warning and is not repeated.
+  const lines = [];
+  const refused = client({ fail: "search-submit.yml" });
+  assert.deepEqual(await startAfterReleaseWorkflows(refused.gh, released, { log: (line) => lines.push(line) }), ["production-monitor.yml"]);
+  assert.equal(refused.posts.length, 2);
+  assert.ok(lines.some((line) => line.startsWith("::warning") && line.includes("search-submit.yml")));
+});
+
+test("the workflows started after a release accept a manual start with those inputs", () => {
+  assert.ok(Object.isFrozen(AFTER_RELEASE_WORKFLOWS));
+  for (const { workflow, inputs } of AFTER_RELEASE_WORKFLOWS) {
+    const source = readFileSync(new URL(`../.github/workflows/${workflow}`, import.meta.url), "utf8");
+    assert.match(source, /^ {2}workflow_dispatch:/mu, workflow);
+    for (const name of Object.keys(inputs)) assert.match(source, new RegExp(`^ {6}${name}:$`, "mu"), `${workflow}: ${name}`);
+  }
+  assert.match(readFileSync(new URL("../.github/workflows/search-submit.yml", import.meta.url), "utf8"), /options: \["all", "recent"\]/u);
 });

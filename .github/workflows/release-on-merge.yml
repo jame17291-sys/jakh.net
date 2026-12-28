@@ -8,6 +8,8 @@ run-name: Release on merge · ${{ github.sha }}
 # not deploy anything itself: every authorization, build, proof, environment
 # approval, rollback and receipt step still happens inside those workflows, and
 # the monitors still see ordinary workflow_dispatch release runs.
+# After a new static release it starts the search engine submission and the
+# production monitor, which GitHub does not chain for runs made with this token.
 #
 # Changes that only touch documentation or Markdown do not start a release.
 # Schema changes (migrate-final) are never automatic; follow the checklist.

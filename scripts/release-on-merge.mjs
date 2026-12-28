@@ -147,11 +147,45 @@ export async function releaseMergedMain(gh, { sha, log = () => {}, dispatch = di
   return { status: runs.every((run) => run.reused) ? "already-released" : "released", sha, runs };
 }
 
+// GitHub does not start `workflow_run` workflows for a run that was itself
+// started with the built-in Actions token, so a release started by this script
+// never reached the two workflows that follow a static release: the search
+// engine submission and the production monitor. They are started here instead.
+export const AFTER_RELEASE_WORKFLOWS = Object.freeze([
+  Object.freeze({ workflow: "search-submit.yml", inputs: Object.freeze({ scope: "recent" }) }),
+  Object.freeze({ workflow: "production-monitor.yml", inputs: Object.freeze({}) }),
+]);
+
+// Only a static release made by this run counts: a release started by hand
+// already triggers both workflows. The release is live at this point, so a
+// failure here is reported and never fails or repeats the release.
+export async function startAfterReleaseWorkflows(gh, result, { log = () => {}, workflows = AFTER_RELEASE_WORKFLOWS } = {}) {
+  if (result.status !== "released" || !result.runs.some((run) => run.workflow === "static-site.yml" && !run.reused)) return [];
+  const started = [];
+  for (const { workflow, inputs } of workflows) {
+    try {
+      // Both workflows read the tip of main. If main moved on, that commit is
+      // not live yet and its own release starts them.
+      if ((await gh(`${PREFIX}/branches/main`))?.commit?.sha !== result.sha) {
+        log(`main moved past ${result.sha}; the newer release starts ${workflow}.`);
+        return started;
+      }
+      await gh(`${PREFIX}/actions/workflows/${workflow}/dispatches`, { method: "POST", body: { ref: "main", inputs } });
+      log(`Started ${workflow}.`);
+      started.push(workflow);
+    } catch (error) {
+      log(`::warning title=After release::${workflow} did not start: ${error.message}. Start it by hand in the Actions tab.`);
+    }
+  }
+  return started;
+}
+
 async function main(env = process.env) {
   const { sha } = mergeContext(env);
   const log = (message) => process.stdout.write(`${message}\n`);
   const gh = withReadRetries(githubClient(env), { log });
   const result = await releaseMergedMain(gh, { sha, log });
+  await startAfterReleaseWorkflows(gh, result, { log });
   process.stdout.write(`::notice title=Release on merge::${result.status} for ${sha}\n`);
   return 0;
 }

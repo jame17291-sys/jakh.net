@@ -73,7 +73,10 @@ appearing in Google:
   feed DuckDuckGo, Yahoo and Ecosia.
 - `.github/workflows/search-submit.yml` runs it after every successful static
   release, sending only pages whose sitemap `<lastmod>` changed in the last
-  three days. Run it manually from the Actions tab with scope `all` once after
+  three days. After a release started by a merge, `scripts/release-on-merge.mjs`
+  starts it (and the production monitor): GitHub does not start follow-up
+  workflows for runs made with its built-in token, so the releases of
+  8 Nov to 21 Dec 2026 that ran automatically were never submitted. Run it manually from the Actions tab with scope `all` once after
   the key file first reaches production, and after large content releases.
 
 Google ignores IndexNow and retired its sitemap ping, so Google needs the owner

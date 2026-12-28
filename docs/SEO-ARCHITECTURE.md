@@ -139,11 +139,14 @@ Families such as funny or religious riddles would need new cards, because the Cl
 topic has no unfeatured cards left; they are not part of this change. Compare Search Console
 indexing and positions for these pages about four weeks after Google re-crawls them.
 
-## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026)
+## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026, collections 28 Dec 2026)
 
-Guests see Piece of Cake cards; harder cards need a free account
-(`docs/ACCOUNT-GATE.md`). Harder cards on the collection pages keep their text in
-the HTML with class `members-only`, and each such page carries a `WebPage` node
+Every collection page is marked `openToAll`, so it shows all its cards to guests and declares
+`isAccessibleForFree: true`. On topic pages guests see Piece of Cake cards; harder cards need a
+free account (`docs/ACCOUNT-GATE.md`).
+
+If a collection is ever gated again (by removing `openToAll`), harder cards keep their text in
+the HTML with class `members-only`, and the page carries a `WebPage` node
 with `isAccessibleForFree: false` and a `hasPart` `WebPageElement` whose
 `cssSelector` is `.members-only`. That is the markup Google documents for content
 behind a registration wall, so serving the text to crawlers is not cloaking.

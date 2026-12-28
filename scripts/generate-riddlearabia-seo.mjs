@@ -232,8 +232,9 @@ function loadPageCards(page) {
 // Piece of Cake cards are open to every visitor. Harder cards need a free
 // account: account-gate.js hides `.members-only` for guests, and the page says
 // so with schema.org's registration-wall markup so the text may stay in the HTML.
-// A page marked `openToAll` (the seasonal Ramadan riddles) shows every card to
-// every visitor.
+// A page marked `openToAll` shows every card to every visitor. Since 28 Dec 2026
+// that is every collection page: people arrive on them from a search result that
+// promises the riddles and their answers (docs/ACCOUNT-GATE.md).
 function membersOnly(card, page) {
   return !page?.openToAll && card.difficulty !== "easy";
 }

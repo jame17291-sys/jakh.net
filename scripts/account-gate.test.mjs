@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
+import { RIDDLE_ARABIA_SEO_PAGES } from './riddlearabia-seo.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
@@ -377,23 +378,23 @@ test('only a guest on a game page asks the API about the session; kids pages nev
   assert.equal(gate.match(/\bfetch\(/gu).length, 1);
 });
 
-test('collection pages keep harder cards in the HTML and declare the registration wall', () => {
-  for (const [file, lang] of [['riddles.html', 'en'], ['ar/alghaz/index.html', 'ar'], ['math-riddles.html', 'en'], ['ar/asila-anime/index.html', 'ar']]) {
-    const source = read(file);
-    const cards = [...source.matchAll(/<article class="seo-qa-card( members-only)?" id="([^"]+)"/gu)];
-    assert.ok(cards.length >= 8, `${file}: cards stay in the page`);
-    const levels = new Map();
-    for (const [, locked, id] of cards) {
-      const slug = id.replace(/-\d+$/u, '');
-      if (!levels.has(slug)) levels.set(slug, new Map(JSON.parse(read(`data/${slug}.json`)).map(item => [item.id, item.difficulty])));
-      assert.equal(Boolean(locked), levels.get(slug).get(id) !== 'easy', `${file}: ${id} is locked exactly when it is above Piece of Cake`);
+test('collection pages show every card to a guest and declare that they are free', () => {
+  // Since 28 Dec 2026: a page found through search shows what its title promises.
+  const collections = RIDDLE_ARABIA_SEO_PAGES.filter(page => page.kind !== 'games');
+  assert.equal(collections.length, 21);
+  for (const page of collections) {
+    assert.equal(page.openToAll, true, `${page.key}: open to guests`);
+    for (const [lang, file] of [['en', `${page.paths.en.slice(1)}.html`], ['ar', `${page.paths.ar.slice(1)}index.html`]]) {
+      const source = read(file);
+      const cards = [...source.matchAll(/<article class="seo-qa-card( members-only)?" id="([^"]+)"/gu)];
+      assert.equal(cards.length, page.cards.length, `${file}: every card is in the page`);
+      assert.ok(cards.every(([, locked]) => !locked), `${file}: no card is held back from guests`);
+      const graph = JSON.parse(source.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/u)[1])['@graph'];
+      const quiz = graph.find(node => node['@type'] === 'Quiz');
+      assert.equal(quiz.isAccessibleForFree, true, `${file}: declared free`);
+      assert.equal(quiz.inLanguage, lang);
+      assert.doesNotMatch(source, /"isAccessibleForFree":\s*false/u, `${file}: no registration-wall markup`);
     }
-    const graph = JSON.parse(source.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/u)[1])['@graph'];
-    const page = graph.find(node => node['@type'] === 'WebPage');
-    assert.equal(page.isAccessibleForFree, false, `${file}: page declares gated content`);
-    assert.deepEqual(page.hasPart, { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.members-only' });
-    assert.equal(page.inLanguage, lang);
-    assert.equal(graph.find(node => node['@type'] === 'Quiz').isAccessibleForFree, undefined, `${file}: no contradictory free claim`);
   }
 });
 

@@ -7,12 +7,19 @@ Owner decisions:
   Challenge and Kids Learning & Play are open to guests. This replaces the 17 November wall
   on games and the "one free try a day". The site stays free of charge.
 
+- 28 December 2026: every search collection page (`RIDDLE_ARABIA_SEO_PAGES`) shows all its
+  cards to guests. `/hard-riddles` and `/ar/alghaz-saaba/` had promised 50 riddles with answers
+  and shown a guest none of them. Topic pages, harder levels in the app and global search keep
+  the free-account rule.
+
 ## What a guest gets
 
 - Every game: board games, puzzles, word games, party and friendship games, Akshifha,
   TV trivia, the Shuffle Challenge, Quick Fire and Battle.
 - Kids Learning & Play, with no account and no prompt to create one (see below).
-- Every Piece of Cake question on topic pages and on the search collection pages.
+- Every question on the search collection pages, whatever its level (each is marked
+  `openToAll` in `scripts/riddlearabia-seo.mjs`).
+- Every Piece of Cake question on topic pages.
 - All page text, the Privacy Centre, About and the sign-in / registration form.
 
 ## What still needs an account
@@ -21,7 +28,6 @@ Owner decisions:
 | --- | --- |
 | Topic pages (`app.js`) | `getFilteredCards()` returns only `easy` cards while `isGuest()`; a panel under the list says how many are locked; choosing a harder level opens the prompt |
 | Global search | guests get Piece of Cake results only (`search-leaderboard.js` filters by `data/card-index.json`) and a note about the rest |
-| Collection pages | cards above Piece of Cake carry `members-only` and are hidden for guests |
 
 Accounts also keep cloud progress, favourites and server-checked scores for the leaderboard.
 

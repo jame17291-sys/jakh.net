@@ -158,8 +158,8 @@ test('owner control defaults paused; non-owners and unauthenticated users cannot
   assert.equal(result.enabled, false);
   assert.deepEqual(result.runs, []);
   assert.equal(result.lastRun, null);
-  assert.deepEqual(result.execution, { status: 'paused', lastHeartbeatAt: null, overdueAfterHours: 36, releaseMode: 'unknown' });
-  assert.deepEqual(result.policy, { schedule: 'Daily at 07:23 Dubai', maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 });
+  assert.deepEqual(result.execution, { status: 'paused', lastHeartbeatAt: null, overdueAfterHours: 192, releaseMode: 'unknown' });
+  assert.deepEqual(result.policy, { schedule: 'Weekly on Monday at 07:23 Dubai', maxRunsPerDay: 1, maxReleasesPerDay: 1, aiBudgetUsd: 0 });
   database.prepare("UPDATE users SET role='ADMIN'").run();
   await assert.rejects(adminAutopilot(owner(), env), error('OWNER_REQUIRED', 403));
   await assert.rejects(updateAdminAutopilot(owner('POST', { enabled: true }), env), error('OWNER_REQUIRED', 403));
@@ -174,7 +174,9 @@ test('execution health distinguishes owner permission from actual, current maint
   assert.equal(executionHealth(true, recent, now).status, 'healthy');
   assert.equal(executionHealth(true, { ...recent, status: 'testing', updatedAt: '2026-09-30T11:00:00Z' }, now).status, 'running');
   assert.equal(executionHealth(true, { ...recent, status: 'testing', updatedAt: '2026-09-30T09:59:59Z' }, now).status, 'stale');
-  assert.equal(executionHealth(true, { ...recent, updatedAt: '2026-09-28T23:59:59Z' }, now).status, 'stale');
+  // A weekly run that GitHub started late is still current; one missed week is not.
+  assert.equal(executionHealth(true, { ...recent, updatedAt: '2026-09-23T02:00:00Z' }, now).status, 'healthy');
+  assert.equal(executionHealth(true, { ...recent, updatedAt: '2026-09-22T11:59:59Z' }, now).status, 'stale');
   for (const status of ['failed', 'needs_attention', 'rolled_back', 'paused', 'unrecognized']) {
     assert.equal(executionHealth(true, { ...recent, status }, now).status, 'needs_attention');
   }

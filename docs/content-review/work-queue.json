@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-19",
+  "asOf": "2026-12-29",
   "sourcePolicy": {
     "discoveryBatch": "One packet may share source-discovery work only within this exact category/subcategory group.",
     "claimMapping": "Every atomic claim must map reciprocally to accepted evidence with a precise locator.",
@@ -24690,9 +24690,7 @@
           "difficulty": "easy",
           "reviewStatus": "pending",
           "highStakes": false,
-          "mutableSignals": [
-            "current-state"
-          ],
+          "mutableSignals": [],
           "contentSignals": {
             "answerWords": {
               "en": 1,

@@ -31,9 +31,14 @@ const slugs = catalog.categories.map(category => category.slug);
 // out, so this checks the topic as these additions left it.
 const laterLedgers = readLaterContentAdditionsLedgers().slice(LATER_CONTENT_ADDITIONS_LEDGERS.indexOf(LEDGER) + 1);
 const laterAdded = new Set(laterLedgers.flatMap(later => later.added.filter(entry => entry.category === CATEGORY).map(entry => entry.id)));
-const current = readCurrentTopicFile(CATEGORY).filter(card => !laterAdded.has(card.id));
+// Wording that later ledgers corrected (the 2026-12-29 Ramadan riddles) is undone too.
+const undoLater = cards => [...laterLedgers].reverse().reduce((list, later) => {
+  const changes = new Map((later.changes || []).filter(entry => entry.category === CATEGORY).map(entry => [entry.id, entry]));
+  return list.map(card => (changes.has(card.id) ? beforeAdditionsChange(card, changes.get(card.id)) : card));
+}, cards);
+const current = undoLater(readCurrentTopicFile(CATEGORY).filter(card => !laterAdded.has(card.id)));
 // The topic as the ledgers up to and including the previous one left it.
-const before = readCurrentTopicFile(CATEGORY).filter(card => !new Set(ledger.added.map(entry => entry.id)).has(card.id) && !laterAdded.has(card.id));
+const before = current.filter(card => !new Set(ledger.added.map(entry => entry.id)).has(card.id));
 const addedIds = new Set(ledger.added.map(entry => entry.id));
 
 const arabicChecks = (card, label) => {
@@ -74,8 +79,8 @@ test('the 2026-12-19 Ramadan riddles are recorded, pending review, and only appe
     const changes = new Map((later.changes || []).filter(entry => entry.category === slug).map(entry => [entry.id, entry]));
     return cards.map(card => (changes.has(card.id) ? beforeAdditionsChange(card, changes.get(card.id)) : card));
   }, readCurrentTopicFile(slug));
-  assert.deepEqual(laterCorrections, [], 'no later ledger yet');
-  assert.equal(asLeftByThisLedger(CATEGORY).length, current.length);
+  assert.deepEqual(laterCorrections.map(later => later.date), ['2026-12-29'], 'only the 2026-12-29 wording corrections came later');
+  assert.deepEqual(asLeftByThisLedger(CATEGORY), current, 'undoing them gives the cards as these additions left them');
 });
 
 test('added cards are complete, recorded in full, and take fresh ids that follow their topic', () => {

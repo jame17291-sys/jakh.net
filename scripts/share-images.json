@@ -62,12 +62,16 @@
       "title": "ألغاز عربية مع الحل: 30 لغزاً للتخمين | ريدل أرابيا"
     },
     "/ar/alghaz-atfal/": {
-      "image": "assets/share/ar-alghaz-atfal.b49b228c727db843.jpg",
-      "title": "ألغاز للأطفال مع الحل: 24 لغزاً سهلاً | ريدل أرابيا"
+      "image": "assets/share/ar-alghaz-atfal.86bd0db2169b898b.jpg",
+      "title": "ألغاز للأطفال مع الحل: 40 لغزاً سهلاً | ريدل أرابيا"
     },
     "/ar/alghaz-mantiq/": {
       "image": "assets/share/ar-alghaz-mantiq.55a21d00fd65acbc.jpg",
       "title": "30 لغزاً منطقياً ولغز ذكاء مع الحل | ريدل أرابيا"
+    },
+    "/ar/alghaz-qissiya/": {
+      "image": "assets/share/ar-alghaz-qissiya.d8e13d1db5f107e4.jpg",
+      "title": "ألغاز قصصية مع الحل: 40 لغز ذكاء وتفكير | ريدل أرابيا"
     },
     "/ar/alghaz-riyadiyat/": {
       "image": "assets/share/ar-alghaz-riyadiyat.b9a2ebaf63f0c68a.jpg",
@@ -810,8 +814,8 @@
       "title": "Environment & Ecology | Riddle Arabia"
     },
     "/family-riddles": {
-      "image": "assets/share/family-riddles.4b50a25b6679ef5b.jpg",
-      "title": "24 Easy Riddles for Kids With Answers | Riddle Arabia"
+      "image": "assets/share/family-riddles.06d67cc775a43711.jpg",
+      "title": "40 Easy Riddles for Kids With Answers | Riddle Arabia"
     },
     "/fictional-worlds": {
       "image": "assets/share/fictional-worlds.7297343be128544b.jpg",
@@ -1312,6 +1316,10 @@
     "/story-mysteries": {
       "image": "assets/share/story-mysteries.6124a8f9d9730b58.jpg",
       "title": "Story Mysteries | Riddle Arabia"
+    },
+    "/story-riddles": {
+      "image": "assets/share/story-riddles.54e588062b85b395.jpg",
+      "title": "40 Story Riddles With Answers: Lateral Thinking | Riddle Arabia"
     },
     "/sudoku": {
       "image": "assets/share/sudoku.d0529a509f32c6e3.jpg",

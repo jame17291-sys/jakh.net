@@ -63,8 +63,9 @@ visible explanation. There is no account API or D1 migration.
 `npm run check:kids` checks inventory, bilingual fields, generated routes,
 legacy identity, printable digests, filtering and toolkit state behavior.
 The existing site build fingerprints the kids runtime, state module, stylesheet
-and catalog, and serves PDFs. Every substantive kids route is in the bilingual
-sitemap; the personal toolkit is noindex and filtered URLs keep their clean
+and catalog, and serves PDFs. The hub, age, area, pack,
+plan, guide and riddles routes are in the bilingual sitemap. The single activity
+pages (`noindex,follow` since 28 Dec 2026) and the personal toolkit are not, and filtered URLs keep their clean
 canonical and receive noindex/no-store response headers. The existing site checks remain required.
 
 `docs/content-review/kids-release-review.json` binds the completed AI editorial

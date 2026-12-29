@@ -1,5 +1,5 @@
 import { pageIdentity, shareImageFor } from "./share-images.mjs";
-import { kidsRoutePairs } from './generate-kids-pages.mjs';
+import { kidsSearchRoutePairs } from './generate-kids-pages.mjs';
 import { TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -125,13 +125,14 @@ function sitemapEntries() {
   });
 }
 
-test("the public SEO surface is twenty-one original bilingual Riddle Arabia experiences", () => {
+test("the public SEO surface is twenty-two original bilingual Riddle Arabia experiences", () => {
   // Eight editorial experiences, plus Math riddles and Hard riddles (2026-11-08, #186), plus
   // Science, Geography, Football and Flags (2026-11-09, roadmap phase 3, #200), plus History,
   // Animals, Space and Anime (2026-11-09, round three), plus TV shows and Psychology
-  // (2026-11-18, round four), plus the seasonal Ramadan riddles (2026-12-19). Every further
+  // (2026-11-18, round four), plus the seasonal Ramadan riddles (2026-12-19), plus Story
+  // riddles (2026-12-21, riddle hubs). Every further
   // page is a deliberate addition here.
-  assert.equal(RIDDLE_ARABIA_SEO_PAGES.length, 21, "the experience architecture must stay compact and intentional");
+  assert.equal(RIDDLE_ARABIA_SEO_PAGES.length, 22, "the experience architecture must stay compact and intentional");
   const titles = { en: new Set(), ar: new Set() };
 
   for (const experience of RIDDLE_ARABIA_SEO_PAGES) {
@@ -345,7 +346,7 @@ test("the sitemap is exactly the compact indexable architecture", () => {
     ...RIDDLE_ARABIA_GAME_CATALOG.map((game) => [`/${game.slug}`, `/ar/games/${game.slug}/`]),
     ...RIDDLE_ARABIA_PUZZLE_CATALOG.map((game) => [game.paths.en, game.paths.ar]),
     ...PRESERVED_GAME_SLUGS.map((slug) => [`/${slug}`, `/ar/games/${slug}/`]),
-    ...kidsRoutePairs().map(page => [page.en, page.ar]),
+    ...kidsSearchRoutePairs().map(page => [page.en, page.ar]),
   ];
   const entries = sitemapEntries();
   const urls = entries.map((entry) => entry.loc);

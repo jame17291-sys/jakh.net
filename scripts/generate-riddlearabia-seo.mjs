@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteHeader, navigationScript } from "./site-navigation-markup.mjs";
-import { kidsRoutePairs } from "./generate-kids-pages.mjs";
+import { kidsSearchRoutePairs } from "./generate-kids-pages.mjs";
 import { illustrationMarkup, SECTION_ILLUSTRATIONS, COLLECTION_ILLUSTRATIONS, TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import { AR_COUNT, arabicCount } from "../arabic-count.js";
 import { applyShareImage } from "./share-images.mjs";
@@ -232,8 +232,9 @@ function loadPageCards(page) {
 // Piece of Cake cards are open to every visitor. Harder cards need a free
 // account: account-gate.js hides `.members-only` for guests, and the page says
 // so with schema.org's registration-wall markup so the text may stay in the HTML.
-// A page marked `openToAll` (the seasonal Ramadan riddles) shows every card to
-// every visitor.
+// A page marked `openToAll` shows every card to every visitor. Since 28 Dec 2026
+// that is every collection page: people arrive on them from a search result that
+// promises the riddles and their answers (docs/ACCOUNT-GATE.md).
 function membersOnly(card, page) {
   return !page?.openToAll && card.difficulty !== "easy";
 }
@@ -261,6 +262,7 @@ function quizStructuredData(page, cards, lang, canonical) {
         url: canonical,
         inLanguage: lang,
         ...(gated ? {} : { isAccessibleForFree: true }),
+        ...(RIDDLE_COLLECTION_KEYS.has(page.key) ? { dateModified: pageLastModified(page, lang) } : {}),
         provider: {
           "@type": "Organization",
           name: "Riddle Arabia",
@@ -316,7 +318,46 @@ function breadcrumbStructuredData(page, lang, canonical) {
 // Plain wa.me links: no script, no tracking, and the CSP is unchanged. A
 // shared question never includes its answer, so friends open the page to
 // check it. Riddle collections say "riddle"; quiz collections say "question".
-const RIDDLE_COLLECTION_KEYS = new Set(["riddles", "arabic-riddles", "logic-puzzles", "kids-riddles", "math-riddles", "hard-riddles", "ramadan-riddles"]);
+const RIDDLE_COLLECTION_KEYS = new Set(["riddles", "arabic-riddles", "logic-puzzles", "kids-riddles", "math-riddles", "hard-riddles", "ramadan-riddles", "story-riddles"]);
+
+// Riddle collections (2026-12-21) show the date their text last changed and link to every other
+// riddle collection, so each riddle hub is linked from all the others, not only from three.
+const AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+function pageLastModified(page, lang) {
+  return typeof page.lastModified === "object" ? page.lastModified[lang] : page.lastModified;
+}
+
+function readableDate(isoDate, lang) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/u.exec(String(isoDate || ""));
+  if (!match) throw new Error(`Invalid page date: ${isoDate}`);
+  const [, year, month, day] = match;
+  const months = lang === "ar" ? AR_MONTHS : EN_MONTHS;
+  return `${Number(day)} ${months[Number(month) - 1]} ${year}`;
+}
+
+function updatedMarkup(page, lang) {
+  if (!RIDDLE_COLLECTION_KEYS.has(page.key)) return "";
+  const date = pageLastModified(page, lang);
+  return `\n          <span>${lang === "ar" ? "آخر تحديث" : "Updated"}: <time datetime="${date}">${readableDate(date, lang)}</time></span>`;
+}
+
+function riddleHubLinksMarkup(page, lang) {
+  if (!RIDDLE_COLLECTION_KEYS.has(page.key)) return "";
+  const isAr = lang === "ar";
+  const others = QUESTION_COLLECTIONS.filter((candidate) => RIDDLE_COLLECTION_KEYS.has(candidate.key) && candidate.key !== page.key);
+  return `<section class="shell section-block" aria-labelledby="riddle-hubs-title">
+        <div class="section-heading library-head">
+          <div>
+            <p class="eyebrow">${isAr ? "كل الألغاز مع الحل" : "All riddles with answers"}</p>
+            <h2 id="riddle-hubs-title">${isAr ? "ألغاز أخرى مع الحل" : "More riddles with answers"}</h2>
+          </div>
+        </div>
+        <nav class="collection-source-links" aria-label="${isAr ? "مجموعات الألغاز" : "Riddle collections"}">${others.map((candidate) => `<a class="text-btn" href="${localizedPath(candidate, lang)}">${escapeHtml(candidate.headings[lang])} · ${questionCountLabel(candidate.cards.length, lang)}</a>`).join(" ")}</nav>
+      </section>
+      `;
+}
 
 function whatsappHref(text) {
   // encodeURIComponent leaves ' unescaped; encode it so the attribute needs no entities.
@@ -428,7 +469,7 @@ function renderQuizExperience(page, lang, cards) {
         <div class="seo-collection-meta">
           <span>${questionCountLabel(cards.length, lang)}</span>
           <span>${isAr ? "العربية والإنجليزية" : "Arabic & English"}</span>
-          <span>${isAr ? "مجاني" : "Free"}</span>
+          <span>${isAr ? "مجاني" : "Free"}</span>${updatedMarkup(page, lang)}
         </div>
         <p class="collection-share"><a class="primary-btn collection-share-button" href="${escapeHtml(whatsappHref(collectionShareText(page, lang, canonical)))}" target="_blank" rel="noopener noreferrer">${isAr ? "شارك المجموعة عبر واتساب" : "Share this collection on WhatsApp"}</a></p>
         <p class="collection-subset-note">${isAr ? "هذه مجموعة مختارة من مكتبة الأسئلة، وليست الموضوع الكامل." : "A short selection from the question library, not the full topic."}</p>
@@ -438,7 +479,7 @@ function renderQuizExperience(page, lang, cards) {
       <section class="seo-question-list shell" aria-label="${isAr ? "ألغاز وحلول" : "Riddles and answers"}">
         ${cards.map((card, index) => answerCardMarkup(card, index, lang, page, canonical)).join("\n        ")}
       </section>
-      ${relatedExperienceMarkup(page, lang)}
+      ${riddleHubLinksMarkup(page, lang)}${relatedExperienceMarkup(page, lang)}
     </main>
     ${globalFooter(lang)}
   </body>
@@ -821,8 +862,9 @@ function renderSitemap() {
     { en: "/", ar: "/ar/", lastModified: "2026-11-18", priority: "1.0" },
     // Riddles & Quizzes hub: topic counts changed on 2026-11-27 (#224).
     { en: "/mind-lab", ar: "/ar/mind-lab/", lastModified: "2026-11-27", priority: "0.85" },
-    // Collections hub: collections added 2026-11-08 to 2026-11-19, counts on 2026-11-27 (#224).
-    { en: "/collections", ar: "/ar/collections/", lastModified: "2026-11-27", priority: "0.90" },
+    // Collections hub: collections added 2026-11-08 to 2026-11-19, counts on 2026-11-27 (#224),
+    // Story riddles added and kids riddles grown on 2026-12-21.
+    { en: "/collections", ar: "/ar/collections/", lastModified: "2026-12-21", priority: "0.90" },
     // Game names changed on 2026-10-25 (see site-worker/src/seo-route-migrations.js).
     { en: "/play", ar: "/ar/play/", lastModified: "2026-10-25", priority: "0.75" },
     // Shuffle Challenge replaced the one-question Daily Challenge on 2026-10-20 (#141);
@@ -840,7 +882,7 @@ function renderSitemap() {
       lastModified: RENAMED_GAME_PATHS.has(`/${slug}`) ? GAME_RENAME_DATE : { en: LAST_MODIFIED, ar: "2026-09-30" },
       priority: "0.35",
     })),
-    ...kidsRoutePairs(),
+    ...kidsSearchRoutePairs(),
   ];
   const entries = pairs.flatMap((pair) => {
     const alternates = { en: `${SITE_ORIGIN}${pair.en}`, ar: `${SITE_ORIGIN}${pair.ar}` };

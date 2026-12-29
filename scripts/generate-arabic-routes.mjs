@@ -42,6 +42,13 @@ const PAGE_ROUTES = [
     runtime: "app",
     title: "ألغاز عربية مع الحل وأسئلة ثقافية وألعاب مجانية | ريدل أرابيا",
     description: "أكثر من 100 لغز مجاني مع الحل، وأسئلة ثقافية في 48 موضوعاً، وكلمات متقاطعة وسودوكو وألعاب كلمات. بالعربية والإنجليزية.",
+    // Page-only Arabic copy for data-i18n-local elements. It lives here, not in
+    // app.js, because the Arabic home page is static and app.js is at its
+    // initial-load size budget (owner request, 29 Dec 2026: Ramadan link).
+    localText: {
+      homeRamadanTitle: "فوازير رمضان 2027",
+      homeRamadanMeta: "30 فزورة مع الحل، واحدة لكل ليلة",
+    },
   },
   {
     source: "mind-lab.html",
@@ -225,6 +232,20 @@ function replaceAttribute(tag, attribute, value) {
   return tag.replace(
     /\s*(\/?)>$/u,
     (_closing, selfClosing) => ` ${attribute}="${encoded}"${selfClosing ? " />" : ">"}`,
+  );
+}
+
+// Elements marked data-i18n-local take their Arabic text from the route's own
+// localText map. Every key must be present, so a new English-only element can
+// never reach the Arabic page untranslated.
+function localizeLocalText(html, route) {
+  return html.replace(
+    /(<([a-z][\w:-]*)\b[^>]*\bdata-i18n-local=(['"])([^'"]+)\3[^>]*>)([\s\S]*?)(<\/\2>)/giu,
+    (match, opening, tagName, quote, key, content, closing) => {
+      const value = route.localText?.[key];
+      if (typeof value !== "string") throw new Error(`${route.source}: data-i18n-local="${key}" has no Arabic text in localText`);
+      return `${opening}${escapeHtml(value)}${closing}`;
+    },
   );
 }
 
@@ -545,6 +566,7 @@ function renderRoute(route) {
   html = setMetadata(html, route, title, description);
   html = localizeStructuredData(html, route, title, description);
   html = localizeDataAttributes(html, translations);
+  html = localizeLocalText(html, route);
   if (route.arabicPath === "/ar/mind-lab/") html = localizeMindLabDirectory(html);
   if (route.runtime === "privacy") html = localizePrivacyOptions(html);
   html = annotateLanguageOptions(html);

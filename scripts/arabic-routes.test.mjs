@@ -251,3 +251,19 @@ test("runtime language controls route physically and discard only the retired la
   assert.match(privacy, /PRIVACY_ROUTES\[state\.lang\]/u);
   assert.doesNotMatch(privacy, /searchParams\.set\(['"]lang['"]/u);
 });
+
+test("both home pages link to the Ramadan riddles in their own language (owner request, 29 Dec 2026)", () => {
+  const english = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const arabic = fs.readFileSync(path.join(root, "ar/index.html"), "utf8");
+  assert.match(english, /<a class="ra-art-link" href="\/ramadan-riddles" data-href-en="\/ramadan-riddles" data-href-ar="\/ar\/fawazir-ramadan\/">/u);
+  assert.match(arabic, /<a class="ra-art-link" href="\/ar\/fawazir-ramadan\/" data-href-en="\/ramadan-riddles" data-href-ar="\/ar\/fawazir-ramadan\/">/u);
+  assert.match(english, /data-i18n-local="homeRamadanTitle">Ramadan riddles 2027</u);
+  assert.match(arabic, /data-i18n-local="homeRamadanTitle">فوازير رمضان 2027</u);
+  assert.match(arabic, /data-i18n-local="homeRamadanMeta">30 فزورة مع الحل، واحدة لكل ليلة</u);
+  for (const [file, html] of [["ar/index.html", arabic], ...fs.readdirSync(path.join(root, "ar"), { recursive: true })
+    .filter((name) => String(name).endsWith(".html")).map((name) => [`ar/${name}`, fs.readFileSync(path.join(root, "ar", String(name)), "utf8")])]) {
+    for (const [, , text] of html.matchAll(/data-i18n-local=(['"])[^'"]+\1[^>]*>([^<]*)</gu)) {
+      assert.match(text, /\p{Script=Arabic}/u, `${file} shows untranslated local text "${text}"`);
+    }
+  }
+});

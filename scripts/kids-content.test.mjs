@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { loadKidsContent, kidsRoutePairs, kidsPath, KIDS_ACTIVITY_FILES } from './generate-kids-pages.mjs';
+import { loadKidsContent, kidsRoutePairs, kidsSearchRoutePairs, kidsPath, KIDS_ACTIVITY_FILES } from './generate-kids-pages.mjs';
 import { isDeployableFile } from './build-static-site.mjs';
 import { kidsImageContractFailures } from './kids-image-contract.mjs';
 
@@ -104,6 +104,11 @@ test('packs and weekly plans reference distinct real activities of the intended 
 });
 
 test('learning pages are crawlable bilingual HTML with a dedicated runtime and safe next steps', () => {
+  // The 480 single activities are for families browsing the kids area, not for search.
+  const searchable = new Set(kidsSearchRoutePairs(content).map(page => page.en));
+  assert.equal(kidsRoutePairs(content).length - searchable.size, content.activities.length);
+  assert.ok(content.activities.every(a => !searchable.has(kidsPath('en', `activities/${a.id}`))));
+  assert.ok(searchable.has(kidsPath('en', 'activities')));
   for(const routes of kidsRoutePairs(content)) for(const lang of ['en','ar']) {
     const html=read(routeFile(routes[lang]));
     assert.ok(html.includes(`<html lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}">`));
@@ -113,7 +118,7 @@ test('learning pages are crawlable bilingual HTML with a dedicated runtime and s
     assert.doesNotMatch(html,/src="\/app\.js|true-crime|battle-mode|data-nav="library" aria-current/);
     assert.match(html,/data-nav="kids" aria-current="page"/);
     assert.equal((html.match(/<h1\b/g)||[]).length,1,routes[lang]);
-    assert.ok(html.includes('content="index,follow,max-image-preview:large"'));
+    assert.ok(html.includes(`content="${searchable.has(routes.en) ? 'index' : 'noindex'},follow,max-image-preview:large"`), routes[lang]);
   }
   for(const a of content.activities) for(const lang of ['en','ar']) {
     const html=read(routeFile(kidsPath(lang,`activities/${a.id}`)));

@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { siteHeader, navigationScript } from "./site-navigation-markup.mjs";
-import { kidsRoutePairs } from "./generate-kids-pages.mjs";
+import { kidsSearchRoutePairs } from "./generate-kids-pages.mjs";
 import { illustrationMarkup, SECTION_ILLUSTRATIONS, COLLECTION_ILLUSTRATIONS, TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import { AR_COUNT, arabicCount } from "../arabic-count.js";
 import { applyShareImage } from "./share-images.mjs";
@@ -232,8 +232,9 @@ function loadPageCards(page) {
 // Piece of Cake cards are open to every visitor. Harder cards need a free
 // account: account-gate.js hides `.members-only` for guests, and the page says
 // so with schema.org's registration-wall markup so the text may stay in the HTML.
-// A page marked `openToAll` (the seasonal Ramadan riddles) shows every card to
-// every visitor.
+// A page marked `openToAll` shows every card to every visitor. Since 28 Dec 2026
+// that is every collection page: people arrive on them from a search result that
+// promises the riddles and their answers (docs/ACCOUNT-GATE.md).
 function membersOnly(card, page) {
   return !page?.openToAll && card.difficulty !== "easy";
 }
@@ -881,7 +882,7 @@ function renderSitemap() {
       lastModified: RENAMED_GAME_PATHS.has(`/${slug}`) ? GAME_RENAME_DATE : { en: LAST_MODIFIED, ar: "2026-09-30" },
       priority: "0.35",
     })),
-    ...kidsRoutePairs(),
+    ...kidsSearchRoutePairs(),
   ];
   const entries = pairs.flatMap((pair) => {
     const alternates = { en: `${SITE_ORIGIN}${pair.en}`, ar: `${SITE_ORIGIN}${pair.ar}` };

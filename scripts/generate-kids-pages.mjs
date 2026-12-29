@@ -42,6 +42,11 @@ export function loadKidsContent() {
   }
   return { schemaVersion: 1, activities, ...makeResources(activities), legacy: loadLegacy(root) };
 }
+// Since 28 Dec 2026 the 480 single-activity pages (960 with Arabic) stay out of
+// search: they were 80% of the sitemap and brought 10 of 690 Google clicks in
+// three months. They keep `noindex,follow`, so families still open them from the
+// hub, age, area, plan and pack pages, which stay in search.
+export const isKidsActivitySuffix = suffix => suffix.startsWith('activities/');
 export function kidsRoutePairs(content = loadKidsContent()) {
   const suffixes = ['', 'activities', 'printables', 'weekly-plans', 'parents', 'riddles',
     ...content.ages.map(a => `ages/${a.id}`), ...content.areas.map(a => `areas/${a.id}`),
@@ -51,6 +56,8 @@ export function kidsRoutePairs(content = loadKidsContent()) {
   const updated = new Set(['', 'riddles']);
   return suffixes.map(suffix => ({ en: kidsPath('en', suffix), ar: kidsPath('ar', suffix), priority: suffix ? '0.65' : '0.90', lastModified: updated.has(suffix) ? '2026-10-25' : '2026-09-30' }));
 }
+export const kidsSearchRoutePairs = content => kidsRoutePairs(content)
+  .filter(page => !isKidsActivitySuffix(page.en.slice(kidsBase('en').length + 1).replace(/^activities\/$/, '')));
 
 const formats = { story: pair('Story', 'قصة'), puzzle: pair('Puzzle', 'لغز'), game: pair('Game', 'لعبة'), making: pair('Making', 'صنع'), experiment: pair('Experiment', 'تجربة'), movement: pair('Movement', 'حركة') };
 const materials = { none: pair('No materials', 'دون مواد'), paper: pair('Paper & pencils', 'ورق وأقلام'), household: pair('Household objects', 'أشياء منزلية'), craft: pair('Simple craft supplies', 'أدوات أشغال بسيطة') };
@@ -89,7 +96,7 @@ function layout({lang, suffix = '', title: visibleTitle, seoTitle, description: 
   <link rel="alternate" hreflang="en" href="${origin}${kidsPath('en', suffix)}" />
   <link rel="alternate" hreflang="ar" href="${origin}${kidsPath('ar', suffix)}" />
   <link rel="alternate" hreflang="x-default" href="${origin}${kidsPath('en', suffix)}" />
-  <meta name="robots" content="${type === 'toolkit' ? 'noindex' : 'index'},follow,max-image-preview:large" />
+  <meta name="robots" content="${type === 'toolkit' || isKidsActivitySuffix(suffix) ? 'noindex' : 'index'},follow,max-image-preview:large" />
   <meta property="og:title" content="${e(name)}" /><meta property="og:description" content="${e(metaDescription)}" />
   <meta property="og:type" content="website" /><meta property="og:url" content="${origin}${canonical}" />
   <meta property="og:locale" content="${lang === 'ar' ? 'ar_AE' : 'en_US'}" /><meta property="og:site_name" content="Riddle Arabia" />

@@ -45,14 +45,20 @@ current game list rather than copying quiz content.
 Mind Lab, Play, Daily, Privacy, Akshifha, and the ten classic game routes remain
 indexable. Thirteen new bilingual puzzle destinations add twelve playable
 engines and one Bonus collection. With the bilingual Kids Learning & Play
-pages the sitemap lists 1,200 canonical URLs (112 core pages plus 1,088 kids
-pages); `sitemap.xml` contains only indexable canonicals. Pages added after a
+pages the sitemap lists 244 canonical URLs (116 core pages plus 128 kids
+pages); `sitemap.xml` contains only indexable canonicals. Until 28 Dec 2026 it
+also listed the 480 single kids activities in both languages (960 URLs). Those
+pages stay open and linked but are `noindex,follow` and out of the sitemap
+(`kidsSearchRoutePairs()`): they were 80% of the sitemap, short and close to one
+another in form, and brought 10 of 690 Google clicks in three months. Put them
+back by reverting that change, not by hand editing pages. Pages added after a
 release carry a `sitemapGeneration` tag listed in `COLLECTION_GENERATIONS` in
 `scripts/monitor-production.mjs` (`collections-2026-11`, `collections-2026-11b`,
 `collections-2026-11c`, `collections-2026-11d`, `collections-2026-12`, `collections-2026-12b`).
-Each generation's inventory is an accepted exact-version release baseline, so a
-release that adds the next generation proves the previous one while the candidate
-must publish the full inventory. To add pages: tag them with a new generation and
+Each generation's inventory (with the kids activities it listed then) is an
+accepted exact-version release baseline, so a release that adds the next
+generation proves the previous one while the candidate must publish the current
+inventory. To add pages: tag them with a new generation and
 append it to `COLLECTION_GENERATIONS`. Search-engine
 submission is described in `docs/SEARCH-DISCOVERY.md`.
 
@@ -139,11 +145,14 @@ Families such as funny or religious riddles would need new cards, because the Cl
 topic has no unfeatured cards left; they are not part of this change. Compare Search Console
 indexing and positions for these pages about four weeks after Google re-crawls them.
 
-## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026)
+## Registration wall (since 17 Nov 2026; games opened 19 Dec 2026, collections 28 Dec 2026)
 
-Guests see Piece of Cake cards; harder cards need a free account
-(`docs/ACCOUNT-GATE.md`). Harder cards on the collection pages keep their text in
-the HTML with class `members-only`, and each such page carries a `WebPage` node
+Every collection page is marked `openToAll`, so it shows all its cards to guests and declares
+`isAccessibleForFree: true`. On topic pages guests see Piece of Cake cards; harder cards need a
+free account (`docs/ACCOUNT-GATE.md`).
+
+If a collection is ever gated again (by removing `openToAll`), harder cards keep their text in
+the HTML with class `members-only`, and the page carries a `WebPage` node
 with `isAccessibleForFree: false` and a `hasPart` `WebPageElement` whose
 `cssSelector` is `.members-only`. That is the markup Google documents for content
 behind a registration wall, so serving the text to crawlers is not cloaking.

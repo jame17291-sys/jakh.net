@@ -25,6 +25,8 @@ import {
   includesPredecessorMarker,
   COLLECTION_EXPANSION_SITEMAP_PATHS,
   COLLECTION_GENERATION_SITEMAP_PATHS,
+  KIDS_ACTIVITY_PATHS,
+  PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS,
   QUARANTINED_CATEGORY_SLUGS,
   QUARANTINED_SITE_ROUTES,
   PRIMARY_SITE_ORIGIN,
@@ -657,7 +659,7 @@ test("only an exact-version release baseline accepts coherent pre-kids navigatio
 
     const candidate = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: predecessor() });
     assert.match(candidate.failures.find(({ name }) => name === "Site: Home")?.message || "", /5 destination links/u);
-    assert.match(candidate.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /78 URLs instead of 1204/u);
+    assert.match(candidate.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /78 URLs instead of 244/u);
 
     const mixed = await runProductionMonitor({ ...options, fetchImpl: predecessor({ mixedRoute: "/ar/daily/" }) });
     assert.match(mixed.failures.find(({ name }) => name === "Site: Arabic Shuffle Challenge")?.message || "", /4 destination links/u);
@@ -692,7 +694,7 @@ test("only an exact-version release baseline accepts the complete 52-URL pre-puz
     assert.equal(baseline.results.find(({ name }) => name === "Site: sitemap")?.workerVersionId, FIXTURE_WORKER_VERSION);
 
     const candidate = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: fetchPredecessor });
-    assert.match(candidate.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /52 URLs instead of 1204/u);
+    assert.match(candidate.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /52 URLs instead of 244/u);
 
     for (const paths of [
       [...PRE_PUZZLE_SITEMAP_PATHS.slice(1), "/unexpected-indexable-route"],
@@ -739,7 +741,7 @@ test("the exact-version pre-party release is a rollback target while current che
     assert.equal(proof.safe, true, JSON.stringify(proof));
 
     const current = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: predecessorFetch });
-    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1166 URLs instead of 1204/u);
+    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1166 URLs instead of 244/u);
     for (const route of PARTY_GAME_HTML_ROUTES) {
       assert.ok(current.failures.some(({ name }) => name === `Site: ${route.name}`), `${route.path} must work on the candidate`);
     }
@@ -787,7 +789,7 @@ test("the exact-version pre-friendship-arcade release permits the existing party
     assert.deepEqual(baseline.failures, []);
     assert.deepEqual(requestedNewGames, [], "The verified predecessor predates only the new friendship arcade routes");
     const current = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: predecessor });
-    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1170 URLs instead of 1204/u);
+    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1170 URLs instead of 244/u);
     for (const route of PARTY_GAME_HTML_ROUTES.filter(({ friendshipArcade }) => friendshipArcade)) {
       assert.ok(current.failures.some(({ name }) => name === `Site: ${route.name}`), `${route.path} must work on the candidate`);
     }
@@ -840,7 +842,7 @@ test("the exact-version pre-collection-expansion release predates only the Math 
     assert.deepEqual(baseline.failures, []);
     assert.deepEqual(requestedNewCollections, [], "The verified predecessor predates only the new collection routes");
     const current = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: predecessor });
-    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1176 URLs instead of 1204/u);
+    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1176 URLs instead of 244/u);
     for (const paths of [
       [...PRE_COLLECTION_EXPANSION_SITEMAP_PATHS, "/math-riddles"],
       [...PRE_COLLECTION_EXPANSION_SITEMAP_PATHS.slice(1), "/hard-riddles"],
@@ -855,10 +857,10 @@ test("the exact-version pre-collection-expansion release predates only the Math 
   });
 });
 
-test("each earlier collection generation is an exact-version predecessor; the current one is not", async () => {
+test("every collection generation, which still listed the kids activities, is an exact-version predecessor", async () => {
   await withFixture({ productionSite: true }, async (fixtureOrigin) => {
     const options = productionFixtureOptions(fixtureOrigin);
-    const [firstGeneration, secondGeneration, thirdGeneration, fourthGeneration, fifthGeneration, current] = COLLECTION_GENERATION_SITEMAP_PATHS;
+    const [firstGeneration, secondGeneration, thirdGeneration, fourthGeneration, fifthGeneration, sixthGeneration] = COLLECTION_GENERATION_SITEMAP_PATHS;
     const secondGenerationPaths = new Set(secondGeneration.filter((path) => !firstGeneration.includes(path)));
     assert.deepEqual([...secondGenerationPaths].sort(), [
       "/ar/alam-alduwal/", "/ar/asila-ilmiya/", "/ar/asila-jughrafiya/", "/ar/asila-kurat-alqadam/",
@@ -875,7 +877,7 @@ test("each earlier collection generation is an exact-version predecessor; the cu
     ]);
     const fifthGenerationPaths = new Set(fifthGeneration.filter((path) => !fourthGeneration.includes(path)));
     assert.deepEqual([...fifthGenerationPaths].sort(), ["/ar/fawazir-ramadan/", "/ramadan-riddles"]);
-    const sixthGenerationPaths = new Set(current.filter((path) => !fifthGeneration.includes(path)));
+    const sixthGenerationPaths = new Set(sixthGeneration.filter((path) => !fifthGeneration.includes(path)));
     assert.deepEqual([...sixthGenerationPaths].sort(), ["/ar/alghaz-qissiya/", "/story-riddles"]);
     const serveSitemap = (paths) => async (input, init) => {
       const pathname = new URL(input).pathname;
@@ -887,15 +889,23 @@ test("each earlier collection generation is an exact-version predecessor; the cu
       }
       return options.fetchImpl(input, init);
     };
-    // Production at the first generation (1,180 URLs), the second (1,188), the third (1,196), the fourth (1,200)
-    // or the fifth (1,202) is accepted as the release baseline.
-    for (const generation of [firstGeneration, secondGeneration, thirdGeneration, fourthGeneration, fifthGeneration]) {
+    // Production at the first generation (1,180 URLs), the second (1,188), the third (1,196), the fourth (1,200),
+    // the fifth (1,202) or the sixth (1,204) is accepted as the release baseline.
+    for (const generation of COLLECTION_GENERATION_SITEMAP_PATHS) {
       const baseline = await runProductionMonitor({ ...options, fetchImpl: serveSitemap(generation) });
       assert.deepEqual(baseline.failures, [], `${generation.length} URLs`);
     }
     // The same production fails the current contract, naming the missing count.
     const asCurrent = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: serveSitemap(fifthGeneration) });
-    assert.match(asCurrent.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1202 URLs instead of 1204/u);
+    assert.match(asCurrent.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1202 URLs instead of 244/u);
+    // So does the last inventory with the kids activities: a candidate must drop them.
+    const withActivities = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: serveSitemap(sixthGeneration) });
+    assert.match(withActivities.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1204 URLs instead of 244/u);
+    // A sitemap that drops only some of the activities is neither.
+    for (const siteContract of ["release-baseline", "current"]) {
+      const half = await runProductionMonitor({ ...options, siteContract, fetchImpl: serveSitemap([...INDEXABLE_SITEMAP_PATHS, ...KIDS_ACTIVITY_PATHS.slice(0, 480)]) });
+      assert.ok(half.failures.some(({ name }) => name === "Site: sitemap"), siteContract);
+    }
     // A partial sixth generation is neither a predecessor nor current.
     const partial = await runProductionMonitor({ ...options, fetchImpl: serveSitemap([...fifthGeneration, "/story-riddles"]) });
     assert.ok(partial.failures.some(({ name }) => name === "Site: sitemap"));
@@ -941,7 +951,6 @@ test("privacy controls require a real script source and verify immutable filenam
 test("the actual generated sitemap fits its budget while oversized, altered and unidentified responses fail", async () => {
   const sitemap = readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8");
   const actualBytes = Buffer.byteLength(sitemap);
-  assert.ok(actualBytes > 300_000, "Use the expanded generated XML that exceeded the old budget");
   assert.match(sitemap, /xhtml:link/u, "Include the real alternate-language markup, not a minimal fixture");
   await withFixture({ productionSite: true }, async (fixtureOrigin) => {
     const options = productionFixtureOptions(fixtureOrigin, { siteContract: "current" });
@@ -956,6 +965,12 @@ test("the actual generated sitemap fits its budget while oversized, altered and 
     assert.deepEqual(summary.failures, []);
     assert.equal(summary.results.find(({ name }) => name === "Site: sitemap")?.bytes, actualBytes);
     assert.equal(summary.results.find(({ name }) => name === "Site: sitemap")?.workerVersionId, FIXTURE_WORKER_VERSION);
+
+    // A sitemap past the former 300 kB budget is still accepted.
+    const expanded = sitemap + `<!--${" ".repeat(400_000 - actualBytes)}-->`;
+    assert.ok(Buffer.byteLength(expanded) > 300_000);
+    const large = await runProductionMonitor({ ...options, fetchImpl: withSitemap(expanded) });
+    assert.deepEqual(large.failures, []);
 
     // Preserve all valid URLs and alternate links while exceeding the byte cap
     // by exactly one byte, so only the response-size guard can reject this XML.
@@ -1330,7 +1345,7 @@ test("the exact-version pre-rename release keeps its former game addresses while
 
     const current = await runProductionMonitor({ ...options, siteContract: "current", fetchImpl: predecessor() });
     assert.equal(current.gameRouteInventory, "current");
-    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /missing one or more focused/u);
+    assert.match(current.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1204 URLs instead of 244/u);
     for (const route of renamedRoutes) {
       assert.ok(current.failures.some(({ name }) => name === `Site: ${route.name}`), `${route.path} must work on the candidate`);
     }
@@ -1355,7 +1370,7 @@ test("the exact-version pre-rename release keeps its former game addresses while
 });
 
 test("production monitor follows the focused sitemap inventory", () => {
-  assert.equal(INDEXABLE_SITEMAP_PATHS.length, 1204);
+  assert.equal(INDEXABLE_SITEMAP_PATHS.length, 244);
   assert.equal(PRE_COLLECTION_EXPANSION_SITEMAP_PATHS.length, 1176);
   assert.equal(COLLECTION_EXPANSION_SITEMAP_PATHS.length, 4);
   assert.deepEqual(COLLECTION_GENERATION_SITEMAP_PATHS.map((paths) => paths.length), [1180, 1188, 1196, 1200, 1202, 1204]);
@@ -1388,8 +1403,14 @@ test("production monitor follows the focused sitemap inventory", () => {
     assert.ok(!INDEXABLE_SITEMAP_PATHS.includes(path), `${path} is a former address`);
     assert.ok(PRE_GAME_RENAME_SITEMAP_PATHS.includes(path), `${path} remains in the pre-rename predecessor inventory`);
   }
-  assert.equal(PRE_GAME_RENAME_SITEMAP_PATHS.length, INDEXABLE_SITEMAP_PATHS.length);
-  assert.equal(PRE_GAME_RENAME_SITEMAP_PATHS.filter((path, index) => path !== INDEXABLE_SITEMAP_PATHS[index]).length, 14);
+  assert.equal(PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS.length, 1204);
+  assert.equal(PRE_GAME_RENAME_SITEMAP_PATHS.length, PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS.length);
+  assert.equal(PRE_GAME_RENAME_SITEMAP_PATHS.filter((path, index) => path !== PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS[index]).length, 14);
+  assert.equal(KIDS_ACTIVITY_PATHS.length, 960);
+  assert.ok(KIDS_ACTIVITY_PATHS.every((path) => /\/kids-riddles\/activities\/kids-[^/]+\/$/u.test(path)));
+  assert.deepEqual([...INDEXABLE_SITEMAP_PATHS, ...KIDS_ACTIVITY_PATHS].sort(), [...PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS].sort(),
+    "Only the single kids activities left the sitemap");
+  for (const path of ["/kids-riddles/activities/", "/ar/topics/kids-riddles/activities/"]) assert.ok(INDEXABLE_SITEMAP_PATHS.includes(path));
   for (const path of ["/kids-riddles", "/ar/topics/kids-riddles/", "/kids-riddles/ages/3-4/", "/ar/topics/kids-riddles/printables/"]) {
     assert.ok(INDEXABLE_SITEMAP_PATHS.includes(path));
     assert.ok(!PRE_KIDS_SITEMAP_PATHS.includes(path));
@@ -1813,7 +1834,7 @@ test("an incomplete sitemap from the expected Worker fails without a propagation
       logger: quietLogger(),
     });
     assert.equal(sitemapAttempts, 1);
-    assert.match(summary.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1170 URLs instead of 1204/u);
+    assert.match(summary.failures.find(({ name }) => name === "Site: sitemap")?.message || "", /1170 URLs instead of 244/u);
   });
 });
 

@@ -1,5 +1,5 @@
 import { pageIdentity, shareImageFor } from "./share-images.mjs";
-import { kidsRoutePairs } from './generate-kids-pages.mjs';
+import { kidsSearchRoutePairs } from './generate-kids-pages.mjs';
 import { TOPIC_ILLUSTRATIONS } from "../site-illustrations.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -346,7 +346,7 @@ test("the sitemap is exactly the compact indexable architecture", () => {
     ...RIDDLE_ARABIA_GAME_CATALOG.map((game) => [`/${game.slug}`, `/ar/games/${game.slug}/`]),
     ...RIDDLE_ARABIA_PUZZLE_CATALOG.map((game) => [game.paths.en, game.paths.ar]),
     ...PRESERVED_GAME_SLUGS.map((slug) => [`/${slug}`, `/ar/games/${slug}/`]),
-    ...kidsRoutePairs().map(page => [page.en, page.ar]),
+    ...kidsSearchRoutePairs().map(page => [page.en, page.ar]),
   ];
   const entries = sitemapEntries();
   const urls = entries.map((entry) => entry.loc);

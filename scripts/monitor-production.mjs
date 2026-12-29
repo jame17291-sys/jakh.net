@@ -16,7 +16,7 @@ import {
   RETIRED_SEO_ROUTE_REDIRECTS,
 } from "../site-worker/src/seo-route-migrations.js";
 import { RETIRED_TOPIC_REDIRECTS, arabicTopicPath, englishTopicPath } from "../site-worker/src/topic-route-migrations.js";
-import { kidsRoutePairs } from "./generate-kids-pages.mjs";
+import { kidsRoutePairs, kidsSearchRoutePairs } from "./generate-kids-pages.mjs";
 
 export const PRIMARY_SITE_ORIGIN = "https://riddlearabia.com";
 export const PRIMARY_API_ORIGIN = "https://api.riddlearabia.com";
@@ -233,7 +233,14 @@ export const COLLECTION_GENERATION_SITEMAP_PATHS = Object.freeze(COLLECTION_GENE
   return [...layers, Object.freeze([...previous, ...collectionPathsFor(generation)])];
 }, []));
 
-export const INDEXABLE_SITEMAP_PATHS = COLLECTION_GENERATION_SITEMAP_PATHS[COLLECTION_GENERATION_SITEMAP_PATHS.length - 1];
+// Until 28 Dec 2026 the sitemap also listed every single kids activity. The
+// collection generations above keep that full inventory, so all of them are now
+// predecessors that only an exact-version release baseline may still serve.
+export const PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS = COLLECTION_GENERATION_SITEMAP_PATHS[COLLECTION_GENERATION_SITEMAP_PATHS.length - 1];
+const KIDS_SEARCH_PATHS = new Set(kidsSearchRoutePairs().flatMap((page) => [page.en, page.ar]));
+export const KIDS_ACTIVITY_PATHS = Object.freeze(kidsRoutePairs().flatMap((page) => [page.en, page.ar]).filter((path) => !KIDS_SEARCH_PATHS.has(path)));
+const KIDS_ACTIVITY_PATH_SET = new Set(KIDS_ACTIVITY_PATHS);
+export const INDEXABLE_SITEMAP_PATHS = Object.freeze(PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS.filter((path) => !KIDS_ACTIVITY_PATH_SET.has(path)));
 
 export const PRE_NAVIGATION_SITEMAP_PATHS = Object.freeze(
   PRE_PUZZLE_SITEMAP_PATHS.filter((path) => !["/daily", "/ar/daily/"].includes(path)),
@@ -251,7 +258,7 @@ export function preRenameGamePath(pathname) {
   return PRE_RENAME_GAME_PATHS.get(pathname) || pathname;
 }
 
-export const PRE_GAME_RENAME_SITEMAP_PATHS = Object.freeze(INDEXABLE_SITEMAP_PATHS.map(preRenameGamePath));
+export const PRE_GAME_RENAME_SITEMAP_PATHS = Object.freeze(PRE_KIDS_ACTIVITY_REMOVAL_SITEMAP_PATHS.map(preRenameGamePath));
 
 // An exact-version release baseline may still serve the label from before
 // Shuffle Challenge replaced the daily question; candidates need the new one.
@@ -777,10 +784,10 @@ export async function runProductionMonitor(options = {}) {
       && navigationLayout === "current" && includeKidsNavigation
       && urls.length === preFriendshipArcadeUrls.length
       && preFriendshipArcadeUrls.every((url) => urls.includes(url));
-    // Any earlier collection generation (or the inventory just before the first)
-    // is an exact-version predecessor; the current generation is never one.
+    // Every collection generation (or the inventory just before the first) still
+    // listed the kids activities, so each is an exact-version predecessor.
     const collectionPredecessorPaths = config.siteContract === "release-baseline" && navigationLayout === "current" && includeKidsNavigation
-      ? [PRE_COLLECTION_EXPANSION_SITEMAP_PATHS, ...COLLECTION_GENERATION_SITEMAP_PATHS.slice(0, -1)].find((paths) => {
+      ? [PRE_COLLECTION_EXPANSION_SITEMAP_PATHS, ...COLLECTION_GENERATION_SITEMAP_PATHS].find((paths) => {
         const layerUrls = inventoryPaths(paths).map((pathname) => new URL(pathname, config.siteOrigin).href);
         return urls.length === layerUrls.length && layerUrls.every((url) => urls.includes(url));
       }) || null

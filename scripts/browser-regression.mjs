@@ -145,19 +145,6 @@ async function mockApi(context, { battle = null, profile = null, member = true }
 // aside one WebKit log line that only means "the test left this page".
 const trackPageErrors = (page) => trackEnginePageErrors(page, { engine: BROWSER_ENGINE });
 
-// The account gate hides play areas with a <style> it adds when it runs. WebKit
-// does not apply a newly added <style> until stylesheets that are still loading
-// have arrived (a puzzle page fetches its own CSS at the same moment), so the
-// registration panel can be on the page a few frames before the play area
-// disappears. Only the page's loading line shows in that gap: a puzzle is
-// mounted after its stylesheet. Allow the gate that short settling time, then
-// require the area to be hidden.
-async function assertHiddenFromGuest(page, selector, message) {
-  const target = page.locator(selector).first();
-  await target.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => {});
-  assert.equal(await target.isVisible(), false, message);
-}
-
 async function createContext(browser, options = {}, mockOptions = {}) {
   const compatibleOptions = { ...options };
   if (BROWSER_ENGINE === "firefox") delete compatibleOptions.isMobile;
@@ -1190,16 +1177,15 @@ async function main() {
         }
 
         // The levels panel opens the registration form, not the sign-in form.
-        await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("section.ra-gate a.ra-gate-primary").click();
+        await page.goto(`${baseUrl}/math`, { waitUntil: NAVIGATION_READY_EVENT });
+        await page.locator("#raLevelsGate a.ra-gate-primary").click();
         await page.locator('#tabRegister[aria-selected="true"]').waitFor({ state: "visible" });
-        assert.equal(new URL(page.url()).searchParams.get("next"), "/riddles");
+        assert.equal(new URL(page.url()).searchParams.get("next"), "/math");
 
-        // Collection pages keep Piece of Cake open and lock the rest behind one panel.
         await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("section.ra-gate").waitFor({ state: "visible" });
         // Every header offers a guest one clear way in, on a single row on phones.
         const signUp = page.locator(".site-utilities a.ra-signup");
+        await signUp.waitFor({ state: "visible" });
         assert.equal(await signUp.textContent(), "Sign up free");
         assert.equal(await signUp.getAttribute("href"), "/mind-lab?profile=1&signup=1&next=%2Friddles");
         assert.equal(await page.locator(".site-utilities [data-site-profile]").isVisible(), false, "the phone header swaps Profile for the sign-up button");
@@ -1227,20 +1213,15 @@ async function main() {
         await page.setViewportSize({ width: 390, height: 844 });
         await signUp.click();
         await page.locator('#tabRegister[aria-selected="true"]').waitFor({ state: "visible" });
-        await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
-        await page.locator("section.ra-gate").waitFor({ state: "visible" });
-        const collection = await page.evaluate(() => {
-          const cards = [...document.querySelectorAll(".seo-qa-card")];
-          return {
-            total: cards.length,
-            visibleLocked: cards.filter(card => card.classList.contains("members-only") && card.offsetParent).length,
-            visibleOpen: cards.filter(card => !card.classList.contains("members-only") && card.offsetParent).length,
-            open: cards.filter(card => !card.classList.contains("members-only")).length,
-          };
-        });
-        assert.equal(collection.total, 50);
-        assert.equal(collection.visibleLocked, 0, "no harder card is shown to a guest");
-        assert.ok(collection.open >= 5 && collection.visibleOpen === collection.open, "every Piece of Cake card stays open");
+        // Collection pages answer a search, so since 28 Dec 2026 they show every card to a guest.
+        for (const [path, total] of [["/riddles", 50], ["/ar/alghaz-saaba/", 50]]) {
+          await page.goto(`${baseUrl}${path}`, { waitUntil: NAVIGATION_READY_EVENT });
+          await signUp.waitFor({ state: "visible" });
+          assert.deepEqual(await page.evaluate(() => {
+            const cards = [...document.querySelectorAll(".seo-qa-card")];
+            return { total: cards.length, visible: cards.filter(card => card.getClientRects().length > 0).length, gates: document.querySelectorAll("section.ra-gate").length };
+          }), { total, visible: total, gates: 0 }, `${path}: a guest sees every card`);
+        }
 
         // Topic pages show Piece of Cake only, and a harder level opens the prompt.
         await page.goto(`${baseUrl}/math`, { waitUntil: NAVIGATION_READY_EVENT });
@@ -1271,10 +1252,6 @@ async function main() {
         await page.locator(".kids-detail-layout").waitFor({ state: "visible" });
         assert.equal(await page.locator(".ra-gate").count(), 0, "the kids area asks for no account");
         assert.equal(await page.locator(".site-utilities a.ra-signup").count(), 0, "kids pages carry no sign-up button");
-        await page.goto(`${baseUrl}/riddles`, { waitUntil: NAVIGATION_READY_EVENT });
-        // Some engines report navigation before deferred scripts have run.
-        await page.locator("section.ra-gate").waitFor({ state: "visible" });
-        await assertHiddenFromGuest(page, ".seo-qa-card.members-only", "harder levels stay for members");
 
         // Signing in is acknowledged once, on the next page; the home page greets a member.
         await page.evaluate(() => { localStorage.setItem("ra-member", "1"); sessionStorage.setItem("ra-welcome", "1"); localStorage.setItem("ra-shuffle-streak-v1", JSON.stringify({ v: 1, last: new Date().toLocaleDateString("en-CA"), count: 3, best: 3 })); });

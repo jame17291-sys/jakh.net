@@ -53,8 +53,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
     // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/riddles", ar: "/ar/alghaz/" },
+    openToAll: true,
     titles: {
       en: "50 Riddles With Answers, Easy to Hard | Riddle Arabia",
       ar: "ألغاز مع الحل: 50 لغزاً من السهل إلى الصعب | ريدل أرابيا",
@@ -137,8 +139,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
     // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/arabic-riddles", ar: "/ar/alghaz-arabiya/" },
+    openToAll: true,
     titles: {
       en: "30 Arabic Riddles With Answers (English Too) | Riddle Arabia",
       ar: "ألغاز عربية مع الحل: 30 لغزاً للتخمين | ريدل أرابيا",
@@ -199,8 +203,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
     // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/logic-challenges", ar: "/ar/alghaz-mantiq/" },
+    openToAll: true,
     titles: {
       en: "30 Logic Puzzles & Brain Teasers With Answers | Riddle Arabia",
       ar: "30 لغزاً منطقياً ولغز ذكاء مع الحل | ريدل أرابيا",
@@ -338,8 +344,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/general-knowledge", ar: "/ar/malumat-amma/" },
+    openToAll: true,
     titles: {
       en: "30 Arabic Trivia Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً ثقافياً ومعلومات عامة مع الأجوبة | ريدل أرابيا",
@@ -401,8 +409,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // existing focus on ancient civilizations, Islamic and Ottoman history, cities and scholarship.
     // Search titles and descriptions rewritten for click-through the same day.
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/arabia-quiz", ar: "/ar/tarikh-al-arab/" },
+    openToAll: true,
     titles: {
       en: "30 Arab & Middle East History Quiz Questions | Riddle Arabia",
       ar: "30 سؤالاً عن تاريخ العرب والشرق الأوسط مع الأجوبة | ريدل أرابيا",
@@ -466,8 +476,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Cards removed in the 2026-10-25 phase-2 content pass replaced with current cards of the same topic.
     // Search titles and descriptions rewritten for click-through on 2026-11-08.
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; related-collection counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/spacetoon-nostalgia", ar: "/ar/hanin-spacetoon/" },
+    openToAll: true,
     titles: {
       en: "Spacetoon Nostalgia Quiz: 8 Questions | Riddle Arabia",
       ar: "اختبار حنين سبيستون: 8 أسئلة | ريدل أرابيا",
@@ -512,8 +524,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
     // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/math-riddles", ar: "/ar/alghaz-riyadiyat/" },
+    openToAll: true,
     titles: {
       en: "60 Math Riddles With Answers, Easy to Hard | Riddle Arabia",
       ar: "ألغاز رياضية مع الحل: 60 لغز أرقام وذكاء | ريدل أرابيا",
@@ -610,8 +624,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // Arabic search title and description rewritten on 2026-12-08 to lead with the searched phrase
     // (Search Console, 28 days to 6 Dec 2026: Arabic CTR 1.2 to 2.1% at positions 7 to 10).
     // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/hard-riddles", ar: "/ar/alghaz-saaba/" },
+    openToAll: true,
     titles: {
       en: "50 Hard Riddles With Answers (Brain Teasers) | Riddle Arabia",
       ar: "ألغاز صعبة مع الحل: 50 لغز ذكاء للكبار | ريدل أرابيا",
@@ -692,8 +708,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09: 30 science questions from the Science topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/science-trivia", ar: "/ar/asila-ilmiya/" },
+    openToAll: true,
     titles: {
       en: "30 Science Trivia Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً علمياً مع الأجوبة | ريدل أرابيا",
@@ -755,8 +773,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09: 30 geography questions from the Geography topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/geography-quiz", ar: "/ar/asila-jughrafiya/" },
+    openToAll: true,
     titles: {
       en: "30 Geography Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً في الجغرافيا مع الأجوبة | ريدل أرابيا",
@@ -818,8 +838,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09: 30 football questions from the Football topic, easy to expert. Cards tied to 2025-26 results are left out so the page stays true without upkeep.
     sitemapGeneration: "collections-2026-11b",
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/football-quiz", ar: "/ar/asila-kurat-alqadam/" },
+    openToAll: true,
     titles: {
       en: "30 Football Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً في كرة القدم مع الأجوبة | ريدل أرابيا",
@@ -881,8 +903,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09: 30 flag questions from the Flags topic, easy to expert.
     sitemapGeneration: "collections-2026-11b",
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/flags-quiz", ar: "/ar/alam-alduwal/" },
+    openToAll: true,
     titles: {
       en: "30 Flag Quiz Questions & Answers (World Flags) | Riddle Arabia",
       ar: "30 سؤالاً عن أعلام الدول مع الأجوبة | ريدل أرابيا",
@@ -944,8 +968,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09 (round three): 30 world-history questions from the History topic, easy to expert. The two cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
     // Sitemap date corrected on 2026-12-03: account-gate markup and members-only cards on 2026-11-18.
-    lastModified: "2026-11-18",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/history-quiz", ar: "/ar/asila-tarikhiya/" },
+    openToAll: true,
     titles: {
       en: "30 History Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً في التاريخ مع الأجوبة | ريدل أرابيا",
@@ -1007,8 +1033,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09 (round three): 30 animal questions from the Animal Kingdom topic, easy to expert, with the Arabian wildlife cards included. The three cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19.
-    lastModified: "2026-11-19",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/animal-quiz", ar: "/ar/asila-an-alhayawanat/" },
+    openToAll: true,
     titles: {
       en: "30 Animal Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً عن الحيوانات مع الأجوبة | ريدل أرابيا",
@@ -1070,8 +1098,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09 (round three): 30 space questions from the Space & Astronomy topic, easy to expert, with the Arab astronomy cards included. The three cards already on General knowledge are not reused.
     sitemapGeneration: "collections-2026-11c",
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19.
-    lastModified: "2026-11-19",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/space-quiz", ar: "/ar/asila-an-alfadaa/" },
+    openToAll: true,
     titles: {
       en: "30 Space Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً عن الفضاء مع الأجوبة | ريدل أرابيا",
@@ -1133,8 +1163,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // New collection on 2026-11-09 (round three): 30 anime questions, three from each of the ten series in the Anime topic, easy to expert.
     sitemapGeneration: "collections-2026-11c",
     // Sitemap date corrected on 2026-12-03: account-gate markup on 2026-11-18; "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
-    lastModified: "2026-11-27",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/anime-quiz", ar: "/ar/asila-anime/" },
+    openToAll: true,
     titles: {
       en: "30 Anime Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً عن الأنمي مع الأجوبة | ريدل أرابيا",
@@ -1197,8 +1229,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     sitemapGeneration: "collections-2026-11d",
     // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
     // "Keep exploring" links changed on 2026-12-21 when Story riddles joined the list.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/tv-quiz", ar: "/ar/asila-musalsalat/" },
+    openToAll: true,
     titles: {
       en: "30 TV Show Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً عن المسلسلات مع الأجوبة | ريدل أرابيا",
@@ -1261,8 +1295,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     sitemapGeneration: "collections-2026-11d",
     // Sitemap date corrected on 2026-12-03: "Keep exploring" links on 2026-11-19 and counts on 2026-11-27.
     // "Keep exploring" links changed on 2026-12-21 when Story riddles joined the list.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/psychology-quiz", ar: "/ar/asila-ilm-alnafs/" },
+    openToAll: true,
     titles: {
       en: "30 Psychology Quiz Questions & Answers | Riddle Arabia",
       ar: "30 سؤالاً في علم النفس مع الأجوبة | ريدل أرابيا",
@@ -1389,8 +1425,10 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // which no collection featured before, easy to very advanced. No new cards were written. Eight were
     // left out: a grim opener (-004) and seven weaker or more technical stories.
     sitemapGeneration: "collections-2026-12b",
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-28: every card opened to guests, whatever its level.
+    lastModified: "2026-12-28",
     paths: { en: "/story-riddles", ar: "/ar/alghaz-qissiya/" },
+    openToAll: true,
     titles: {
       en: "40 Story Riddles With Answers: Lateral Thinking | Riddle Arabia",
       ar: "ألغاز قصصية مع الحل: 40 لغز ذكاء وتفكير | ريدل أرابيا",

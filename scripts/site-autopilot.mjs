@@ -129,7 +129,7 @@ export async function syncFindings(gh, checks, runUrl, notes = []) {
     if (existing) await gh(`${PREFIX}/issues/${existing.number}`, { method: "PATCH", body: { state: "closed", state_reason: "completed" } });
     return;
   }
-  const body = { title: "[Autopilot] Daily maintenance findings", body: findingBody(checks, runUrl, notes) };
+  const body = { title: "[Autopilot] Maintenance findings", body: findingBody(checks, runUrl, notes) };
   await gh(existing ? `${PREFIX}/issues/${existing.number}` : `${PREFIX}/issues`, {
     method: existing ? "PATCH" : "POST", body,
   });
@@ -332,6 +332,7 @@ async function writeReport(path, report, env) {
   await writeFile(path, `${JSON.stringify(report, null, 2)}\n`);
   if (env.GITHUB_STEP_SUMMARY && ["no_changes", "needs_attention", "deployed", "failed", "paused", "paused_or_daily_limit"].includes(report.status)) await appendFile(env.GITHUB_STEP_SUMMARY,
     `## Riddle Arabia Autopilot\n\n- Result: **${report.status}**\n- Publishing mode: **${report.releaseMode}**\n- Checks passed: ${report.checksPassed}\n- Checks failed: ${report.checksFailed}\n- AI spending: **$0**\n- Generated files repaired: ${report.changedFiles.length}\n`
+    + (report.releasePending ? `- Release pending: recent merges are not live yet; this is normal until the next release\n` : "")
     + (report.pullRequest ? `- [Repair pull request](${report.pullRequest})\n` : "")
     + (report.deploymentRunId ? `- [Production release](https://github.com/${REPOSITORY}/actions/runs/${report.deploymentRunId})\n` : ""));
 }
@@ -603,6 +604,18 @@ export async function runPublication(env = process.env, { handoffPath, now = () 
         report.releaseLag = await assessReleaseLag(gh, { sourceSha: ctx.sha, now: now() });
       }
       const note = releaseLagNote(report.releaseLag);
+      if (releasePendingOnly(report)) {
+        // A recent merge still on its way to production is normal. Record it
+        // as a note, count the check as passed and keep the owner panel green.
+        report.releasePending = true;
+        report.notes = [note];
+        report.failedChecks = [];
+        report.checksFailed = 0;
+        report.checksPassed += 1;
+        await syncFindings(gh, [], ctx.runUrl);
+        await send("no_changes");
+        return report;
+      }
       await syncFindings(gh, report.failedChecks, ctx.runUrl, note ? [note] : []);
       await send("needs_attention");
       return report;
@@ -684,6 +697,14 @@ export async function runPublication(env = process.env, { handoffPath, now = () 
   }
 }
 
+// True only when nothing was repaired and the one failing check is a live
+// build that recent, explained, unreleased merges account for.
+export function releasePendingOnly(report) {
+  return !report.changedFiles?.length && report.failedChecks.length > 0
+    && report.failedChecks.every(check => check === BASELINE_IDENTITY_FINDING)
+    && report.releaseLag?.state === "unreleased_merges" && report.releaseLag.informational === true;
+}
+
 function annotation(value) {
   return String(value).replace(/[^a-zA-Z0-9 .:/_;-]/gu, "").slice(0, 900);
 }
@@ -692,6 +713,10 @@ function annotation(value) {
 // first, then the job fails with a visible annotation. The only exception is
 // a source-ahead-of-live finding that a recent unreleased merge explains.
 export function publicationExitCode(report, write = text => process.stdout.write(text)) {
+  if (report?.status === "no_changes" && report.releasePending) {
+    write(`::notice title=Maintenance: release pending::${annotation(releaseLagNote(report.releaseLag))}\n`);
+    return 0;
+  }
   if (report?.status !== "needs_attention") return 0;
   const informational = report.releaseLag?.state === "unreleased_merges" && report.releaseLag.informational === true;
   const blocking = report.failedChecks.filter(check => !(informational && check === BASELINE_IDENTITY_FINDING));

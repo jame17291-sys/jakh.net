@@ -1362,8 +1362,8 @@ export const RIDDLE_ARABIA_SEO_PAGES = Object.freeze([
     // easy to hard. Ramadan 2027 is expected to start around 8 February 2027; the page should be
     // indexed well before then.
     sitemapGeneration: "collections-2026-12",
-    // Sitemap date 2026-12-21: "More riddles with answers" links to every riddle collection and a visible update date.
-    lastModified: "2026-12-21",
+    // Sitemap date 2026-12-29: eleven questions reworded (content-corrections-2026-12-29.json).
+    lastModified: "2026-12-29",
     paths: { en: "/ramadan-riddles", ar: "/ar/fawazir-ramadan/" },
     // A seasonal page (2026-12-19): every Ramadan riddle is open to guests, whatever its level.
     openToAll: true,

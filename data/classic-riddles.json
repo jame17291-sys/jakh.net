@@ -2377,8 +2377,8 @@
       "ar": "رمضان والعيد"
     },
     "question": {
-      "en": "I am the meal at sunset that ends the day's fast in Ramadan. What am I?",
-      "ar": "أنا الوجبة التي تُؤكل عند غروب الشمس لينتهي بها صيام اليوم في رمضان. ما أنا؟"
+      "en": "I am the meal that fasting people eat after sunset in Ramadan. What am I?",
+      "ar": "أنا الوجبة التي يتناولها الصائمون بعد غروب الشمس في رمضان. ما أنا؟"
     },
     "answer": {
       "en": "Iftar",
@@ -2397,7 +2397,7 @@
     },
     "question": {
       "en": "Before dawn I walk the streets with a drum and call sleeping people to wake up for their meal. Who am I?",
-      "ar": "أمشي في الشوارع قبل الفجر ومعي طبلة، وأنادي النائمين ليستيقظوا لتناول السحور. من أنا؟"
+      "ar": "أمشي في الشوارع قبل الفجر ومعي طبلة، وأنادي النائمين ليستيقظوا ويتناولوا وجبتهم. من أنا؟"
     },
     "answer": {
       "en": "The musaharati (the dawn drummer)",
@@ -2492,7 +2492,7 @@
     },
     "question": {
       "en": "I am made of fine threads of dough, baked until golden, filled with cheese or cream and soaked in syrup. Which sweet am I?",
-      "ar": "أنا حلوى من خيوط عجين رفيعة، أُخبز حتى أصير ذهبية اللون، وأُحشى بالجبن أو القشطة ثم أُسقى بالقطر. أيّ حلوى أنا؟"
+      "ar": "أنا حلوى من خيوط عجين رفيعة، أُخبز حتى أصير ذهبية اللون، وأُحشى بالجبن أو القشطة ثم أُسقى بشراب السكر. أيّ حلوى أنا؟"
     },
     "answer": {
       "en": "Kunafa",
@@ -2510,7 +2510,7 @@
       "ar": "رمضان والعيد"
     },
     "question": {
-      "en": "I am a triangle of thin dough, filled with meat or cheese and fried until crisp. You find me on almost every iftar table. What am I?",
+      "en": "I am a triangle of thin dough, filled with meat or cheese and fried until crisp. You find me on most iftar tables. What am I?",
       "ar": "أنا مثلث من عجين رقيق، أُحشى باللحم أو الجبن وأُقلى حتى أصير مقرمشًا، وتجدني على معظم موائد الإفطار. ما أنا؟"
     },
     "answer": {
@@ -2529,8 +2529,8 @@
       "ar": "رمضان والعيد"
     },
     "question": {
-      "en": "I start as sheets of dried apricot, then I am soaked in water to become a thick orange drink served at iftar. What am I?",
-      "ar": "أبدأ رقائق من المشمش المجفف، ثم أُنقع في الماء لأصير شرابًا برتقاليًا كثيفًا يُقدَّم على الإفطار. ما أنا؟"
+      "en": "I start as thin sheets of dried apricot paste, then I am soaked in water to become a thick orange drink served at iftar. What am I?",
+      "ar": "أبدأ ألواحًا رقيقة من معجون المشمش المجفف، ثم أُنقع في الماء لأصير شرابًا برتقاليًا كثيفًا يُقدَّم على الإفطار. ما أنا؟"
     },
     "answer": {
       "en": "Qamar al-din (apricot drink)",
@@ -2586,8 +2586,8 @@
       "ar": "رمضان والعيد"
     },
     "question": {
-      "en": "I am a small cookie filled with dates or nuts, pressed into a carved wooden mould and baked for Eid. What am I?",
-      "ar": "أنا كعكة صغيرة محشوّة بالتمر أو المكسرات، أُضغط في قالب خشبي منقوش وأُخبز للعيد. ما أنا؟"
+      "en": "I am a small cookie, famous in the Levant, filled with dates or nuts, pressed into a carved wooden mould and baked for Eid. What am I?",
+      "ar": "أنا كعكة صغيرة مشهورة في بلاد الشام، محشوّة بالتمر أو المكسرات، أُضغط في قالب خشبي منقوش وأُخبز للعيد. ما أنا؟"
     },
     "answer": {
       "en": "Maamoul",
@@ -2625,7 +2625,7 @@
     },
     "question": {
       "en": "Five people each eat 3 dates at every iftar. A box holds 60 dates. For how many iftars does one box last?",
-      "ar": "يأكل خمسة أشخاص ثلاث تمرات لكلّ منهم في كل إفطار، وفي العلبة ستون تمرة. لكم إفطارًا تكفي العلبة؟"
+      "ar": "يأكل كل واحد من خمسة أشخاص ثلاث تمرات في كل إفطار، وفي العلبة ستون تمرة. كم إفطارًا تكفي العلبة؟"
     },
     "answer": {
       "en": "4 iftars",
@@ -2643,8 +2643,8 @@
       "ar": "رمضان والعيد"
     },
     "question": {
-      "en": "On each night of Ramadan, Sara lights as many lanterns as the night's number: one on the first night, two on the second, and so on. How many lanterns has she lit in total after five nights?",
-      "ar": "تُضيء سارة في كل ليلة من رمضان عددًا من الفوانيس يساوي رقم الليلة: فانوسًا في الليلة الأولى، وفانوسين في الثانية، وهكذا. كم فانوسًا أضاءت في المجموع بعد خمس ليالٍ؟"
+      "en": "On each night of Ramadan, Sara hangs up as many new lanterns as the night's number: one on the first night, two on the second, and so on. How many lanterns has she hung up in total after five nights?",
+      "ar": "تُعلّق سارة في كل ليلة من رمضان عددًا من الفوانيس الجديدة يساوي رقم الليلة: فانوسًا في الليلة الأولى، وفانوسين في الثانية، وهكذا. كم فانوسًا علّقت في المجموع بعد خمس ليالٍ؟"
     },
     "answer": {
       "en": "15 lanterns",
@@ -2663,7 +2663,7 @@
     },
     "question": {
       "en": "If Ramadan starts on a Monday and lasts 30 days, on which day of the week is its last day?",
-      "ar": "إذا بدأ رمضان يوم الاثنين واستمر ثلاثين يومًا، فأيّ أيام الأسبوع يوافق آخر يوم فيه؟"
+      "ar": "إذا بدأ رمضان يوم الاثنين واستمر ثلاثين يومًا، ففي أيّ يوم من الأسبوع يكون آخر أيامه؟"
     },
     "answer": {
       "en": "Tuesday",
@@ -2758,7 +2758,7 @@
     },
     "question": {
       "en": "A grandmother gives Eid money to her four grandchildren. Each one gets 10 dirhams more than the next youngest, and together they get 100 dirhams. How much does the youngest get?",
-      "ar": "وزّعت جدّة العيدية على أحفادها الأربعة، فأخذ كل حفيد عشرة دراهم أكثر ممّن يصغره مباشرة، وكان مجموع ما أخذوه مئة درهم. كم أخذ أصغرهم؟"
+      "ar": "وزّعت جدّة العيدية على أحفادها الأربعة، فأخذ كل حفيد أكثر من الذي يصغره مباشرة بعشرة دراهم، وكان مجموع ما أخذوه مئة درهم. كم أخذ أصغرهم؟"
     },
     "answer": {
       "en": "10 dirhams (10 + 20 + 30 + 40 = 100)",
@@ -2834,7 +2834,7 @@
     },
     "question": {
       "en": "In the morning, a lantern seller sells half of his lanterns plus one more. In the afternoon, he sells half of what is left plus one more. Now he has 5 lanterns. How many did he start with?",
-      "ar": "باع بائع فوانيس في الصباح نصف فوانيسه وفانوسًا زيادة، وبعد الظهر باع نصف ما بقي وفانوسًا زيادة، فبقي معه 5 فوانيس. كم فانوسًا كان معه في البداية؟"
+      "ar": "باع بائع فوانيس في الصباح نصف فوانيسه وفانوسًا آخر، وبعد الظهر باع نصف ما بقي وفانوسًا آخر، فبقي معه 5 فوانيس. كم فانوسًا كان معه في البداية؟"
     },
     "answer": {
       "en": "26 (26, then 12, then 5)",

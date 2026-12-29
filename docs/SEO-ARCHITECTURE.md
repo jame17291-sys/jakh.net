@@ -122,7 +122,9 @@ pages should be released and submitted in Search Console by about 10 January.
 The page is marked `openToAll`, so every riddle on it is open to guests whatever
 its level, and it declares `isAccessibleForFree: true`. The cards are recorded in
 `docs/content-review/content-additions-2026-12-19.json`, stay pending review and
-were written and checked by AI only. A year in a page title (2020 to 2039) is
+were written and checked by AI only. Eleven questions were reworded on 29 December
+2026 (`docs/content-review/content-corrections-2026-12-29.json`), again by AI only; no
+human or native-speaker editor has read them yet. A year in a page title (2020 to 2039) is
 not a published total, so such a page keeps its own link preview image.
 
 ## Riddle hubs (2026-12-21)

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-29",
+  "baseCommit": "3ab9510",
+  "scope": "Owner request of 29 Dec 2026: clearer wording for the Ramadan riddles before Ramadan 2027. Eleven of the thirty cards added on 2026-12-19 change their question in Arabic, English or both. No answer changes, no card is added or removed, and held categories are untouched.",
+  "ownerDecision": {
+    "date": "2026-12-29",
+    "request": "After an AI re-read marked 13 of the 30 riddles for a closer look, the owner asked Claude to go ahead with the fixes."
+  },
+  "reviewStatus": "pending editorial review; a passing validator or AI review is not factual or bilingual approval",
+  "reviewNote": "Claude (an AI) re-read the thirty cards, worked every number riddle through again and reworded these questions following docs/content-review/ARABIC-STYLE-GUIDE.md. No human editor or native-speaker reviewer has checked these changes; every card keeps review status pending. classic-riddles-151 (Eidiya) and classic-riddles-156 (Luqaimat) were also marked and are unchanged.",
+  "counts": {
+    "addedCards": 0,
+    "changedCards": 11
+  },
+  "descriptionChanges": [],
+  "changes": [
+    {
+      "id": "classic-riddles-146",
+      "category": "classic-riddles",
+      "beforeHash": "d988e748feeac8a4f2a039b25b373d4fa9d925800d76b73c01fba7457bd91929",
+      "afterHash": "dd4ad5acd5cc0bb4baaf420c566c1de8119df1c890437bfb9abcf3f1382618f9",
+      "reason": "The question said the meal itself ends the fast. It now only says when the meal is eaten, so it makes no statement about practice, and the Arabic is shorter.",
+      "sources": [],
+      "previous": {
+        "question.en": "I am the meal at sunset that ends the day's fast in Ramadan. What am I?",
+        "question.ar": "أنا الوجبة التي تُؤكل عند غروب الشمس لينتهي بها صيام اليوم في رمضان. ما أنا؟"
+      }
+    },
+    {
+      "id": "classic-riddles-147",
+      "category": "classic-riddles",
+      "beforeHash": "606fa7182e1baaac142b0424b9e8a44a4c3b36d3227c68d98b51331f07738fac",
+      "afterHash": "810a632c539c51e0b30fd66b9d3539f79af4981e38b5c2b9202723de42c81b72",
+      "reason": "The Arabic question named السحور, which shares its root with the answer المسحّراتي and gave it away. It now says «their meal», as the English does.",
+      "sources": [],
+      "previous": {
+        "question.ar": "أمشي في الشوارع قبل الفجر ومعي طبلة، وأنادي النائمين ليستيقظوا لتناول السحور. من أنا؟"
+      }
+    },
+    {
+      "id": "classic-riddles-152",
+      "category": "classic-riddles",
+      "beforeHash": "f1295dd4873c6a374a9c2cd59625db46344604b053bee4d488def4584aa993ea",
+      "afterHash": "95d1046db6f429c4e4f237df912a469a6d3baaf0ecca30bce25e3616941d90d9",
+      "reason": "«القطر» for syrup is regional; «شراب السكر» describes it for every reader.",
+      "sources": [],
+      "previous": {
+        "question.ar": "أنا حلوى من خيوط عجين رفيعة، أُخبز حتى أصير ذهبية اللون، وأُحشى بالجبن أو القشطة ثم أُسقى بالقطر. أيّ حلوى أنا؟"
+      }
+    },
+    {
+      "id": "classic-riddles-153",
+      "category": "classic-riddles",
+      "beforeHash": "a7d7d99c855d793a2d18f51da7e736df9711c51fdd28129cb4718dd9171aebbc",
+      "afterHash": "5985e8cf082eb45079ed5cfad602dfb35a3d0ad9632ae585563eea2ba73cfb2f",
+      "reason": "The English said «almost every iftar table» and the Arabic «most». Both now say most.",
+      "sources": [],
+      "previous": {
+        "question.en": "I am a triangle of thin dough, filled with meat or cheese and fried until crisp. You find me on almost every iftar table. What am I?"
+      }
+    },
+    {
+      "id": "classic-riddles-154",
+      "category": "classic-riddles",
+      "beforeHash": "5d6561719885b89c1c61322017c8534147420e038a06d7453b00b54bc18b58b1",
+      "afterHash": "aa7712f1d422914bff66020a23b3c1a979d39aa1f37bb15b51cad5bbf6dc3e89",
+      "reason": "«رقائق من المشمش المجفف» reads as flakes of dried apricot. The drink is made from sheets of dried apricot paste, and both languages now say so.",
+      "sources": [],
+      "previous": {
+        "question.en": "I start as sheets of dried apricot, then I am soaked in water to become a thick orange drink served at iftar. What am I?",
+        "question.ar": "أبدأ رقائق من المشمش المجفف، ثم أُنقع في الماء لأصير شرابًا برتقاليًا كثيفًا يُقدَّم على الإفطار. ما أنا؟"
+      }
+    },
+    {
+      "id": "classic-riddles-157",
+      "category": "classic-riddles",
+      "beforeHash": "d18ecfba0684631ce46c7c636f7cb87d16b29cc8655e3b1f1ece37a39ef72847",
+      "afterHash": "6f434b3340451b729d6c7cc2f1f43a531107ac92b3b086eab9e1a6cc9d20f87d",
+      "reason": "Egyptian kahk was a second fair answer. Naming the Levant leaves maamoul as the only one.",
+      "sources": [],
+      "previous": {
+        "question.en": "I am a small cookie filled with dates or nuts, pressed into a carved wooden mould and baked for Eid. What am I?",
+        "question.ar": "أنا كعكة صغيرة محشوّة بالتمر أو المكسرات، أُضغط في قالب خشبي منقوش وأُخبز للعيد. ما أنا؟"
+      }
+    },
+    {
+      "id": "classic-riddles-159",
+      "category": "classic-riddles",
+      "beforeHash": "44772c31d51aad4ea478a7ecff055d2581decf05cd4c795850898ffac1e3819c",
+      "afterHash": "2fba7d667ae230215ae7fec109f04db7e1bc04a0aed27f2cd6fa67e613a7673d",
+      "reason": "The Arabic followed the English word order, and «لكم» could be read as «for you».",
+      "sources": [],
+      "previous": {
+        "question.ar": "يأكل خمسة أشخاص ثلاث تمرات لكلّ منهم في كل إفطار، وفي العلبة ستون تمرة. لكم إفطارًا تكفي العلبة؟"
+      }
+    },
+    {
+      "id": "classic-riddles-160",
+      "category": "classic-riddles",
+      "beforeHash": "170f56ac04d1af50cb6778458aef5f7b2e3c53328cf73c9b1348cea06013baa6",
+      "afterHash": "3b4b838a10e766f8d93bfd36f538b2c2c8e56bedc663c669cf2df6ed475c183c",
+      "reason": "If the same lanterns were lit again each night, 5 was a second fair answer. New lanterns are now hung up each night, so only 15 fits.",
+      "sources": [],
+      "previous": {
+        "question.en": "On each night of Ramadan, Sara lights as many lanterns as the night's number: one on the first night, two on the second, and so on. How many lanterns has she lit in total after five nights?",
+        "question.ar": "تُضيء سارة في كل ليلة من رمضان عددًا من الفوانيس يساوي رقم الليلة: فانوسًا في الليلة الأولى، وفانوسين في الثانية، وهكذا. كم فانوسًا أضاءت في المجموع بعد خمس ليالٍ؟"
+      }
+    },
+    {
+      "id": "classic-riddles-161",
+      "category": "classic-riddles",
+      "beforeHash": "35b50b48253e0e342c5eddc334993d80c7ac423c0f0913c06bb238167c93a2e9",
+      "afterHash": "bbc99cde0fad740f47661641f10fb8e557be2b5b87daeb929200d42cbc46b0a6",
+      "reason": "The end of the Arabic question was heavy; it now asks directly.",
+      "sources": [],
+      "previous": {
+        "question.ar": "إذا بدأ رمضان يوم الاثنين واستمر ثلاثين يومًا، فأيّ أيام الأسبوع يوافق آخر يوم فيه؟"
+      }
+    },
+    {
+      "id": "classic-riddles-166",
+      "category": "classic-riddles",
+      "beforeHash": "ab07b7c973b7afd8d12d5ba59b144302df2b0bbdeeb4c518daefccedd4015725",
+      "afterHash": "1b50da5cecee6f29b1edc6da579db7004e42adfd40477e0e296472ebe2c9b29b",
+      "reason": "The Arabic followed the English word order («عشرة دراهم أكثر ممّن»).",
+      "sources": [],
+      "previous": {
+        "question.ar": "وزّعت جدّة العيدية على أحفادها الأربعة، فأخذ كل حفيد عشرة دراهم أكثر ممّن يصغره مباشرة، وكان مجموع ما أخذوه مئة درهم. كم أخذ أصغرهم؟"
+      }
+    },
+    {
+      "id": "classic-riddles-170",
+      "category": "classic-riddles",
+      "beforeHash": "728e783ca8df747b44065a6ca9564170e17177323ac467000f688dc1f88f81be",
+      "afterHash": "4679357fa92bbfa1932d02aab5e35a0be1c51375dde30b937c93e47c694ab82f",
+      "reason": "«زيادة» used this way is closer to speech; «آخر» is Modern Standard Arabic.",
+      "sources": [],
+      "previous": {
+        "question.ar": "باع بائع فوانيس في الصباح نصف فوانيسه وفانوسًا زيادة، وبعد الظهر باع نصف ما بقي وفانوسًا زيادة، فبقي معه 5 فوانيس. كم فانوسًا كان معه في البداية؟"
+      }
+    }
+  ],
+  "added": []
+}
